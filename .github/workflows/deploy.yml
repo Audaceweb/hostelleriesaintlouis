@@ -11,19 +11,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup SSH for Gandi
+      - name: Upload files via SFTP
+        env:
+          GANDI_KEY: ${{ secrets.GANDI_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.GANDI_SSH_KEY }}" > ~/.ssh/id_ed25519
+          printf '%s\n' "$GANDI_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p 22 git.sd5.gpaas.net >> ~/.ssh/known_hosts
-
-      - name: Push to Gandi Git remote
-        env:
-          GIT_SSH_COMMAND: "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no"
-        run: |
-          git remote add gandi ssh://14169680@git.sd5.gpaas.net/default.git
-          git push -f gandi HEAD:refs/heads/main
+          ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
+          sftp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no 14169680@sftp.sd5.gpaas.net << 'EOF'
+          put -r *
+          bye
+          EOF
