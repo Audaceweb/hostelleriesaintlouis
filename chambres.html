@@ -734,6 +734,51 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadRoomsCMSContent);
+    document.addEventListener('submit', async function (e) {
+    const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+    if (!form) return;
+
+    e.preventDefault();
+    const lang = localStorage.getItem('site_lang') || 'fr';
+
+    const langInput = form.querySelector('input[name="lang"]');
+    if (langInput) langInput.value = lang;
+
+    const feedbackEl = form.id === 'newsletter-form'
+        ? document.getElementById('newsletter-msg')
+        : form.querySelector('.form-feedback');
+
+    const btn = form.querySelector('button[type="submit"]');
+    const oldText = btn ? btn.textContent : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+    }
+
+    try {
+        const res = await fetch('form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+        });
+        const data = await res.json();
+
+        if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+        }
+        if (data.ok) form.reset();
+    } catch (err) {
+        if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+        }
+    }
+});
 </script>
 </body>
 </html>
