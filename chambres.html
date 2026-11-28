@@ -596,7 +596,7 @@
         const paths = list
             .map(item => cleanPath(typeof item === 'string' ? item : item?.image))
             .filter(Boolean);
-        if (paths.length === 0) return; // garde les images écrites dans le HTML
+        if (paths.length === 0) return;
 
         carousel.querySelectorAll('img').forEach(img => img.remove());
         const firstBtn = carousel.querySelector('.carousel-btn');
@@ -605,7 +605,6 @@
             const img = document.createElement('img');
             img.alt = 'Petit-déjeuner Hostellerie Saint-Louis';
             if (i === 0) img.classList.add('active-slide');
-            // Image introuvable : on l'ignore et on signale le chemin en console
             img.onerror = () => {
                 console.warn('Carrousel petit-déjeuner : image introuvable →', src);
                 img.remove();
@@ -631,12 +630,10 @@
     let currentGallery = [];
     let currentImgIndex = 0;
 
-    // Retire un éventuel "/" au début d'un chemin d'image
     function cleanPath(p) {
         return typeof p === 'string' ? p.replace(/^\/+/, '') : '';
     }
 
-    // Noms des champs dans content/<lang>/chambres.json (identiques à ton .pages.yml)
     const GALLERY_KEYS = {
         standard:    { list: 'std_photos_liste', single: 'std_img'  },
         superieure:  { list: 'sup_photos_liste', single: 'sup_img'  },
@@ -651,17 +648,14 @@
         const data = window.cmsData || {};
         const list = Array.isArray(data[keys.list]) ? data[keys.list] : [];
 
-        // Accepte [{ "image": "img/a.jpg" }] et ["img/a.jpg"], ignore les entrées vides
         currentGallery = list
             .map(item => cleanPath(typeof item === 'string' ? item : item?.image))
             .filter(Boolean);
 
-        // Secours 1 : image unique du CMS
         if (currentGallery.length === 0 && data[keys.single]) {
             currentGallery = [cleanPath(data[keys.single])];
         }
 
-        // Secours 2 : l'image déjà affichée dans la page
         if (currentGallery.length === 0) {
             const img = document.querySelector(`[onclick="openGallery('${roomType}')"] img`);
             if (img) currentGallery = [img.getAttribute('src')];
@@ -699,12 +693,61 @@
         if (e.key === 'ArrowLeft') prevGalleryImage();
     });
 
-    // --- 4. CHARGEMENT CMS MULTILINGUE ---
+    // --- 4. TRADUCTION BOUTONS & SÉLECTEUR FR/EN ---
+    const ROOM_TEXT_TRANSLATIONS = {
+        'Réserver': 'Book Now',
+        'Réserver cette chambre': 'Book This Room',
+        'Réserver cet appartement': 'Book This Apartment',
+        'Cliquer pour voir la galerie photos': 'Click to view photo gallery',
+        'Tél : 03 28 68 81 83': 'Tel: +33 (0)3 28 68 81 83',
+        "S'inscrire": 'Subscribe'
+    };
+
+    function updateLangButtonsState(lang) {
+        document.querySelectorAll('.lang-option').forEach(link => {
+            const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+            link.classList.toggle('active', linkLang === lang);
+        });
+    }
+
+    function translateChambresUI(lang) {
+        document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
+            if (btn.closest('.breakfast-carousel') || btn.classList.contains('carousel-btn')) return;
+
+            if (!btn.dataset.frText) {
+                btn.dataset.frText = btn.textContent.trim();
+            }
+            if (lang === 'en') {
+                if (ROOM_TEXT_TRANSLATIONS[btn.dataset.frText]) {
+                    btn.textContent = ROOM_TEXT_TRANSLATIONS[btn.dataset.frText];
+                } else if (typeof BUTTON_TRANSLATIONS !== 'undefined' && BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                    btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
+                }
+            } else {
+                btn.textContent = btn.dataset.frText;
+            }
+        });
+
+        document.querySelectorAll('.gallery-badge span').forEach(badgeSpan => {
+            if (!badgeSpan.dataset.frText) {
+                badgeSpan.dataset.frText = badgeSpan.textContent.trim();
+            }
+            if (lang === 'en') {
+                if (ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText]) {
+                    badgeSpan.textContent = ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText];
+                }
+            } else {
+                badgeSpan.textContent = badgeSpan.dataset.frText;
+            }
+        });
+    }
+
+    // --- 5. CHARGEMENT CMS MULTILINGUE ---
     async function loadRoomsCMSContent() {
         try {
             const lang = localStorage.getItem('site_lang') || 'fr';
             let pageName = window.location.pathname.split('/').pop().replace('.html', '');
-            if (!pageName || pageName === 'index' || pageName === '') pageName = 'index';
+            if (!pageName || pageName === '') pageName = 'chambres';
 
             const response = await fetch(`content/${lang}/${pageName}.json`);
             if (!response.ok) {
@@ -733,91 +776,76 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', loadRoomsCMSContent);
+    function applyChambresLanguage(lang) {
+        const safeLang = lang === 'en' ? 'en' : 'fr';
+        localStorage.setItem('site_lang', safeLang);
+        updateLangButtonsState(safeLang);
+        translateChambresUI(safeLang);
+        loadRoomsCMSContent();
+    }
+
+    document.addEventListener('click', function (e) {
+        const langBtn = e.target.closest('.lang-option');
+        if (!langBtn) return;
+        e.preventDefault();
+
+        const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+        applyChambresLanguage(chosenLang);
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const currentLang = localStorage.getItem('site_lang') || 'fr';
+        updateLangButtonsState(currentLang);
+        translateChambresUI(currentLang);
+        loadRoomsCMSContent();
+    });
+
+    // --- 6. ENVOI FORMULAIRES / NEWSLETTER ---
     document.addEventListener('submit', async function (e) {
-    const form = e.target.closest('#newsletter-form, .cms-ajax-form');
-    if (!form) return;
+        const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+        if (!form) return;
 
-    e.preventDefault();
-    const lang = localStorage.getItem('site_lang') || 'fr';
+        e.preventDefault();
+        const lang = localStorage.getItem('site_lang') || 'fr';
 
-    const langInput = form.querySelector('input[name="lang"]');
-    if (langInput) langInput.value = lang;
+        const langInput = form.querySelector('input[name="lang"]');
+        if (langInput) langInput.value = lang;
 
-    const feedbackEl = form.id === 'newsletter-form'
-        ? document.getElementById('newsletter-msg')
-        : form.querySelector('.form-feedback');
+        const feedbackEl = form.id === 'newsletter-form'
+            ? document.getElementById('newsletter-msg')
+            : form.querySelector('.form-feedback');
 
-    const btn = form.querySelector('button[type="submit"]');
-    const oldText = btn ? btn.textContent : '';
-    if (btn) {
-        btn.disabled = true;
-        btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
-    }
-
-    try {
-        const res = await fetch('form-handler.php', {
-            method: 'POST',
-            body: new FormData(form)
-        });
-        const data = await res.json();
-
-        if (feedbackEl) {
-            feedbackEl.textContent = data.message || '';
-            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
-        }
-        if (data.ok) form.reset();
-    } catch (err) {
-        if (feedbackEl) {
-            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
-            feedbackEl.style.color = '#c62828';
-        }
-    } finally {
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn ? btn.textContent : '';
         if (btn) {
-            btn.disabled = false;
-            btn.textContent = oldText;
+            btn.disabled = true;
+            btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
         }
-    }
-});
-    const ROOM_TEXT_TRANSLATIONS = {
-    'Réserver': 'Book Now',
-    'Réserver cette chambre': 'Book This Room',
-    'Réserver cet appartement': 'Book This Apartment',
-    'Cliquer pour voir la galerie photos': 'Click to view photo gallery',
-    'Tél : 03 28 68 81 83': 'Tel: +33 (0)3 28 68 81 83'
-};
-    function translateChambresUI(lang) {
-    // 1. Boutons (.btn-reserver, .btn-gold, button)
-    document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
-        if (!btn.dataset.frText) {
-            btn.dataset.frText = btn.textContent.trim();
-        }
-        if (lang === 'en') {
-            if (ROOM_TEXT_TRANSLATIONS[btn.dataset.frText]) {
-                btn.textContent = ROOM_TEXT_TRANSLATIONS[btn.dataset.frText];
-            } else if (typeof BUTTON_TRANSLATIONS !== 'undefined' && BUTTON_TRANSLATIONS[btn.dataset.frText]) {
-                btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
-            }
-        } else {
-            btn.textContent = btn.dataset.frText;
-        }
-    });
 
-    // 2. Badges "Cliquer pour voir la galerie photos"
-    document.querySelectorAll('.gallery-badge span').forEach(badgeSpan => {
-        if (!badgeSpan.dataset.frText) {
-            badgeSpan.dataset.frText = badgeSpan.textContent.trim();
-        }
-        if (lang === 'en') {
-            if (ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText]) {
-                badgeSpan.textContent = ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText];
+        try {
+            const res = await fetch('form-handler.php', {
+                method: 'POST',
+                body: new FormData(form)
+            });
+            const data = await res.json();
+
+            if (feedbackEl) {
+                feedbackEl.textContent = data.message || '';
+                feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
             }
-        } else {
-            badgeSpan.textContent = badgeSpan.dataset.frText;
+            if (data.ok) form.reset();
+        } catch (err) {
+            if (feedbackEl) {
+                feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+                feedbackEl.style.color = '#c62828';
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = oldText;
+            }
         }
     });
-}
-    
 </script>
 </body>
 </html>
