@@ -779,6 +779,45 @@
         }
     }
 });
+    const ROOM_TEXT_TRANSLATIONS = {
+    'Réserver': 'Book Now',
+    'Réserver cette chambre': 'Book This Room',
+    'Réserver cet appartement': 'Book This Apartment',
+    'Cliquer pour voir la galerie photos': 'Click to view photo gallery',
+    'Tél : 03 28 68 81 83': 'Tel: +33 (0)3 28 68 81 83'
+};
+    function translateChambresUI(lang) {
+    // 1. Boutons (.btn-reserver, .btn-gold, button)
+    document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
+        if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+        }
+        if (lang === 'en') {
+            if (ROOM_TEXT_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = ROOM_TEXT_TRANSLATIONS[btn.dataset.frText];
+            } else if (typeof BUTTON_TRANSLATIONS !== 'undefined' && BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+        } else {
+            btn.textContent = btn.dataset.frText;
+        }
+    });
+
+    // 2. Badges "Cliquer pour voir la galerie photos"
+    document.querySelectorAll('.gallery-badge span').forEach(badgeSpan => {
+        if (!badgeSpan.dataset.frText) {
+            badgeSpan.dataset.frText = badgeSpan.textContent.trim();
+        }
+        if (lang === 'en') {
+            if (ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText]) {
+                badgeSpan.textContent = ROOM_TEXT_TRANSLATIONS[badgeSpan.dataset.frText];
+            }
+        } else {
+            badgeSpan.textContent = badgeSpan.dataset.frText;
+        }
+    });
+}
+    
 </script>
 </body>
 </html>
