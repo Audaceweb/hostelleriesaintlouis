@@ -49,7 +49,8 @@
 
     <!-- BOUTON FLOTTANT DE RÉSERVATION (Fixe en bas à droite) -->
     <a href="#zc-action-open" class="floating-reserve-btn">
-        <span>📅</span> Réserver une table
+        <span>📅</span>
+        <span class="btn-label">Réserver une table</span>
     </a>
 
     <!-- ENTÊTE / HEADER (Non modifiable par le CMS) -->
@@ -75,22 +76,23 @@
                 <li><a href="infos.html">Infos Pratiques</a></li>
             </ul>
         
-        <div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
+            <div class="mobile-lang-switcher">
+                <a href="#" class="lang-option active" data-lang="fr">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
+                <a href="#" class="lang-option" data-lang="en">EN</a>
             </div>
         </nav>
 
         <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
+                <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
+                <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
             </div>
-        <div class="cta-container">
-            <a href="#zc-action-open" class="btn-gold">Réserver une table</a>
+            <div class="cta-container">
+                <a href="#zc-action-open" class="btn-gold">Réserver une table</a>
+            </div>
         </div>
     </header>
 
@@ -179,41 +181,41 @@
             </div>
         </section>
 
-       <!-- BLOC MENU DE LA SEMAINE (Dynamique CMS) -->
-    <section class="section-block block-creme reveal" id="menu-semaine">
-        <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
-            <span class="subtitle" data-cms="menu_subtitle">Carte & Suggestions</span>
-            <h2 class="title" style="color: var(--color-restaurant-green); font-size: 3rem; margin-bottom: 10px;" data-cms="menu_title">Le Menu de la Semaine</h2>
-            <p class="menu-dates" data-cms="menu_dates">Du lundi 2 novembre au dimanche 8 novembre 2026</p>
-            
-            <div class="menu-card-luxury" id="weekly-categories-container">
-                <!-- Généré dynamiquement par le script -->
-            </div>
+        <!-- BLOC MENU DE LA SEMAINE (Dynamique CMS) -->
+        <section class="section-block block-creme reveal" id="menu-semaine">
+            <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <span class="subtitle" data-cms="menu_subtitle">Carte & Suggestions</span>
+                <h2 class="title" style="color: var(--color-restaurant-green); font-size: 3rem; margin-bottom: 10px;" data-cms="menu_title">Le Menu de la Semaine</h2>
+                <p class="menu-dates" data-cms="menu_dates">Du lundi 2 novembre au dimanche 8 novembre 2026</p>
+                
+                <div class="menu-card-luxury" id="weekly-categories-container">
+                    <!-- Généré dynamiquement par le script -->
+                </div>
 
-            <!-- Note et bouton conservés statiques / pilotables en bas -->
-            <div class="menu-footer-note" style="margin-top: 30px;">
-                <p data-cms="m_formula">Formule Entrée + Plat ou Plat + Dessert : <strong>38 €</strong> (Hors boissons)</p>
-                <a href="#zc-action-open" class="btn-restaurant-green" style="margin-top: 25px; display: inline-block;">Réserver votre table</a>
+                <!-- Note et bouton conservés statiques / pilotables en bas -->
+                <div class="menu-footer-note" style="margin-top: 30px;">
+                    <p data-cms="m_formula">Formule Entrée + Plat ou Plat + Dessert : <strong>38 €</strong> (Hors boissons)</p>
+                    <a href="#zc-action-open" class="btn-restaurant-green" style="margin-top: 25px; display: inline-block;">Réserver votre table</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- MENU DE SAISON AUTOMNAL (Dynamique CMS) -->
-    <section class="section-block block-blanc reveal" id="menu-automne">
-        <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
-            <span class="subtitle" data-cms="autumn-subtitle">L'Esprit des Flandres en Automne</span>
-            <h2 class="title" style="color: var(--color-restaurant-green); font-size: 2.8rem; margin-bottom: 10px;" data-cms="autumn-title">Le Menu de Saison Automnal</h2>
-            <p class="menu-dates" data-cms="autumn-dates">De fin septembre à décembre — Au rythme des récoltes du terroir</p>
+        <!-- MENU DE SAISON AUTOMNAL (Dynamique CMS) -->
+        <section class="section-block block-blanc reveal" id="menu-automne">
+            <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <span class="subtitle" data-cms="autumn-subtitle">L'Esprit des Flandres en Automne</span>
+                <h2 class="title" style="color: var(--color-restaurant-green); font-size: 2.8rem; margin-bottom: 10px;" data-cms="autumn-title">Le Menu de Saison Automnal</h2>
+                <p class="menu-dates" data-cms="autumn-dates">De fin septembre à décembre — Au rythme des récoltes du terroir</p>
 
-            <div class="menu-card-luxury autumn-menu-card" id="autumn-categories-container">
-                <!-- Généré dynamiquement par le script -->
+                <div class="menu-card-luxury autumn-menu-card" id="autumn-categories-container">
+                    <!-- Généré dynamiquement par le script -->
+                </div>
+
+                <div class="menu-footer-note" style="margin-top: 30px;">
+                    <p data-cms="autumn-footer">Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong>+32 €</strong></p>
+                </div>
             </div>
-
-            <div class="menu-footer-note" style="margin-top: 30px;">
-                <p data-cms="autumn-footer">Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong>+32 €</strong></p>
-            </div>
-        </div>
-    </section>
+        </section>
 
         <!-- BANDEAU "FAIT MAISON" ET LOGO -->
         <section class="section-block block-creme reveal" style="padding: 50px 20px; text-align: center; border-top: 1px solid rgba(220, 178, 84, 0.25);">
@@ -243,23 +245,26 @@
             <div class="footer-center">
                 <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis" class="footer-logo-central">
             </div>
-<div class="footer-right">
-    <h3>Newsletter</h3>
-    <p>Recevez nos offres privilèges.</p>
-    <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
-        <!-- anti-spam : champ invisible -->
-        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="footer-right">
+                <h3>Newsletter</h3>
+                <p>Recevez nos offres privilèges.</p>
+                <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+                    <input type="hidden" name="form_type" value="newsletter">
+                    <input type="hidden" name="lang" value="fr">
+                    <input type="hidden" name="page_source" value="pauze.html">
+                    <!-- anti-spam : champ invisible -->
+                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-        <input type="email" name="email" placeholder="Votre adresse email" required>
-        <button type="submit" class="btn-gold">S'inscrire</button>
+                    <input type="email" name="email" placeholder="Votre adresse email" required>
+                    <button type="submit" class="btn-gold">S'inscrire</button>
 
-        <label class="newsletter-consent">
-            <input type="checkbox" required>
-            J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
-        </label>
-        <p id="newsletter-msg" class="newsletter-msg"></p>
-    </form>
-</div>
+                    <label class="newsletter-consent">
+                        <input type="checkbox" required>
+                        J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
+                    </label>
+                    <p id="newsletter-msg" class="newsletter-msg"></p>
+                </form>
+            </div>
         </div>
         <div class="footer-bottom-legal">
             <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a>
@@ -268,8 +273,7 @@
         </div>
     </footer>
 
-<!-- SDK ZENCHEF & CONFIGURATION -->
-    <!-- SDK Zenchef -->
+    <!-- SDK ZENCHEF & CONFIGURATION -->
     <script>
       ;(function (d, s, id) {
         const el = d.getElementsByTagName(s)[0]
@@ -302,8 +306,70 @@
       });
     </script>
 
-    <!-- FONCTIONS DE RENDU DYNAMIQUE DES MENUS CMS (FR / EN) -->
+    <!-- FONCTIONS DE RENDU DYNAMIQUE DES MENUS, TRADUCTION & NEWSLETTER (FR / EN) -->
     <script>
+      const PAUZE_BUTTON_TRANSLATIONS = {
+        'Réserver une table': 'Book a Table',
+        'Réserver votre table': 'Book Your Table',
+        "S'inscrire": 'Subscribe'
+      };
+
+      function cleanMediaPath(p) {
+        return typeof p === 'string' ? p.replace(/^\/+/, '') : '';
+      }
+
+      function updateLangButtonsState(lang) {
+        document.querySelectorAll('.lang-option').forEach(link => {
+          const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+          link.classList.toggle('active', linkLang === lang);
+        });
+      }
+
+      function translatePauzeButtons(lang) {
+        document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-restaurant-green, .floating-reserve-btn').forEach(btn => {
+          if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+            return;
+          }
+
+          const labelTarget = btn.querySelector('.btn-label') || btn;
+          if (!labelTarget.dataset.frText) {
+            labelTarget.dataset.frText = labelTarget.textContent.trim();
+          }
+
+          if (lang === 'en') {
+            if (PAUZE_BUTTON_TRANSLATIONS[labelTarget.dataset.frText]) {
+              labelTarget.textContent = PAUZE_BUTTON_TRANSLATIONS[labelTarget.dataset.frText];
+            }
+          } else {
+            labelTarget.textContent = labelTarget.dataset.frText;
+          }
+        });
+
+        const emailInput = document.querySelector('#newsletter-form input[type="email"]');
+        if (emailInput) {
+          emailInput.placeholder = lang === 'en' ? 'Your email address' : 'Votre adresse email';
+        }
+
+        const consentText = document.querySelector('#newsletter-form .newsletter-consent');
+        if (consentText) {
+          const checkbox = consentText.querySelector('input[type="checkbox"]');
+          const labelMsg = lang === 'en'
+            ? ' I agree to receive the newsletter from Hostellerie Saint-Louis.'
+            : " J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.";
+          if (checkbox) {
+            consentText.innerHTML = '';
+            consentText.appendChild(checkbox);
+            consentText.appendChild(document.createTextNode(labelMsg));
+          }
+        }
+      }
+
+      function syncFormLangInputs(lang) {
+        document.querySelectorAll('form input[name="lang"]').forEach(input => {
+          input.value = lang;
+        });
+      }
+
       function renderRestaurantMenu(categories, containerId) {
           const container = document.getElementById(containerId);
           if (!container || !Array.isArray(categories)) return;
@@ -344,15 +410,16 @@
       async function loadPauzeCMSContent() {
         try {
           const lang = localStorage.getItem('site_lang') || 'fr';
+          syncFormLangInputs(lang);
 
           let pageName = window.location.pathname.split('/').pop().replace('.html', '');
           if (!pageName || pageName === '') {
             pageName = 'pauze';
           }
 
-          const response = await fetch(`/content/${lang}/${pageName}.json`);
+          const response = await fetch(`content/${lang}/${pageName}.json`);
           if (!response.ok) {
-            console.warn(`CMS : /content/${lang}/${pageName}.json introuvable (${response.status})`);
+            console.warn(`CMS : content/${lang}/${pageName}.json introuvable (${response.status})`);
             return;
           }
 
@@ -364,7 +431,7 @@
             const elements = document.querySelectorAll(`[data-cms="${key}"]`);
             elements.forEach(element => {
               if (element.tagName === 'IMG') {
-                if (value) element.src = value;
+                if (value) element.src = cleanMediaPath(value);
               } else if (value !== null && value !== undefined) {
                 element.innerHTML = value;
               }
@@ -381,13 +448,85 @@
               renderRestaurantMenu(data.autumn_categories, 'autumn-categories-container');
           }
 
+          if (typeof initCarousels === 'function') {
+              initCarousels();
+          }
+
         } catch (error) { 
           console.log("CMS Error (pauze)", error); 
         }
       }
 
-      document.addEventListener('DOMContentLoaded', loadPauzeCMSContent);
+      function applyPauzeLanguage(lang) {
+        const safeLang = lang === 'en' ? 'en' : 'fr';
+        localStorage.setItem('site_lang', safeLang);
+        updateLangButtonsState(safeLang);
+        translatePauzeButtons(safeLang);
+        syncFormLangInputs(safeLang);
+        loadPauzeCMSContent();
+      }
+
+      document.addEventListener('click', function (e) {
+        const langBtn = e.target.closest('.lang-option');
+        if (!langBtn) return;
+        e.preventDefault();
+
+        const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+        applyPauzeLanguage(chosenLang);
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const currentLang = localStorage.getItem('site_lang') || 'fr';
+        applyPauzeLanguage(currentLang);
+      });
+
+      // Envoi AJAX de la newsletter vers form-handler.php
+      document.addEventListener('submit', async function (e) {
+        const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+        if (!form) return;
+
+        e.preventDefault();
+        const lang = localStorage.getItem('site_lang') || 'fr';
+        syncFormLangInputs(lang);
+
+        const feedbackEl = form.id === 'newsletter-form'
+          ? document.getElementById('newsletter-msg')
+          : form.querySelector('.form-feedback');
+
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+        }
+
+        try {
+          const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+          });
+          const data = await res.json();
+
+          if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+          }
+          if (data.ok) {
+            form.reset();
+            syncFormLangInputs(lang);
+          }
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+          }
+        }
+      });
     </script>
 </body>
 </html>
-
