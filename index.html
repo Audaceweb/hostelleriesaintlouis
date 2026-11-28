@@ -339,8 +339,9 @@
 <div class="footer-right">
     <h3>Newsletter</h3>
     <p>Recevez nos offres privilèges.</p>
-    <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
-        <!-- anti-spam : champ invisible -->
+    <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+        <input type="hidden" name="form_type" value="newsletter">
+        <input type="hidden" name="lang" value="fr">
         <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
         <input type="email" name="email" placeholder="Votre adresse email" required>
@@ -477,6 +478,104 @@ async function loadPageCMSContent() {
 }
 
 document.addEventListener('DOMContentLoaded', loadPageCMSContent);
+    document.addEventListener('submit', async function (e) {
+    const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+    if (!form) return;
+
+    e.preventDefault();
+    const lang = localStorage.getItem('site_lang') || 'fr';
+
+    const langInput = form.querySelector('input[name="lang"]');
+    if (langInput) langInput.value = lang;
+
+    const feedbackEl = form.id === 'newsletter-form'
+        ? document.getElementById('newsletter-msg')
+        : form.querySelector('.form-feedback');
+
+    const btn = form.querySelector('button[type="submit"]');
+    const oldText = btn ? btn.textContent : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+    }
+
+    try {
+        const res = await fetch('form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+        });
+        const data = await res.json();
+
+        if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+        }
+        if (data.ok) form.reset();
+    } catch (err) {
+        if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+        }
+    }
+});
+    const ALL_BUTTON_TRANSLATIONS = {
+    // Header & Chambres
+    'Réserver': 'Book Now',
+    'Découvrir la région': 'Discover the Region',
+    'Découvrir': 'Discover',
+
+    // Restaurant
+    'Voir la carte': 'View Menu',
+    'Réserver une table': 'Book a Table',
+
+    // Mariages & Réceptions
+    'En savoir plus': 'Learn More',
+    'Réserver un événement': 'Book an Event',
+
+    // Séminaires
+    'Espaces & Équipements': 'Spaces & Equipment',
+    'Réserver une salle': 'Book a Room',
+
+    // Spa & Bien-être
+    'Découvrir le Spa': 'Discover the Spa',
+    'Réserver un soin': 'Book a Treatment',
+
+    // Coffrets Cadeaux
+    'Nos offres cadeaux': 'Gift Offers',
+    'Offrir maintenant': 'Gift Now',
+
+    // Infos Pratiques
+    'Guide & Accès': 'Guide & Access',
+    'Nous contacter': 'Contact Us',
+
+    // Footer / Newsletter
+    "S'inscrire": 'Subscribe'
+};
+    function translateAllPageButtons(lang) {
+    document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+        // Ne pas toucher aux flèches ou points du carrousel
+        if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+            return;
+        }
+
+        if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+        }
+
+        if (lang === 'en') {
+            if (ALL_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = ALL_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+        } else {
+            btn.textContent = btn.dataset.frText;
+        }
+    });
+}
 </script>
 </body>
 </html>
