@@ -314,38 +314,44 @@
 
                     <!-- Formulaire de Devis -->
                     <div class="block-media">
-                        <form class="luxury-contact-form" onsubmit="event.preventDefault(); alert('Merci ! Votre demande de devis pour votre événement a bien été transmise à notre responsable des réceptions.');">
-                            <div class="form-group">
-                                <label for="event-name">Nom & Prénom</label>
-                                <input type="text" id="event-name" placeholder="Votre nom" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="event-email">Adresse E-mail</label>
-                                <input type="email" id="event-email" placeholder="email@exemple.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="event-phone">Téléphone</label>
-                                <input type="tel" id="event-phone" placeholder="06 00 00 00 00" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="event-type">Type d'Événement</label>
-                                <select id="event-type">
-                                    <option>Mariage</option>
-                                    <option>Réception Familiale / Anniversaire (12 à 60 pers.)</option>
-                                    <option>Groupe d'amis / Cyclistes</option>
-                                    <option>Autre événement</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="event-guests">Nombre d'invités estimé</label>
-                                <input type="number" id="event-guests" placeholder="Ex: 40" min="10" max="100">
-                            </div>
-                            <div class="form-group">
-                                <label for="event-message">Vos Souhaits (Hébergement, Menu, Dates...)</label>
-                                <textarea id="event-message" rows="3" placeholder="Racontez-nous votre projet..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn-gold" style="width: 100%; border: none; cursor: pointer; font-weight: 600;">Demander mon devis personnalisé</button>
-                        </form>
+<form class="luxury-contact-form cms-ajax-form" action="form-handler.php" method="POST">
+    <input type="hidden" name="form_type" value="mariage">
+    <input type="hidden" name="lang" value="fr">
+    <input type="hidden" name="page_source" value="mariages.html">
+    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="form-group">
+        <label for="event-name">Nom & Prénom</label>
+        <input type="text" id="event-name" name="name" placeholder="Votre nom" required>
+    </div>
+    <div class="form-group">
+        <label for="event-email">Adresse E-mail</label>
+        <input type="email" id="event-email" name="email" placeholder="email@exemple.com" required>
+    </div>
+    <div class="form-group">
+        <label for="event-phone">Téléphone</label>
+        <input type="tel" id="event-phone" name="phone" placeholder="06 00 00 00 00" required>
+    </div>
+    <div class="form-group">
+        <label for="event-type">Type d'Événement</label>
+        <select id="event-type" name="event_type">
+            <option value="Mariage">Mariage</option>
+            <option value="Réception Familiale / Anniversaire (12 à 60 pers.)">Réception Familiale / Anniversaire (12 à 60 pers.)</option>
+            <option value="Groupe d'amis / Cyclistes">Groupe d'amis / Cyclistes</option>
+            <option value="Autre événement">Autre événement</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="event-guests">Nombre d'invités estimé</label>
+        <input type="number" id="event-guests" name="guests" placeholder="Ex: 40" min="10" max="100">
+    </div>
+    <div class="form-group">
+        <label for="event-message">Vos Souhaits (Hébergement, Menu, Dates...)</label>
+        <textarea id="event-message" name="message" rows="3" placeholder="Racontez-nous votre projet..." required></textarea>
+    </div>
+    <button type="submit" class="btn-gold" style="width: 100%; border: none; cursor: pointer; font-weight: 600;">Demander mon devis personnalisé</button>
+    <p class="form-feedback" style="margin-top: 12px; font-weight: 500;"></p>
+</form>
                     </div>
                 </div>
             </div>
