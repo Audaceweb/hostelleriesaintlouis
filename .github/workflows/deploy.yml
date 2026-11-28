@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload files via SFTP
+      - name: Upload files via SCP
         env:
           GANDI_KEY: ${{ secrets.GANDI_SSH_KEY }}
         run: |
@@ -21,19 +21,6 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
 
-          {
-            for d in content img; do
-              if [ -d "$d" ]; then
-                find "$d" -type d | while read -r dir; do
-                  echo "-mkdir $dir"
-                done
-                find "$d" -type f | while read -r file; do
-                  echo "put $file $file"
-                done
-              fi
-            done
-            for f in *.html *.php *.css *.js *.ico; do
-              [ -f "$f" ] && echo "put $f"
-            done
-            echo "bye"
-          } | sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net
+          shopt -s nullglob
+          targets=(*.html *.php *.css *.js *.ico content img)
+          [ "${#targets[@]}" -gt 0 ] && scp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -r "${targets[@]}" 14169680@sftp.sd5.gpaas.net:./
