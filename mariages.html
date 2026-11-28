@@ -502,14 +502,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Fermeture avec la touche Échap du clavier
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && lightbox.style.display === 'flex') {
             closeLightbox();
         }
     });
 });
-    <script>
+    
 const BUTTON_TRANSLATIONS = {
     'Réserver': 'Book Now',
     'Demander un Devis': 'Request a Quote',
@@ -556,7 +555,6 @@ async function loadPageCMSContent() {
 
         const data = await response.json();
 
-        // Injection des données simples (textes et images avec data-cms="...")
         for (const [key, value] of Object.entries(data)) {
             if (Array.isArray(value)) continue;
 
@@ -571,7 +569,6 @@ async function loadPageCMSContent() {
             });
         }
 
-        // Injection de la grille de confiance (trust_grid_liste) sur mariages.html
         if (Array.isArray(data.trust_grid_liste)) {
             const trustGrid = document.querySelector('[data-cms-list="trust_grid_liste"]');
             if (trustGrid && trustGrid.firstElementChild) {
