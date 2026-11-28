@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infos Pratiques & Accès - Hostellerie Saint-Louis Bollezeele</title>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
@@ -47,18 +47,18 @@
             </ul> 
             
             <div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
+                <a href="#" class="lang-option active" data-lang="fr">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
+                <a href="#" class="lang-option" data-lang="en">EN</a>
             </div>
         </nav>
 
         <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
+                <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
+                <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
             </div>
             <button class="btn-reserver ReservitBookingButton" style="cursor: pointer;">Réserver</button>
         </div>
@@ -277,30 +277,36 @@
 
                     <!-- Formulaire de contact -->
                     <div class="block-media">
-                        <form class="luxury-contact-form" onsubmit="event.preventDefault(); alert('Votre message a bien été envoyé. Notre conciergerie vous répondra dans les plus brefs délais.');">
+                        <form class="luxury-contact-form cms-ajax-form" action="form-handler.php" method="POST">
+                            <input type="hidden" name="form_type" value="contact">
+                            <input type="hidden" name="lang" value="fr">
+                            <input type="hidden" name="page_source" value="infos.html">
+                            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
                             <div class="form-group">
                                 <label for="fullname">Nom & Prénom</label>
-                                <input type="text" id="fullname" placeholder="Jean Dupont" required>
+                                <input type="text" id="fullname" name="name" placeholder="Jean Dupont" required>
                             </div>
                             <div class="form-group">
                                 <label for="email">Adresse E-mail</label>
-                                <input type="email" id="email" placeholder="jean.dupont@example.com" required>
+                                <input type="email" id="email" name="email" placeholder="jean.dupont@example.com" required>
                             </div>
                             <div class="form-group">
                                 <label for="subject">Sujet de votre demande</label>
-                                <select id="subject">
-                                    <option>Réservation de séjour</option>
-                                    <option>Table au Restaurant PAUZE</option>
-                                    <option>Mariage & Réception</option>
-                                    <option>Séminaire d'entreprise</option>
-                                    <option>Autre demande</option>
+                                <select id="subject" name="event_type">
+                                    <option value="Réservation de séjour">Réservation de séjour</option>
+                                    <option value="Table au Restaurant PAUZE">Table au Restaurant PAUZE</option>
+                                    <option value="Mariage & Réception">Mariage & Réception</option>
+                                    <option value="Séminaire d'entreprise">Séminaire d'entreprise</option>
+                                    <option value="Autre demande">Autre demande</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="message">Votre Message</label>
-                                <textarea id="message" rows="4" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                                <textarea id="message" name="message" rows="4" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
                             </div>
                             <button type="submit" class="btn-gold" style="width: 100%; border: none; cursor: pointer; font-weight: 600;">Envoyer le message</button>
+                            <p class="form-feedback" style="margin-top: 12px; font-weight: 500;"></p>
                         </form>
                     </div>
                 </div>
@@ -308,7 +314,7 @@
         </section>
     </main>
 
-   <!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="main-footer-new">
         <div class="footer-container-grid">
             <div class="footer-left">
@@ -323,7 +329,10 @@
             <div class="footer-right">
                 <h3>Newsletter</h3>
                 <p>Recevez nos offres privilèges.</p>
-                <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
+                <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+                    <input type="hidden" name="form_type" value="newsletter">
+                    <input type="hidden" name="lang" value="fr">
+                    <input type="hidden" name="page_source" value="infos.html">
                     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
                     <input type="email" name="email" placeholder="Votre adresse email" required>
                     <button type="submit" class="btn-gold">S'inscrire</button>
@@ -344,68 +353,222 @@
 
     <!-- JavaScript -->
     <script src="script.js"></script>
- <script>
-  async function loadInfosCMSContent() {
-    try {
-      const lang = localStorage.getItem('site_lang') || 'fr';
+    <script>
+      const INFOS_BUTTON_TRANSLATIONS = {
+        'Réserver': 'Book Now',
+        'Envoyer le message': 'Send Message',
+        "S'inscrire": 'Subscribe'
+      };
 
-      let pageName = window.location.pathname.split('/').pop().replace('.html', '');
-      if (!pageName || pageName === '') {
-        pageName = 'infos';
+      const INFOS_FORM_TRANSLATIONS = {
+        'Nom & Prénom': 'Full Name',
+        'Adresse E-mail': 'Email Address',
+        'Sujet de votre demande': 'Subject of Your Request',
+        'Réservation de séjour': 'Stay Reservation',
+        'Table au Restaurant PAUZE': 'Table at PAUZE Restaurant',
+        'Mariage & Réception': 'Wedding & Reception',
+        "Séminaire d'entreprise": 'Corporate Seminar',
+        'Autre demande': 'Other Inquiry',
+        'Votre Message': 'Your Message',
+        'Jean Dupont': 'John Doe',
+        'jean.dupont@example.com': 'john.doe@example.com',
+        'Comment pouvons-nous vous aider ?': 'How can we help you?'
+      };
+
+      function updateLangButtonsState(lang) {
+        document.querySelectorAll('.lang-option').forEach(link => {
+          const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+          link.classList.toggle('active', linkLang === lang);
+        });
       }
 
-      const response = await fetch(`/content/${lang}/${pageName}.json`);
-      if (!response.ok) {
-        console.warn(`CMS : /content/${lang}/${pageName}.json introuvable (${response.status})`);
-        return;
-      }
-
-      const data = await response.json();
-
-      // Injection des données simples
-      for (const [key, value] of Object.entries(data)) {
-        if (Array.isArray(value)) continue;
-        const elements = document.querySelectorAll(`[data-cms="${key}"]`);
-        elements.forEach(element => {
-          if (element.tagName === 'IMG') {
-            if (value) element.src = value;
-          } else if (value !== null && value !== undefined) {
-            element.innerHTML = value;
+      function translateInfosButtons(lang) {
+        document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+          if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+          }
+          if (lang === 'en') {
+            if (INFOS_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+              btn.textContent = INFOS_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+          } else {
+            btn.textContent = btn.dataset.frText;
           }
         });
       }
 
-      // Gestion de la LISTE D'ACTUALITÉS dynamique
-      if (data.news && Array.isArray(data.news)) {
-        const newsContainer = document.getElementById('news-container');
-        if (newsContainer) {
-          newsContainer.innerHTML = '';
-          const linkLabel = lang === 'en' ? 'Learn more' : 'En savoir plus';
+      function translateInfosForm(lang) {
+        const form = document.querySelector('.luxury-contact-form');
+        if (!form) return;
 
-          data.news.forEach(item => {
-            const cardHTML = `
-              <article class="news-card">
-                <div class="news-img">
-                  <img src="${item.image || 'img/photo-restaurant.jpg'}" alt="${item.title || ''}">
-                </div>
-                <div class="news-content">
-                  <span class="news-date">${item.date || ''}</span>
-                  <h3>${item.title || ''}</h3>
-                  <p>${item.desc || ''}</p>
-                  <a href="#contact" class="news-link">${linkLabel} &rarr;</a>
-                </div>
-              </article>
-            `;
-            newsContainer.insertAdjacentHTML('beforeend', cardHTML);
-          });
+        form.querySelectorAll('label, option').forEach(el => {
+          if (!el.dataset.frText) {
+            el.dataset.frText = el.textContent.trim();
+          }
+          if (lang === 'en') {
+            if (INFOS_FORM_TRANSLATIONS[el.dataset.frText]) {
+              el.textContent = INFOS_FORM_TRANSLATIONS[el.dataset.frText];
+            }
+          } else {
+            el.textContent = el.dataset.frText;
+          }
+        });
+
+        form.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(field => {
+          if (!field.dataset.frPlaceholder) {
+            field.dataset.frPlaceholder = field.getAttribute('placeholder').trim();
+          }
+          if (lang === 'en') {
+            if (INFOS_FORM_TRANSLATIONS[field.dataset.frPlaceholder]) {
+              field.setAttribute('placeholder', INFOS_FORM_TRANSLATIONS[field.dataset.frPlaceholder]);
+            }
+          } else {
+            field.setAttribute('placeholder', field.dataset.frPlaceholder);
+          }
+        });
+
+        const nlEmail = document.querySelector('#newsletter-form input[type="email"]');
+        if (nlEmail) {
+          nlEmail.placeholder = lang === 'en' ? 'Your email address' : 'Votre adresse email';
         }
       }
-    } catch (error) {
-      console.error("Erreur lors de la lecture du contenu CMS :", error);
-    }
-  }
 
-  document.addEventListener('DOMContentLoaded', loadInfosCMSContent);
-</script>
+      function syncFormLangInputs(lang) {
+        document.querySelectorAll('form input[name="lang"]').forEach(input => {
+          input.value = lang;
+        });
+      }
+
+      async function loadInfosCMSContent() {
+        try {
+          const lang = localStorage.getItem('site_lang') || 'fr';
+          syncFormLangInputs(lang);
+
+          let pageName = window.location.pathname.split('/').pop().replace('.html', '');
+          if (!pageName || pageName === '') {
+            pageName = 'infos';
+          }
+
+          const response = await fetch(`content/${lang}/${pageName}.json`);
+          if (!response.ok) {
+            console.warn(`CMS : content/${lang}/${pageName}.json introuvable (${response.status})`);
+            return;
+          }
+
+          const data = await response.json();
+
+          for (const [key, value] of Object.entries(data)) {
+            if (Array.isArray(value)) continue;
+            const elements = document.querySelectorAll(`[data-cms="${key}"]`);
+            elements.forEach(element => {
+              if (element.tagName === 'IMG') {
+                if (value) element.src = String(value).replace(/^\/+/, '');
+              } else if (value !== null && value !== undefined) {
+                element.innerHTML = value;
+              }
+            });
+          }
+
+          if (data.news && Array.isArray(data.news)) {
+            const newsContainer = document.getElementById('news-container');
+            if (newsContainer) {
+              newsContainer.innerHTML = '';
+              const linkLabel = lang === 'en' ? 'Learn more' : 'En savoir plus';
+
+              data.news.forEach(item => {
+                const imgSrc = String(item.image || 'img/photo-restaurant.jpg').replace(/^\/+/, '');
+                const cardHTML = `
+                  <article class="news-card">
+                    <div class="news-img">
+                      <img src="${imgSrc}" alt="${item.title || ''}">
+                    </div>
+                    <div class="news-content">
+                      <span class="news-date">${item.date || ''}</span>
+                      <h3>${item.title || ''}</h3>
+                      <p>${item.desc || ''}</p>
+                      <a href="#contact" class="news-link">${linkLabel} &rarr;</a>
+                    </div>
+                  </article>
+                `;
+                newsContainer.insertAdjacentHTML('beforeend', cardHTML);
+              });
+            }
+          }
+        } catch (error) {
+          console.error("Erreur lors de la lecture du contenu CMS :", error);
+        }
+      }
+
+      function applyInfosLanguage(lang) {
+        const safeLang = lang === 'en' ? 'en' : 'fr';
+        localStorage.setItem('site_lang', safeLang);
+        updateLangButtonsState(safeLang);
+        translateInfosButtons(safeLang);
+        translateInfosForm(safeLang);
+        syncFormLangInputs(safeLang);
+        loadInfosCMSContent();
+      }
+
+      document.addEventListener('click', function (e) {
+        const langBtn = e.target.closest('.lang-option');
+        if (!langBtn) return;
+        e.preventDefault();
+
+        const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+        applyInfosLanguage(chosenLang);
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const currentLang = localStorage.getItem('site_lang') || 'fr';
+        applyInfosLanguage(currentLang);
+      });
+
+      document.addEventListener('submit', async function (e) {
+        const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+        if (!form) return;
+
+        e.preventDefault();
+        const lang = localStorage.getItem('site_lang') || 'fr';
+        syncFormLangInputs(lang);
+
+        const feedbackEl = form.id === 'newsletter-form'
+          ? document.getElementById('newsletter-msg')
+          : form.querySelector('.form-feedback');
+
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+        }
+
+        try {
+          const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+          });
+          const data = await res.json();
+
+          if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+          }
+          if (data.ok) {
+            form.reset();
+            syncFormLangInputs(lang);
+          }
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+          }
+        }
+      });
+    </script>
 </body>
 </html>
