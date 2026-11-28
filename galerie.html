@@ -3,67 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hostellerie Saint-Louis - Accueil</title>
+    <title>Galerie Photo - Hostellerie Saint-Louis</title>
     <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-</head>
-<body>
-
-    <div class="iframeClose" style="display:none; position:fixed; top:20px; right:40px; color:#000; font-size:35px; cursor:pointer; font-family:Arial; background: #fff; width: 45px; height: 45px; text-align: center; border-radius: 50%; line-height: 42px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 9999999;">&times;</div>
-    <iframe id="ReservitBookingIframe" src="https://premium.logishotels.com/engine/booking/233/1237" style="z-index:1; opacity:1; border:none; width:100%; height:100%; position:fixed; transform:translateY(0px); background:#fff; top:0; bottom:0; left:0; right:0; z-index:100000; transition:transform 450ms cubic-bezier(0.23, 1, 0.32, 1), opacity 450ms cubic-bezier(0.23, 1, 0.32, 1); display:none;"></iframe>
-
-    <header id="main-header">
-        <button class="hamburger-menu" id="hamburger-btn" aria-label="Ouvrir le menu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-        </button>
-
-        <div class="logo-container" id="logo-container">
-            <a href="index.html">
-                <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis Logo" class="logo-img">
-            </a>
-        </div>
-
-        <nav class="nav-bar" id="nav-bar">
-            <ul class="nav-links">
-                <li><a href="chambres.html">Chambres</a></li>
-                <li><a href="pauze.html">Restaurant</a></li>
-                <li><a href="mariages.html">Mariages & Réceptions</a></li>
-                <li><a href="seminaires.html">Séminaires</a></li>
-                <li><a href="spa.html">Spa & Bien-être</a></li>
-                <li><a href="galerie.html"class="active">Galerie</a></li>
-                <li><a href="coffrets.html">Coffrets Cadeaux</a></li>
-                <li><a href="infos.html">Infos Pratiques</a></li>
-            </ul>
-
-            <!-- Sélecteur de langue intégré spécifiquement pour la vue mobile (dans le menu burger) -->
-            <div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
-                <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
-            </div>
-        </nav>
-
-        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
-        <div class="header-actions">
-            <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
-                <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
-            </div>
-            <button class="btn-reserver ReservitBookingButton" style="cursor: pointer;">Réserver</button>
-        </div>
-    </header>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
         /* Styles spécifiques pour la galerie d'excellence */
@@ -149,7 +99,7 @@
         .lightbox-modal {
             display: none;
             position: fixed;
-            z-index: 9999;
+            z-index: 999999;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.9);
             justify-content: center;
@@ -173,105 +123,246 @@
 </head>
 <body>
 
-    <!-- HERO SECTION -->
-    <section class="page-hero-large" style="background-image: url('img/hostelerieindex.jpg'); background-size: cover; background-position: center; position: relative; height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center;">
-        <div class="hero-overlay" style="position: absolute; inset: 0; background: rgba(0,0,0,0.4);"></div>
-        <div class="hero-content" style="position: relative; z-index: 2; color: #fff;">
-            <span class="subtitle" data-cms="hero_subtitle">Immersions & Instants Vécus</span>
-            <h1 class="title" style="font-size: 3.5rem;" data-cms="hero_title">La Galerie Photo</h1>
-            <p class="hero-desc" data-cms="hero_desc">Explorez les espaces d'exception de l'Hostellerie Saint-Louis à travers notre regard.</p>
+    <div class="iframeClose" style="display:none; position:fixed; top:20px; right:40px; color:#000; font-size:35px; cursor:pointer; font-family:Arial; background: #fff; width: 45px; height: 45px; text-align: center; border-radius: 50%; line-height: 42px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 9999999;">&times;</div>
+    <iframe id="ReservitBookingIframe" src="https://premium.logishotels.com/engine/booking/233/1237" style="z-index:1; opacity:1; border:none; width:100%; height:100%; position:fixed; transform:translateY(0px); background:#fff; top:0; bottom:0; left:0; right:0; z-index:100000; transition:transform 450ms cubic-bezier(0.23, 1, 0.32, 1), opacity 450ms cubic-bezier(0.23, 1, 0.32, 1); display:none;"></iframe>
+
+    <header id="main-header">
+        <button class="hamburger-menu" id="hamburger-btn" aria-label="Ouvrir le menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="logo-container" id="logo-container">
+            <a href="index.html">
+                <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis Logo" class="logo-img">
+            </a>
         </div>
-    </section>
 
-    <!-- SECTION FILTRES ET GRILLE DYNAMIQUE -->
-    <section class="section-block block-creme">
-        <div class="container">
-            <!-- Boutons de tri par catégorie -->
-            <div class="gallery-filter-buttons" id="filter-buttons">
-                <button class="filter-btn active" data-filter="all">Tous</button>
-                <button class="filter-btn" data-filter="hotel">Chambres & Hôtel</button>
-                <button class="filter-btn" data-filter="restaurant">Restaurant PAUZE</button>
-                <button class="filter-btn" data-filter="spa">Spa & Bien-être</button>
-                <button class="filter-btn" data-filter="seminaires">Séminaires</button>
+        <nav class="nav-bar" id="nav-bar">
+            <ul class="nav-links">
+                <li><a href="chambres.html">Chambres</a></li>
+                <li><a href="pauze.html">Restaurant</a></li>
+                <li><a href="mariages.html">Mariages & Réceptions</a></li>
+                <li><a href="seminaires.html">Séminaires</a></li>
+                <li><a href="spa.html">Spa & Bien-être</a></li>
+                <li><a href="galerie.html" class="active">Galerie</a></li>
+                <li><a href="coffrets.html">Coffrets Cadeaux</a></li>
+                <li><a href="infos.html">Infos Pratiques</a></li>
+            </ul>
+
+            <!-- Sélecteur de langue intégré spécifiquement pour la vue mobile (dans le menu burger) -->
+            <div class="mobile-lang-switcher">
+                <a href="#" class="lang-option active" data-lang="fr">FR</a>
+                <span class="lang-separator">/</span>
+                <a href="#" class="lang-option" data-lang="en">EN</a>
             </div>
+        </nav>
 
-            <!-- Grille injectée par le CMS -->
-            <div class="gallery-grid" id="gallery-container">
-                <!-- Les photos seront injectées ici par le script -->
+        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
+        <div class="header-actions">
+            <div class="desktop-lang-switcher">
+                <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
+                <span class="lang-separator">/</span>
+                <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
+            </div>
+            <button class="btn-reserver ReservitBookingButton" style="cursor: pointer;">Réserver</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="page-hero-large" style="background-image: url('img/hostelerieindex.jpg'); background-size: cover; background-position: center; position: relative; height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="hero-overlay" style="position: absolute; inset: 0; background: rgba(0,0,0,0.4);"></div>
+            <div class="hero-content" style="position: relative; z-index: 2; color: #fff;">
+                <span class="subtitle" data-cms="hero_subtitle">Immersions & Instants Vécus</span>
+                <h1 class="title" style="font-size: 3.5rem;" data-cms="hero_title">La Galerie Photo</h1>
+                <p class="hero-desc" data-cms="hero_desc">Explorez les espaces d'exception de l'Hostellerie Saint-Louis à travers notre regard.</p>
+            </div>
+        </section>
+
+        <!-- SECTION FILTRES ET GRILLE DYNAMIQUE -->
+        <section class="section-block block-creme">
+            <div class="container">
+                <!-- Boutons de tri par catégorie -->
+                <div class="gallery-filter-buttons" id="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="hotel">Chambres & Hôtel</button>
+                    <button class="filter-btn" data-filter="restaurant">Restaurant PAUZE</button>
+                    <button class="filter-btn" data-filter="spa">Spa & Bien-être</button>
+                    <button class="filter-btn" data-filter="seminaires">Séminaires</button>
+                </div>
+
+                <!-- Grille injectée par le CMS -->
+                <div class="gallery-grid" id="gallery-container">
+                    <!-- Les photos seront injectées ici par le script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox pour zoomer sur les photos -->
+        <div class="lightbox-modal" id="lightbox">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <img id="lightbox-img" src="" alt="Agrandissement">
+            <p id="lightbox-caption" style="color: #fff; margin-top: 15px; font-size: 1.2rem; font-family: var(--font-subtitle);"></p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer-new">
+        <div class="footer-container-grid">
+            <div class="footer-left">
+                <h3>Hostellerie Saint-Louis</h3>
+                <p>47 Rue de l'Église, 59470 Bollezeele, France</p>
+                <p>Tél : <a href="tel:+33328688183">03 28 68 81 83</a></p>
+                <p>Email : <a href="mailto:contact@hostelleriesaintlouis.com">contact@hostelleriesaintlouis.com</a></p>
+            </div>
+            <div class="footer-center">
+                <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis" class="footer-logo-central">
+            </div>
+            <div class="footer-right">
+                <h3>Newsletter</h3>
+                <p>Recevez nos offres privilèges.</p>
+                <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+                    <input type="hidden" name="form_type" value="newsletter">
+                    <input type="hidden" name="lang" value="fr">
+                    <input type="hidden" name="page_source" value="galerie.html">
+                    <!-- anti-spam : champ invisible -->
+                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+                    <input type="email" name="email" placeholder="Votre adresse email" required>
+                    <button type="submit" class="btn-gold">S'inscrire</button>
+
+                    <label class="newsletter-consent">
+                        <input type="checkbox" required>
+                        J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
+                    </label>
+                    <p id="newsletter-msg" class="newsletter-msg"></p>
+                </form>
             </div>
         </div>
-    </section>
+        <div class="footer-bottom-legal">
+            <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a>
+            <p style="margin-top: 5px;">Fait par passion par <a href="https://audaceweb.fr" target="_blank" style="color: var(--color-gold); text-decoration: underline;">Audaceweb</a></p>
+            <p>&copy; 2026 Hostellerie Saint-Louis. Tous droits réservés.</p>
+        </div>
+    </footer>
 
-    <!-- Lightbox pour zoomer sur les photos -->
-    <div class="lightbox-modal" id="lightbox">
-        <button class="lightbox-close" id="lightbox-close">&times;</button>
-        <img id="lightbox-img" src="" alt="Agrandissement">
-        <p id="lightbox-caption" style="color: #fff; margin-top: 15px; font-size: 1.2rem; font-family: var(--font-subtitle);"></p>
-    </div>
-
-    <!-- SCRIPT DE CHARGEMENT DYNAMIQUE & FILTRAGE -->
+    <!-- SCRIPT DE CHARGEMENT DYNAMIQUE, TRADUCTION, FILTRAGE & NEWSLETTER -->
+    <script src="script.js"></script>
     <script>
-        async function loadGalleryContent() {
-            try {
-                const response = await fetch('content/galerie.json');
-                if (!response.ok) return;
-                const data = await response.json();
+        const GALLERY_BUTTON_TRANSLATIONS = {
+            'Réserver': 'Book Now',
+            "S'inscrire": 'Subscribe',
+            'Tous': 'All',
+            'Chambres & Hôtel': 'Rooms & Hotel',
+            'Restaurant PAUZE': 'PAUZE Restaurant',
+            'Spa & Bien-être': 'Spa & Wellness',
+            'Séminaires': 'Seminars'
+        };
 
-                // Injection des textes statiques simples
-                for (const [key, value] of Object.entries(data)) {
-                    if (Array.isArray(value)) continue;
-                    const elements = document.querySelectorAll(`[data-cms="${key}"]`);
-                    elements.forEach(el => {
-                        if (el.tagName === 'IMG') el.src = value;
-                        else if (value !== null) el.innerHTML = value;
-                    });
-                }
-
-                // Génération de la grille photo
-                const gridContainer = document.getElementById('gallery-container');
-                if (gridContainer && Array.isArray(data.photos)) {
-                    gridContainer.innerHTML = '';
-                    data.photos.forEach(photo => {
-                        const itemHTML = `
-                            <div class="gallery-item" data-category="${photo.category || 'all'}">
-                                <img src="${photo.image}" alt="${photo.title || 'Photo Hostellerie Saint-Louis'}" loading="lazy">
-                                <div class="gallery-overlay">
-                                    <span class="gallery-category-tag">${photo.category_label || ''}</span>
-                                    <h3 class="gallery-caption">${photo.title || ''}</h3>
-                                </div>
-                            </div>
-                        `;
-                        gridContainer.insertAdjacentHTML('beforeend', itemHTML);
-                    });
-
-                    // Activer le filtrage par catégorie après injection
-                    initFilters();
-                    // Activer la Lightbox au clic
-                    initLightbox();
-                }
-
-            } catch (error) {
-                console.log("Erreur chargement galerie", error);
+        const GALLERY_STATIC_TRANSLATIONS = {
+            hero_subtitle: { fr: 'Immersions & Instants Vécus', en: 'Immersions & Lived Moments' },
+            hero_title: { fr: 'La Galerie Photo', en: 'Photo Gallery' },
+            hero_desc: {
+                fr: "Explorez les espaces d'exception de l'Hostellerie Saint-Louis à travers notre regard.",
+                en: 'Explore the exceptional spaces of Hostellerie Saint-Louis through our eyes.'
             }
+        };
+
+        let currentFilter = 'all';
+
+        $(document).ready(function() {
+            $('.ReservitBookingButton').on('click', function(e) {
+                e.preventDefault();
+                $('#ReservitBookingIframe').css('display', 'block');
+                $('.iframeClose').css('display', 'block');
+                document.body.style.overflow = 'hidden';
+            });
+
+            $('.iframeClose').on('click', function() {
+                $('#ReservitBookingIframe').css('display', 'none');
+                $('.iframeClose').css('display', 'none');
+                document.body.style.overflow = '';
+            });
+        });
+
+        function updateLangButtonsState(lang) {
+            document.querySelectorAll('.lang-option').forEach(link => {
+                const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+                link.classList.toggle('active', linkLang === lang);
+            });
+        }
+
+        function translateGalleryButtons(lang) {
+            document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline, .filter-btn').forEach(btn => {
+                if (!btn.dataset.frText) {
+                    btn.dataset.frText = btn.textContent.trim();
+                }
+                if (lang === 'en') {
+                    if (GALLERY_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                        btn.textContent = GALLERY_BUTTON_TRANSLATIONS[btn.dataset.frText];
+                    }
+                } else {
+                    btn.textContent = btn.dataset.frText;
+                }
+            });
+        }
+
+        function applyStaticGalleryTranslations(lang) {
+            Object.entries(GALLERY_STATIC_TRANSLATIONS).forEach(([key, pair]) => {
+                document.querySelectorAll(`[data-cms="${key}"]`).forEach(el => {
+                    if (!el.dataset.frDefault) {
+                        el.dataset.frDefault = el.innerHTML;
+                    }
+                    el.innerHTML = lang === 'en' ? pair.en : el.dataset.frDefault;
+                });
+            });
+
+            const emailInput = document.querySelector('#newsletter-form input[type="email"]');
+            if (emailInput) {
+                emailInput.placeholder = lang === 'en' ? 'Your email address' : 'Votre adresse email';
+            }
+
+            const consentText = document.querySelector('#newsletter-form .newsletter-consent');
+            if (consentText) {
+                const checkbox = consentText.querySelector('input[type="checkbox"]');
+                const labelMsg = lang === 'en'
+                    ? ' I agree to receive the newsletter from Hostellerie Saint-Louis.'
+                    : " J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.";
+                if (checkbox) {
+                    consentText.innerHTML = '';
+                    consentText.appendChild(checkbox);
+                    consentText.appendChild(document.createTextNode(labelMsg));
+                }
+            }
+        }
+
+        function syncFormLangInputs(lang) {
+            document.querySelectorAll('form input[name="lang"]').forEach(input => {
+                input.value = lang;
+            });
+        }
+
+        function applyCurrentFilter() {
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (currentFilter === 'all' || item.getAttribute('data-category') === currentFilter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
         }
 
         function initFilters() {
             const buttons = document.querySelectorAll('.filter-btn');
-            const items = document.querySelectorAll('.gallery-item');
-
             buttons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     buttons.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    const filter = btn.getAttribute('data-filter');
-
-                    items.forEach(item => {
-                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                            item.style.display = 'block';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
+                    currentFilter = btn.getAttribute('data-filter');
+                    applyCurrentFilter();
                 });
             });
         }
@@ -281,24 +372,158 @@
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxCaption = document.getElementById('lightbox-caption');
             const closeBtn = document.getElementById('lightbox-close');
+            if (!lightbox || !lightboxImg || !closeBtn) return;
 
             document.querySelectorAll('.gallery-item').forEach(item => {
                 item.addEventListener('click', () => {
                     const img = item.querySelector('img');
-                    const caption = item.querySelector('.gallery-caption').textContent;
-                    lightboxImg.src = img.src;
-                    lightboxCaption.textContent = caption;
-                    lightbox.classList.add('active');
+                    const caption = item.querySelector('.gallery-caption');
+                    if (img) {
+                        lightboxImg.src = img.src;
+                        lightboxCaption.textContent = caption ? caption.textContent : '';
+                        lightbox.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
                 });
             });
 
-            closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+            const closeModal = () => {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            closeBtn.addEventListener('click', closeModal);
             lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) lightbox.classList.remove('active');
+                if (e.target === lightbox) closeModal();
             });
         }
 
-        document.addEventListener('DOMContentLoaded', loadGalleryContent);
+        async function loadGalleryContent() {
+            try {
+                const lang = localStorage.getItem('site_lang') || 'fr';
+                syncFormLangInputs(lang);
+
+                // Essaie d'abord content/<lang>/galerie.json puis content/galerie.json en secours
+                let response = await fetch(`content/${lang}/galerie.json`);
+                if (!response.ok) {
+                    response = await fetch('content/galerie.json');
+                }
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                // Injection des textes statiques simples
+                for (const [key, value] of Object.entries(data)) {
+                    if (Array.isArray(value)) continue;
+                    if (value === null || value === undefined || String(value).trim() === '') continue;
+                    const elements = document.querySelectorAll(`[data-cms="${key}"]`);
+                    elements.forEach(el => {
+                        if (el.tagName === 'IMG') el.src = String(value).replace(/^\/+/, '');
+                        else el.innerHTML = value;
+                    });
+                }
+
+                // Génération de la grille photo
+                const gridContainer = document.getElementById('gallery-container');
+                if (gridContainer && Array.isArray(data.photos)) {
+                    gridContainer.innerHTML = '';
+                    data.photos.forEach(photo => {
+                        const imgSrc = String(photo.image || '').replace(/^\/+/, '');
+                        const titleText = lang === 'en' && photo.title_en ? photo.title_en : (photo.title || '');
+                        const catLabel = lang === 'en' && photo.category_label_en ? photo.category_label_en : (photo.category_label || '');
+                        const itemHTML = `
+                            <div class="gallery-item" data-category="${photo.category || 'all'}">
+                                <img src="${imgSrc}" alt="${titleText || 'Photo Hostellerie Saint-Louis'}" loading="lazy">
+                                <div class="gallery-overlay">
+                                    <span class="gallery-category-tag">${catLabel}</span>
+                                    <h3 class="gallery-caption">${titleText}</h3>
+                                </div>
+                            </div>
+                        `;
+                        gridContainer.insertAdjacentHTML('beforeend', itemHTML);
+                    });
+
+                    applyCurrentFilter();
+                    initLightbox();
+                }
+
+            } catch (error) {
+                console.log("Erreur chargement galerie", error);
+            }
+        }
+
+        function applyGalleryLanguage(lang) {
+            const safeLang = lang === 'en' ? 'en' : 'fr';
+            localStorage.setItem('site_lang', safeLang);
+            updateLangButtonsState(safeLang);
+            applyStaticGalleryTranslations(safeLang);
+            translateGalleryButtons(safeLang);
+            syncFormLangInputs(safeLang);
+            loadGalleryContent();
+        }
+
+        document.addEventListener('click', function (e) {
+            const langBtn = e.target.closest('.lang-option');
+            if (!langBtn) return;
+            e.preventDefault();
+
+            const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+            applyGalleryLanguage(chosenLang);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initFilters();
+            const currentLang = localStorage.getItem('site_lang') || 'fr';
+            applyGalleryLanguage(currentLang);
+        });
+
+        // Envoi AJAX de la newsletter vers form-handler.php
+        document.addEventListener('submit', async function (e) {
+            const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+            if (!form) return;
+
+            e.preventDefault();
+            const lang = localStorage.getItem('site_lang') || 'fr';
+            syncFormLangInputs(lang);
+
+            const feedbackEl = form.id === 'newsletter-form'
+                ? document.getElementById('newsletter-msg')
+                : form.querySelector('.form-feedback');
+
+            const btn = form.querySelector('button[type="submit"]');
+            const oldText = btn ? btn.textContent : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+            }
+
+            try {
+                const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                const data = await res.json();
+
+                if (feedbackEl) {
+                    feedbackEl.textContent = data.message || '';
+                    feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+                }
+                if (data.ok) {
+                    form.reset();
+                    syncFormLangInputs(lang);
+                }
+            } catch (err) {
+                if (feedbackEl) {
+                    feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+                    feedbackEl.style.color = '#c62828';
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = oldText;
+                }
+            }
+        });
     </script>
 </body>
 </html>
