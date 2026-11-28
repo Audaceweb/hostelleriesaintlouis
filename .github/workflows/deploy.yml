@@ -21,7 +21,12 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
 
-          sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net << 'EOF'
-          put -r *.html *.php *.css *.js *.ico content img
-          bye
-          EOF
+          {
+            for d in content img; do
+              [ -d "$d" ] && echo "put -r $d"
+            done
+            for f in *.html *.php *.css *.js *.ico; do
+              [ -f "$f" ] && echo "put $f"
+            done
+            echo "bye"
+          } | sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net
