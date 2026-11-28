@@ -362,7 +362,6 @@
         </div>
     </footer>
 
-<!-- Fichiers JavaScript -->
     <script src="script.js"></script>
 <script>
 $(document).ready(function() {
@@ -370,15 +369,76 @@ $(document).ready(function() {
         e.preventDefault();
         $('#ReservitBookingIframe').css('display', 'block');
         $('.iframeClose').css('display', 'block');
-        document.body.style.overflow = 'hidden'; // Empêche le scroll en arrière-plan
+        document.body.style.overflow = 'hidden';
     });
 
     $('.iframeClose').on('click', function() {
         $('#ReservitBookingIframe').css('display', 'none');
         $('.iframeClose').css('display', 'none');
-        document.body.style.overflow = ''; // Restaure le scroll normal de la page
+        document.body.style.overflow = '';
     });
 });
+
+const ALL_BUTTON_TRANSLATIONS = {
+    // Header & Chambres
+    'Réserver': 'Book Now',
+    'Découvrir la région': 'Discover the Region',
+    'Découvrir': 'Discover',
+
+    // Restaurant
+    'Voir la carte': 'View Menu',
+    'Réserver une table': 'Book a Table',
+
+    // Mariages & Réceptions
+    'En savoir plus': 'Learn More',
+    'Réserver un événement': 'Book an Event',
+
+    // Séminaires
+    'Espaces & Équipements': 'Spaces & Equipment',
+    'Réserver une salle': 'Book a Room',
+
+    // Spa & Bien-être
+    'Découvrir le Spa': 'Discover the Spa',
+    'Réserver un soin': 'Book a Treatment',
+
+    // Coffrets Cadeaux
+    'Nos offres cadeaux': 'Gift Offers',
+    'Offrir maintenant': 'Gift Now',
+
+    // Infos Pratiques
+    'Guide & Accès': 'Guide & Access',
+    'Nous contacter': 'Contact Us',
+
+    // Footer / Newsletter
+    "S'inscrire": 'Subscribe'
+};
+
+function updateLangButtonsState(lang) {
+    document.querySelectorAll('.lang-option').forEach(link => {
+        const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+        link.classList.toggle('active', linkLang === lang);
+    });
+}
+
+function translateAllPageButtons(lang) {
+    document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+        if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+            return;
+        }
+
+        if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+        }
+
+        if (lang === 'en') {
+            if (ALL_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = ALL_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+        } else {
+            btn.textContent = btn.dataset.frText;
+        }
+    });
+}
 
 async function loadPageCMSContent() {
     try {
@@ -477,8 +537,31 @@ async function loadPageCMSContent() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', loadPageCMSContent);
-    document.addEventListener('submit', async function (e) {
+function applyIndexLanguage(lang) {
+    const safeLang = lang === 'en' ? 'en' : 'fr';
+    localStorage.setItem('site_lang', safeLang);
+    updateLangButtonsState(safeLang);
+    translateAllPageButtons(safeLang);
+    loadPageCMSContent();
+}
+
+document.addEventListener('click', function (e) {
+    const langBtn = e.target.closest('.lang-option');
+    if (!langBtn) return;
+    e.preventDefault();
+
+    const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+    applyIndexLanguage(chosenLang);
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const currentLang = localStorage.getItem('site_lang') || 'fr';
+    updateLangButtonsState(currentLang);
+    translateAllPageButtons(currentLang);
+    loadPageCMSContent();
+});
+
+document.addEventListener('submit', async function (e) {
     const form = e.target.closest('#newsletter-form, .cms-ajax-form');
     if (!form) return;
 
@@ -523,59 +606,6 @@ document.addEventListener('DOMContentLoaded', loadPageCMSContent);
         }
     }
 });
-    const ALL_BUTTON_TRANSLATIONS = {
-    // Header & Chambres
-    'Réserver': 'Book Now',
-    'Découvrir la région': 'Discover the Region',
-    'Découvrir': 'Discover',
-
-    // Restaurant
-    'Voir la carte': 'View Menu',
-    'Réserver une table': 'Book a Table',
-
-    // Mariages & Réceptions
-    'En savoir plus': 'Learn More',
-    'Réserver un événement': 'Book an Event',
-
-    // Séminaires
-    'Espaces & Équipements': 'Spaces & Equipment',
-    'Réserver une salle': 'Book a Room',
-
-    // Spa & Bien-être
-    'Découvrir le Spa': 'Discover the Spa',
-    'Réserver un soin': 'Book a Treatment',
-
-    // Coffrets Cadeaux
-    'Nos offres cadeaux': 'Gift Offers',
-    'Offrir maintenant': 'Gift Now',
-
-    // Infos Pratiques
-    'Guide & Accès': 'Guide & Access',
-    'Nous contacter': 'Contact Us',
-
-    // Footer / Newsletter
-    "S'inscrire": 'Subscribe'
-};
-    function translateAllPageButtons(lang) {
-    document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
-        // Ne pas toucher aux flèches ou points du carrousel
-        if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
-            return;
-        }
-
-        if (!btn.dataset.frText) {
-            btn.dataset.frText = btn.textContent.trim();
-        }
-
-        if (lang === 'en') {
-            if (ALL_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
-                btn.textContent = ALL_BUTTON_TRANSLATIONS[btn.dataset.frText];
-            }
-        } else {
-            btn.textContent = btn.dataset.frText;
-        }
-    });
-}
 </script>
 </body>
 </html>
