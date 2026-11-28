@@ -22,9 +22,6 @@ jobs:
           ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
 
           sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net << 'EOF'
-          -mkdir htdocs
-          cd htdocs
           put -r *.html *.php *.css *.js *.ico content img
           bye
-          EOF
           EOF
