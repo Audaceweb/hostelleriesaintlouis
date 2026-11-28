@@ -23,7 +23,14 @@ jobs:
 
           {
             for d in content img; do
-              [ -d "$d" ] && echo "put -r $d"
+              if [ -d "$d" ]; then
+                find "$d" -type d | while read -r dir; do
+                  echo "-mkdir $dir"
+                done
+                find "$d" -type f | while read -r file; do
+                  echo "put $file $file"
+                done
+              fi
             done
             for f in *.html *.php *.css *.js *.ico; do
               [ -f "$f" ] && echo "put $f"
