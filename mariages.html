@@ -509,53 +509,114 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
-    const BUTTON_TRANSLATIONS = {
-  'Réserver': 'Book Now',
-  'Demander un Devis': 'Request a Quote',
-  'Organiser votre mariage': 'Plan Your Wedding',
-  'Demander mon devis personnalisé': 'Request My Custom Quote',
-  "S'inscrire": 'Subscribe'
+    <script>
+const BUTTON_TRANSLATIONS = {
+    'Réserver': 'Book Now',
+    'Demander un Devis': 'Request a Quote',
+    'Organiser votre mariage': 'Plan Your Wedding',
+    'Demander mon devis personnalisé': 'Request My Custom Quote',
+    "S'inscrire": 'Subscribe'
 };
 
 function translateButtons(lang) {
-  document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
-    if (!btn.dataset.frText) {
-      btn.dataset.frText = btn.textContent.trim();
-    }
-    if (lang === 'en') {
-      if (BUTTON_TRANSLATIONS[btn.dataset.frText]) {
-        btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
-      }
-    } else {
-      btn.textContent = btn.dataset.frText;
-    }
-  });
+    document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
+        if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+        }
+        if (lang === 'en') {
+            if (BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+        } else {
+            btn.textContent = btn.dataset.frText;
+        }
+    });
 }
 
 function updateLangButtonsState(lang) {
-  document.querySelectorAll('.lang-option').forEach(link => {
-    const linkLang = link.getAttribute('data-lang') || link.textContent.trim().toLowerCase();
-    link.classList.toggle('active', linkLang === lang);
-  });
+    document.querySelectorAll('.lang-option').forEach(link => {
+        const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+        link.classList.toggle('active', linkLang === lang);
+    });
+}
+
+async function loadPageCMSContent() {
+    try {
+        const lang = localStorage.getItem('site_lang') || 'fr';
+        let pageName = window.location.pathname.split('/').pop().replace('.html', '');
+        if (!pageName || pageName === '') {
+            pageName = 'index';
+        }
+
+        const response = await fetch(`content/${lang}/${pageName}.json`);
+        if (!response.ok) {
+            console.warn(`Fichier introuvable : content/${lang}/${pageName}.json`);
+            return;
+        }
+
+        const data = await response.json();
+
+        // Injection des données simples (textes et images avec data-cms="...")
+        for (const [key, value] of Object.entries(data)) {
+            if (Array.isArray(value)) continue;
+
+            const elements = document.querySelectorAll(`[data-cms="${key}"]`);
+            elements.forEach(element => {
+                if (element.closest('[data-cms-list]')) return;
+                if (element.tagName === 'IMG') {
+                    if (value) element.src = value;
+                } else if (value !== null && value !== undefined) {
+                    element.innerHTML = value;
+                }
+            });
+        }
+
+        // Injection de la grille de confiance (trust_grid_liste) sur mariages.html
+        if (Array.isArray(data.trust_grid_liste)) {
+            const trustGrid = document.querySelector('[data-cms-list="trust_grid_liste"]');
+            if (trustGrid && trustGrid.firstElementChild) {
+                const templateHtml = trustGrid.firstElementChild.outerHTML;
+                trustGrid.innerHTML = '';
+                data.trust_grid_liste.forEach(item => {
+                    const wrap = document.createElement('div');
+                    wrap.innerHTML = templateHtml.trim();
+                    const clone = wrap.firstElementChild;
+                    const img = clone.querySelector('img[data-cms="image"]') || clone.querySelector('img');
+                    const titleEl = clone.querySelector('[data-cms="title"]');
+                    if (img && item.image) img.src = item.image;
+                    if (titleEl && item.title) titleEl.innerHTML = item.title;
+                    trustGrid.appendChild(clone);
+                });
+            }
+        }
+
+        if (typeof initCarousels === 'function') {
+            initCarousels();
+        }
+    } catch (error) {
+        console.error("Erreur lors du chargement du contenu CMS :", error);
+    }
 }
 
 document.addEventListener('click', function (e) {
-  const langBtn = e.target.closest('.lang-option');
-  if (!langBtn) return;
-  e.preventDefault();
+    const langBtn = e.target.closest('.lang-option');
+    if (!langBtn) return;
+    e.preventDefault();
 
-  const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase() === 'en' ? 'en' : 'fr';
-  localStorage.setItem('site_lang', chosenLang);
-  updateLangButtonsState(chosenLang);
-  translateButtons(chosenLang);
-  loadMariageCMSContent();
+    const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase() === 'en' ? 'en' : 'fr';
+    localStorage.setItem('site_lang', chosenLang);
+    updateLangButtonsState(chosenLang);
+    translateButtons(chosenLang);
+    loadPageCMSContent();
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-  const currentLang = localStorage.getItem('site_lang') || 'fr';
-  updateLangButtonsState(currentLang);
-  translateButtons(currentLang);
+    const currentLang = localStorage.getItem('site_lang') || 'fr';
+    updateLangButtonsState(currentLang);
+    translateButtons(currentLang);
+    loadPageCMSContent();
 });
+</script>
 </script>
 </body>
 </html>
