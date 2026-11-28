@@ -533,8 +533,9 @@
 <div class="footer-right">
     <h3>Newsletter</h3>
     <p>Recevez nos offres privilèges.</p>
-    <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
-        <!-- anti-spam : champ invisible -->
+    <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+        <input type="hidden" name="form_type" value="newsletter">
+        <input type="hidden" name="lang" value="fr">
         <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
         <input type="email" name="email" placeholder="Votre adresse email" required>
