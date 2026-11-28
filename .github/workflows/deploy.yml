@@ -20,7 +20,11 @@ jobs:
           printf '%s\n' "$GANDI_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
-          sftp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no 14169680@sftp.sd5.gpaas.net << 'EOF'
-          put -r *
+
+          sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net << 'EOF'
+          -mkdir htdocs
+          cd htdocs
+          put -r *.html *.php *.css *.js *.ico content img
           bye
+          EOF
           EOF
