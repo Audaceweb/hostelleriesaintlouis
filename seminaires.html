@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Séminaires & Événements Professionnels - Hostellerie Saint-Louis</title>
-   <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,21 +42,22 @@
                 <li><a href="infos.html">Infos Pratiques</a></li>
             </ul>
         
-<div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
+            <div class="mobile-lang-switcher">
+                <a href="#" class="lang-option active" data-lang="fr">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
+                <a href="#" class="lang-option" data-lang="en">EN</a>
             </div>
         </nav>
 
-        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
+        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Devis -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
+                <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
+                <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
             </div>
-        <a href="#devis-seminaire" class="btn-reserver">Demander un Devis</a>
+            <a href="#devis-seminaire" class="btn-reserver">Demander un Devis</a>
+        </div>
     </header>
 
     <main>
@@ -155,7 +156,7 @@
             </div>
         </section>
 
-       <section class="section-block block-creme reveal" id="section-capacites-seminaires">
+        <section class="section-block block-creme reveal" id="section-capacites-seminaires">
             <div class="container" style="max-width: 1100px; margin: 0 auto;">
                 <div style="text-align: center; margin-bottom: 40px;">
                     <span class="subtitle" data-cms="capacities_section_subtitle">Sur-Mesure & Modularité</span>
@@ -239,37 +240,43 @@
 
                     <!-- Formulaire de Devis Séminaire -->
                     <div class="block-media">
-                        <form class="luxury-contact-form" onsubmit="event.preventDefault(); alert('Merci ! Votre demande de devis séminaire a bien été transmise à notre service commercial. Nous vous recontacterons sous 24h.');">
+                        <form class="luxury-contact-form cms-ajax-form" action="form-handler.php" method="POST">
+                            <input type="hidden" name="form_type" value="seminaire">
+                            <input type="hidden" name="lang" value="fr">
+                            <input type="hidden" name="page_source" value="seminaires.html">
+                            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
                             <div class="form-group">
                                 <label for="sem-company">Nom de l'Entreprise</label>
-                                <input type="text" id="sem-company" placeholder="Votre entreprise" required>
+                                <input type="text" id="sem-company" name="company" placeholder="Votre entreprise" required>
                             </div>
                             <div class="form-group">
                                 <label for="sem-name">Nom du Contact</label>
-                                <input type="text" id="sem-name" placeholder="Nom & Prénom" required>
+                                <input type="text" id="sem-name" name="name" placeholder="Nom & Prénom" required>
                             </div>
                             <div class="form-group">
                                 <label for="sem-email">Adresse E-mail Professionnelle</label>
-                                <input type="email" id="sem-email" placeholder="contact@entreprise.com" required>
+                                <input type="email" id="sem-email" name="email" placeholder="contact@entreprise.com" required>
                             </div>
                             <div class="form-group">
                                 <label for="sem-format">Format de l'Événement</label>
-                                <select id="sem-format">
-                                    <option>Séminaire Résidentiel (avec hébergement)</option>
-                                    <option>Journée d'Étude (sans hébergement)</option>
-                                    <option>Comité de Direction / Réunion</option>
-                                    <option>Soirée d'Entreprise / Dîner</option>
+                                <select id="sem-format" name="event_type">
+                                    <option value="Séminaire Résidentiel (avec hébergement)">Séminaire Résidentiel (avec hébergement)</option>
+                                    <option value="Journée d'Étude (sans hébergement)">Journée d'Étude (sans hébergement)</option>
+                                    <option value="Comité de Direction / Réunion">Comité de Direction / Réunion</option>
+                                    <option value="Soirée d'Entreprise / Dîner">Soirée d'Entreprise / Dîner</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="sem-participants">Nombre de Participants</label>
-                                <input type="number" id="sem-participants" placeholder="Ex: 15" min="5" max="60" required>
+                                <input type="number" id="sem-participants" name="guests" placeholder="Ex: 15" min="5" max="60" required>
                             </div>
                             <div class="form-group">
                                 <label for="sem-message">Détails de votre projet (Dates, besoins spécifiques...)</label>
-                                <textarea id="sem-message" rows="3" placeholder="Racontez-nous vos attentes..." required></textarea>
+                                <textarea id="sem-message" name="message" rows="3" placeholder="Racontez-nous vos attentes..." required></textarea>
                             </div>
                             <button type="submit" class="btn-gold" style="width: 100%; border: none; cursor: pointer; font-weight: 600;">Recevoir votre proposition sur-mesure</button>
+                            <p class="form-feedback" style="margin-top: 12px; font-weight: 500;"></p>
                         </form>
                     </div>
                 </div>
@@ -277,7 +284,7 @@
         </section>
     </main>
 
-<!-- FOOTER -->
+    <!-- FOOTER -->
     <footer class="main-footer-new">
         <div class="footer-container-grid">
             <div class="footer-left">
@@ -289,23 +296,26 @@
             <div class="footer-center">
                 <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis" class="footer-logo-central">
             </div>
-<div class="footer-right">
-    <h3>Newsletter</h3>
-    <p>Recevez nos offres privilèges.</p>
-    <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
-        <!-- anti-spam : champ invisible -->
-        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="footer-right">
+                <h3>Newsletter</h3>
+                <p>Recevez nos offres privilèges.</p>
+                <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+                    <input type="hidden" name="form_type" value="newsletter">
+                    <input type="hidden" name="lang" value="fr">
+                    <input type="hidden" name="page_source" value="seminaires.html">
+                    <!-- anti-spam : champ invisible -->
+                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-        <input type="email" name="email" placeholder="Votre adresse email" required>
-        <button type="submit" class="btn-gold">S'inscrire</button>
+                    <input type="email" name="email" placeholder="Votre adresse email" required>
+                    <button type="submit" class="btn-gold">S'inscrire</button>
 
-        <label class="newsletter-consent">
-            <input type="checkbox" required>
-            J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
-        </label>
-        <p id="newsletter-msg" class="newsletter-msg"></p>
-    </form>
-</div>
+                    <label class="newsletter-consent">
+                        <input type="checkbox" required>
+                        J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
+                    </label>
+                    <p id="newsletter-msg" class="newsletter-msg"></p>
+                </form>
+            </div>
         </div>
         <div class="footer-bottom-legal">
             <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a>
@@ -316,72 +326,277 @@
 
     <!-- JavaScript -->
     <script src="script.js"></script>
-<script>
-  async function loadSeminaireCMSContent() {
-    try {
-      const lang = localStorage.getItem('site_lang') || 'fr';
+    <script>
+      const SEMINAIRES_BUTTON_TRANSLATIONS = {
+        'Demander un Devis': 'Request a Quote',
+        'Organiser votre séminaire': 'Plan Your Seminar',
+        'Recevoir votre proposition sur-mesure': 'Receive Your Custom Proposal',
+        "S'inscrire": 'Subscribe'
+      };
 
-      // 1. Détection automatique de la page actuelle (ex: "seminaire.html" -> "seminaire")
-      let pageName = window.location.pathname.split('/').pop().replace('.html', '');
-      if (!pageName || pageName === '') {
-        pageName = 'seminaire';
+      const SEMINAIRES_FORM_TRANSLATIONS = {
+        "Nom de l'Entreprise": 'Company Name',
+        'Nom du Contact': 'Contact Name',
+        'Adresse E-mail Professionnelle': 'Business Email Address',
+        "Format de l'Événement": 'Event Format',
+        'Séminaire Résidentiel (avec hébergement)': 'Residential Seminar (with accommodation)',
+        "Journée d'Étude (sans hébergement)": 'Study Day (without accommodation)',
+        'Comité de Direction / Réunion': 'Executive Committee / Meeting',
+        "Soirée d'Entreprise / Dîner": 'Corporate Evening / Dinner',
+        'Nombre de Participants': 'Number of Participants',
+        'Détails de votre projet (Dates, besoins spécifiques...)': 'Project Details (Dates, specific needs...)',
+        'Votre entreprise': 'Your company',
+        'Nom & Prénom': 'Full Name',
+        'contact@entreprise.com': 'contact@company.com',
+        'Ex: 15': 'Ex: 15',
+        'Racontez-nous vos attentes...': 'Tell us about your expectations...'
+      };
+
+      function cleanMediaPath(p) {
+        return typeof p === 'string' ? p.replace(/^\/+/, '') : '';
       }
 
-      // 2. Chargement du fichier JSON correspondant selon la langue (avec slash absolu /)
-      const response = await fetch(`/content/${lang}/${pageName}.json`);
-      if (!response.ok) {
-        console.warn(`CMS : /content/${lang}/${pageName}.json introuvable (${response.status})`);
-        return; // Si le fichier JSON n'existe pas encore, on garde le HTML de base
+      function updateLangButtonsState(lang) {
+        document.querySelectorAll('.lang-option').forEach(link => {
+          const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+          link.classList.toggle('active', linkLang === lang);
+        });
       }
 
-      const data = await response.json();
-
-      // 3. Injection des données simples (Textes & Images avec data-cms)
-      for (const [key, value] of Object.entries(data)) {
-        // Si c'est une liste (comme les actualités), on la traite séparément ci-dessous
-        if (Array.isArray(value)) continue;
-
-        const elements = document.querySelectorAll(`[data-cms="${key}"]`);
-        elements.forEach(element => {
-          if (element.tagName === 'IMG') {
-            if (value) element.src = value;
-          } else if (value !== null && value !== undefined) {
-            element.innerHTML = value;
+      function translateSeminairesButtons(lang) {
+        document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+          if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+            return;
+          }
+          if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+          }
+          if (lang === 'en') {
+            if (SEMINAIRES_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+              btn.textContent = SEMINAIRES_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+          } else {
+            btn.textContent = btn.dataset.frText;
           }
         });
       }
 
-      // 4. Gestion éventuelle d'une LISTE D'ACTUALITÉS dynamique
-      if (data.home_news && Array.isArray(data.home_news)) {
-        const newsContainer = document.querySelector('.news-grid');
-        if (newsContainer) {
-          newsContainer.innerHTML = '';
-          const linkLabel = lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus';
-
-          data.home_news.forEach(item => {
-            const cardHTML = `
-              <article class="news-card">
-                <div class="news-img"><img src="${item.image || 'img/jazzindex.jfif'}" alt="${item.title || ''}"></div>
-                <div class="news-content">
-                  <span class="news-date">${item.date || ''}</span>
-                  <h3>${item.title || ''}</h3>
-                  <p>${item.desc || ''}</p>
-                  <a href="#reservation" class="news-link">${linkLabel} &rarr;</a>
-                </div>
-              </article>
-            `;
-            newsContainer.insertAdjacentHTML('beforeend', cardHTML);
+      function translateSeminairesForm(lang) {
+        const form = document.querySelector('.luxury-contact-form');
+        if (form) {
+          form.querySelectorAll('label, option').forEach(el => {
+            if (!el.dataset.frText) {
+              el.dataset.frText = el.textContent.trim();
+            }
+            if (lang === 'en') {
+              if (SEMINAIRES_FORM_TRANSLATIONS[el.dataset.frText]) {
+                el.textContent = SEMINAIRES_FORM_TRANSLATIONS[el.dataset.frText];
+              }
+            } else {
+              el.textContent = el.dataset.frText;
+            }
           });
+
+          form.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(field => {
+            if (!field.dataset.frPlaceholder) {
+              field.dataset.frPlaceholder = field.getAttribute('placeholder').trim();
+            }
+            if (lang === 'en') {
+              if (SEMINAIRES_FORM_TRANSLATIONS[field.dataset.frPlaceholder]) {
+                field.setAttribute('placeholder', SEMINAIRES_FORM_TRANSLATIONS[field.dataset.frPlaceholder]);
+              }
+            } else {
+              field.setAttribute('placeholder', field.dataset.frPlaceholder);
+            }
+          });
+        }
+
+        const nlEmail = document.querySelector('#newsletter-form input[type="email"]');
+        if (nlEmail) {
+          nlEmail.placeholder = lang === 'en' ? 'Your email address' : 'Votre adresse email';
+        }
+
+        const consentText = document.querySelector('#newsletter-form .newsletter-consent');
+        if (consentText) {
+          const checkbox = consentText.querySelector('input[type="checkbox"]');
+          const labelMsg = lang === 'en'
+            ? ' I agree to receive the newsletter from Hostellerie Saint-Louis.'
+            : " J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.";
+          if (checkbox) {
+            consentText.innerHTML = '';
+            consentText.appendChild(checkbox);
+            consentText.appendChild(document.createTextNode(labelMsg));
+          }
         }
       }
 
-    } catch (error) {
-      console.log("Lecture du contenu CMS (seminaire)...", error);
-    }
-  }
+      function syncFormLangInputs(lang) {
+        document.querySelectorAll('form input[name="lang"]').forEach(input => {
+          input.value = lang;
+        });
+      }
 
-  // Lancement automatique au chargement de la page
-  document.addEventListener('DOMContentLoaded', loadSeminaireCMSContent);
-</script>
+      async function loadSeminaireCMSContent() {
+        try {
+          const lang = localStorage.getItem('site_lang') || 'fr';
+          syncFormLangInputs(lang);
+
+          let pageName = window.location.pathname.split('/').pop().replace('.html', '');
+          if (!pageName || pageName === '') {
+            pageName = 'seminaires';
+          }
+
+          let response = await fetch(`content/${lang}/${pageName}.json`);
+          if (!response.ok && pageName === 'seminaires') {
+            response = await fetch(`content/${lang}/seminaire.json`);
+          }
+          if (!response.ok) {
+            return;
+          }
+
+          const data = await response.json();
+
+          for (const [key, value] of Object.entries(data)) {
+            if (Array.isArray(value)) continue;
+            if (value === null || value === undefined || String(value).trim() === '') continue;
+
+            const elements = document.querySelectorAll(`[data-cms="${key}"]`);
+            elements.forEach(element => {
+              if (element.closest('[data-cms-list]')) return;
+              if (element.tagName === 'IMG') {
+                element.src = cleanMediaPath(value);
+              } else {
+                element.innerHTML = value;
+              }
+            });
+          }
+
+          if (Array.isArray(data.seminar_capacities_liste)) {
+            const capGrid = document.querySelector('[data-cms-list="seminar_capacities_liste"]');
+            if (capGrid && capGrid.firstElementChild) {
+              const templateHtml = capGrid.firstElementChild.outerHTML;
+              capGrid.innerHTML = '';
+              data.seminar_capacities_liste.forEach(item => {
+                const wrap = document.createElement('div');
+                wrap.innerHTML = templateHtml.trim();
+                const clone = wrap.firstElementChild;
+                const nameEl = clone.querySelector('[data-cms="room_name"]');
+                const sizeEl = clone.querySelector('[data-cms="room_size"]');
+                const capEl = clone.querySelector('[data-cms="room_capacity"]');
+                const descEl = clone.querySelector('[data-cms="room_desc"]');
+                if (nameEl && item.room_name) nameEl.innerHTML = item.room_name;
+                if (sizeEl && item.room_size) sizeEl.innerHTML = item.room_size;
+                if (capEl && item.room_capacity) capEl.innerHTML = item.room_capacity;
+                if (descEl && item.room_desc) descEl.innerHTML = item.room_desc;
+                capGrid.appendChild(clone);
+              });
+            }
+          }
+
+          if (data.home_news && Array.isArray(data.home_news)) {
+            const newsContainer = document.querySelector('.news-grid');
+            if (newsContainer) {
+              newsContainer.innerHTML = '';
+              const linkLabel = lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus';
+
+              data.home_news.forEach(item => {
+                const imgSrc = cleanMediaPath(item.image || 'img/jazzindex.jfif');
+                const cardHTML = `
+                  <article class="news-card">
+                    <div class="news-img"><img src="${imgSrc}" alt="${item.title || ''}"></div>
+                    <div class="news-content">
+                      <span class="news-date">${item.date || ''}</span>
+                      <h3>${item.title || ''}</h3>
+                      <p>${item.desc || ''}</p>
+                      <a href="#reservation" class="news-link">${linkLabel} &rarr;</a>
+                    </div>
+                  </article>
+                `;
+                newsContainer.insertAdjacentHTML('beforeend', cardHTML);
+              });
+            }
+          }
+
+          if (typeof initCarousels === 'function') {
+            initCarousels();
+          }
+
+        } catch (error) {
+          console.log("Lecture du contenu CMS (seminaires)...", error);
+        }
+      }
+
+      function applySeminairesLanguage(lang) {
+        const safeLang = lang === 'en' ? 'en' : 'fr';
+        localStorage.setItem('site_lang', safeLang);
+        updateLangButtonsState(safeLang);
+        translateSeminairesButtons(safeLang);
+        translateSeminairesForm(safeLang);
+        syncFormLangInputs(safeLang);
+        loadSeminaireCMSContent();
+      }
+
+      document.addEventListener('click', function (e) {
+        const langBtn = e.target.closest('.lang-option');
+        if (!langBtn) return;
+        e.preventDefault();
+
+        const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+        applySeminairesLanguage(chosenLang);
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const currentLang = localStorage.getItem('site_lang') || 'fr';
+        applySeminairesLanguage(currentLang);
+      });
+
+      // Envoi AJAX des formulaires et de la newsletter vers form-handler.php
+      document.addEventListener('submit', async function (e) {
+        const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+        if (!form) return;
+
+        e.preventDefault();
+        const lang = localStorage.getItem('site_lang') || 'fr';
+        syncFormLangInputs(lang);
+
+        const feedbackEl = form.id === 'newsletter-form'
+          ? document.getElementById('newsletter-msg')
+          : form.querySelector('.form-feedback');
+
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+        }
+
+        try {
+          const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+          });
+          const data = await res.json();
+
+          if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+          }
+          if (data.ok) {
+            form.reset();
+            syncFormLangInputs(lang);
+          }
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+          }
+        }
+      });
+    </script>
 </body>
 </html>
