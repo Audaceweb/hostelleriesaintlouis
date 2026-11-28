@@ -9,17 +9,13 @@
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <!-- Polices Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
-    
-    <!-- Feuille de style principale -->
-    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- ENTÊTE / HEADER (Non modifiable par le CMS) -->
     <header id="main-header">
         <button class="hamburger-menu" id="hamburger-btn" aria-label="Ouvrir le menu">
             <span class="bar"></span>
@@ -46,20 +42,20 @@
             </ul>
         </nav>
             <div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
-                <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
-            </div>
-        </nav>
+    <a href="#" class="lang-option" data-lang="fr">FR</a>
+    <span class="lang-separator">/</span>
+    <a href="#" class="lang-option" data-lang="en">EN</a>
+</div>
+</nav>
 
-        <div class="header-actions">
-            <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
-                <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
-            </div>
-             <a href="#devis-evenement" class="btn-reserver">Demander un Devis</a>
-        </div>
+<div class="header-actions">
+    <div class="desktop-lang-switcher">
+        <a href="#" class="lang-option" data-lang="fr" title="Français">FR</a>
+        <span class="lang-separator">/</span>
+        <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
+    </div>
+    <a href="#devis-evenement" class="btn-reserver">Demander un Devis</a>
+</div>
     </header>
 
     <main>
@@ -512,6 +508,53 @@ document.addEventListener('DOMContentLoaded', function() {
             closeLightbox();
         }
     });
+});
+    const BUTTON_TRANSLATIONS = {
+  'Réserver': 'Book Now',
+  'Demander un Devis': 'Request a Quote',
+  'Organiser votre mariage': 'Plan Your Wedding',
+  'Demander mon devis personnalisé': 'Request My Custom Quote',
+  "S'inscrire": 'Subscribe'
+};
+
+function translateButtons(lang) {
+  document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
+    if (!btn.dataset.frText) {
+      btn.dataset.frText = btn.textContent.trim();
+    }
+    if (lang === 'en') {
+      if (BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+        btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
+      }
+    } else {
+      btn.textContent = btn.dataset.frText;
+    }
+  });
+}
+
+function updateLangButtonsState(lang) {
+  document.querySelectorAll('.lang-option').forEach(link => {
+    const linkLang = link.getAttribute('data-lang') || link.textContent.trim().toLowerCase();
+    link.classList.toggle('active', linkLang === lang);
+  });
+}
+
+document.addEventListener('click', function (e) {
+  const langBtn = e.target.closest('.lang-option');
+  if (!langBtn) return;
+  e.preventDefault();
+
+  const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase() === 'en' ? 'en' : 'fr';
+  localStorage.setItem('site_lang', chosenLang);
+  updateLangButtonsState(chosenLang);
+  translateButtons(chosenLang);
+  loadMariageCMSContent();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const currentLang = localStorage.getItem('site_lang') || 'fr';
+  updateLangButtonsState(currentLang);
+  translateButtons(currentLang);
 });
 </script>
 </body>
