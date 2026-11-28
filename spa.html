@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spa Saint-Louis & Bien-être - Hostellerie Saint-Louis</title>
     <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
@@ -41,22 +41,23 @@
                 <li><a href="coffrets.html">Coffrets Cadeaux</a></li>
                 <li><a href="infos.html">Infos Pratiques</a></li>
             </ul>
-        </nav>
-<div class="mobile-lang-switcher">
-                <a href="#" class="lang-option active">FR</a>
+
+            <div class="mobile-lang-switcher">
+                <a href="#" class="lang-option active" data-lang="fr">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option">EN</a>
+                <a href="#" class="lang-option" data-lang="en">EN</a>
             </div>
         </nav>
 
         <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
-                <a href="#" class="lang-option active" title="Français">FR</a>
+                <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
                 <span class="lang-separator">/</span>
-                <a href="#" class="lang-option" title="English">EN</a>
+                <a href="#" class="lang-option" data-lang="en" title="English">EN</a>
             </div>
-        <a href="#reservation-spa" class="btn-reserver">Réserver le Spa</a>
+            <a href="#reservation-spa" class="btn-reserver">Réserver le Spa</a>
+        </div>
     </header>
 
     <main>
@@ -77,7 +78,7 @@
                     <span class="subtitle" data-cms="spa_intro_subtitle">Voyage des Sens & Partenariat Nohèm</span>
                     <h2 class="title" style="font-size: 3rem;" data-cms="spa_intro_title">Un Espace d'Exception de 130 m²</h2>
                     <p class="body-text" style="max-width: 850px; margin: 15px auto 0 auto;" data-cms="spa_intro_desc">
-                        130 m² dédiés à la détente, avant de rejoindre l'espace de soins[cite: 10]. Nos rituels s'inspirent des traditions du monde en partenariat avec la marque de cosmétique bio <strong>Nohèm</strong> (fabriquée en France à Guérande)[cite: 9, 11].
+                        130 m² dédiés à la détente, avant de rejoindre l'espace de soins. Nos rituels s'inspirent des traditions du monde en partenariat avec la marque de cosmétique bio <strong>Nohèm</strong> (fabriquée en France à Guérande).
                     </p>
                 </div>
 
@@ -125,11 +126,11 @@
 
                 <!-- Info préalable avant soin -->
                 <div style="background: rgba(220,178,84,0.1); border-left: 3px solid var(--color-gold); padding: 20px; border-radius: 4px; margin-top: 40px;">
-                    <strong style="color: var(--color-gold); font-size: 1.05rem; display: block; margin-bottom: 8px;">ℹ️ À savoir avant votre soin :</strong>
+                    <strong style="color: var(--color-gold); font-size: 1.05rem; display: block; margin-bottom: 8px;" data-cms="spa_before_title">ℹ️ À savoir avant votre soin :</strong>
                     <ul style="margin: 0; padding-left: 20px; color: #444; font-size: 0.95rem; line-height: 1.6;">
-                        <li>Temps d'accueil et d'installation inclus[cite: 9].</li>
-                        <li>Une collation vous est offerte à l'issue du soin[cite: 9].</li>
-                        <li>Merci de prévoir 15 minutes supplémentaires à la durée indiquée du soin[cite: 9].</li>
+                        <li data-cms="spa_before1">Temps d'accueil et d'installation inclus.</li>
+                        <li data-cms="spa_before2">Une collation vous est offerte à l'issue du soin.</li>
+                        <li data-cms="spa_before3">Merci de prévoir 15 minutes supplémentaires à la durée indiquée du soin.</li>
                     </ul>
                 </div>
             </div>
@@ -146,14 +147,14 @@
                         <div class="spa-price-tag">
                             <div>
                                 <strong data-cms="t1_title">Clients Extérieurs (Accès Spa 2h)</strong>
-                                <p data-cms="t1_price">34 € / personne (Jacuzzi, bassin de nage, hammam, sauna)[cite: 14]</p>
-                                <small style="color: var(--color-gold); display: block; margin-top: 4px;">✨ -50% sur l'accès si un soin est réservé le même jour[cite: 14]</small>
+                                <p data-cms="t1_price">34 € / personne (Jacuzzi, bassin de nage, hammam, sauna)</p>
+                                <small style="color: var(--color-gold); display: block; margin-top: 4px;" data-cms="t1_promo">✨ -50% sur l'accès si un soin est réservé le même jour</small>
                             </div>
                         </div>
                         <div class="spa-price-tag">
                             <div>
                                 <strong data-cms="t2_title">Résidents de l'Hôtel</strong>
-                                <p data-cms="t2_price">Accès offert avec un soin + 10% de réduction sur l'ensemble des soins[cite: 14]</p>
+                                <p data-cms="t2_price">Accès offert avec un soin + 10% de réduction sur l'ensemble des soins</p>
                             </div>
                         </div>
                     </div>
@@ -185,18 +186,18 @@
         </section>
 
         <!-- NOUVELLE CARTE DES SOINS OFFICIELLE (NOHÈM & RITUELS) -->
-<section class="section-block block-creme reveal" id="carte-soins">
-    <div class="container" style="max-width: 1000px; margin: 0 auto; text-align: center;">
-        <span class="subtitle" data-cms="soins_subtitle">Voyage des Sens & Rituels du Monde</span>
-        <h2 class="title" style="font-size: 3rem; margin-bottom: 10px;" data-cms="soins_title">La Carte des Soins</h2>
-        <p class="body-text" style="font-family: var(--font-body); max-width: 750px; margin: 0 auto 30px auto;" data-cms="soins_desc">
-            Prestations réalisées par une praticienne professionnelle bien-être et esthéticienne. Réservation obligatoire.
-        </p>
+        <section class="section-block block-creme reveal" id="carte-soins">
+            <div class="container" style="max-width: 1000px; margin: 0 auto; text-align: center;">
+                <span class="subtitle" data-cms="soins_subtitle">Voyage des Sens & Rituels du Monde</span>
+                <h2 class="title" style="font-size: 3rem; margin-bottom: 10px;" data-cms="soins_title">La Carte des Soins</h2>
+                <p class="body-text" style="font-family: var(--font-body); max-width: 750px; margin: 0 auto 30px auto;" data-cms="soins_desc">
+                    Prestations réalisées par une praticienne professionnelle bien-être et esthéticienne. Réservation obligatoire.
+                </p>
 
-        <div class="treatment-card-luxury" id="spa-categories-container">
-        </div>
-    </div>
-</section>
+                <div class="treatment-card-luxury" id="spa-categories-container">
+                </div>
+            </div>
+        </section>
 
         <!-- FORMULAIRE DE RÉSERVATION -->
         <section class="section-block block-bleu reveal" id="reservation-spa" style="background-color: #121217 !important;">
@@ -220,36 +221,46 @@
                             <p style="color: #fff; font-size: 1.05rem;" data-cms="phone_cta_text">Réservation par téléphone :</p>
                             <a href="tel:+33328688183" class="btn-gold" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 10px;">
                                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                03 28 68 81 83
+                                <span>03 28 68 81 83</span>
                             </a>
                         </div>
                     </div>
 
                     <!-- Formulaire -->
                     <div class="block-media">
-                        <form class="luxury-contact-form" style="background: #1a1a22; border-color: rgba(220,178,84,0.3);" onsubmit="event.preventDefault(); alert('Votre demande de réservation a bien été envoyée.');">
+                        <form class="luxury-contact-form cms-ajax-form" action="form-handler.php" method="POST" style="background: #1a1a22; border-color: rgba(220,178,84,0.3);">
+                            <input type="hidden" name="form_type" value="spa">
+                            <input type="hidden" name="lang" value="fr">
+                            <input type="hidden" name="page_source" value="spa.html">
+                            <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+
                             <div class="form-group">
                                 <label for="spa-name">Nom & Prénom</label>
-                                <input type="text" id="spa-name" placeholder="Votre nom" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
+                                <input type="text" id="spa-name" name="name" placeholder="Votre nom" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
+                            </div>
+                            <div class="form-group">
+                                <label for="spa-email">Adresse E-mail</label>
+                                <input type="email" id="spa-email" name="email" placeholder="email@exemple.com" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
                             </div>
                             <div class="form-group">
                                 <label for="spa-phone">Numéro de Téléphone</label>
-                                <input type="tel" id="spa-phone" placeholder="06 00 00 00 00" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
+                                <input type="tel" id="spa-phone" name="phone" placeholder="06 00 00 00 00" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
                             </div>
                             <div class="form-group">
                                 <label for="spa-type">Type de Prestation</label>
-                                <select id="spa-type" style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
-                                    <option>Accès Spa (2h - 34€ Extérieurs)</option>
-                                    <option>Soin Visage ou Corps / Rituel Nohèm</option>
-                                    <option>Rituel Spa Signature Complet</option>
-                                    <option>Onglerie / Épilation</option>
+                                <select id="spa-type" name="event_type" style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
+                                    <option value="Accès Spa (2h - 34€ Extérieurs)">Accès Spa (2h - 34€ Extérieurs)</option>
+                                    <option value="Soin Visage ou Corps / Rituel Nohèm">Soin Visage ou Corps / Rituel Nohèm</option>
+                                    <option value="Rituel Spa Signature Complet">Rituel Spa Signature Complet</option>
+                                    <option value="Onglerie / Épilation">Onglerie / Épilation</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="spa-date">Date & Heure Souhaitées</label>
-                                <input type="datetime-local" id="spa-date" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
+                                <input type="text" id="spa-date" name="message" placeholder="Ex: Samedi 14h30" required style="background: #121217; color: #fff; border: 1px solid rgba(220,178,84,0.2);">
                             </div>
                             <button type="submit" class="btn-gold" style="width: 100%; border: none; cursor: pointer; font-weight: 600;">Envoyer ma demande de RDV</button>
+                            <p class="form-feedback" style="margin-top: 12px; font-weight: 500;"></p>
                         </form>
                     </div>
                 </div>
@@ -269,23 +280,26 @@
             <div class="footer-center">
                 <img src="img/grandlogob.png" alt="Hostellerie Saint-Louis" class="footer-logo-central">
             </div>
-<div class="footer-right">
-    <h3>Newsletter</h3>
-    <p>Recevez nos offres privilèges.</p>
-    <form class="newsletter-form" id="newsletter-form" action="subscribe.php" method="POST">
-        <!-- anti-spam : champ invisible -->
-        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="footer-right">
+                <h3>Newsletter</h3>
+                <p>Recevez nos offres privilèges.</p>
+                <form class="newsletter-form" id="newsletter-form" action="form-handler.php" method="POST">
+                    <input type="hidden" name="form_type" value="newsletter">
+                    <input type="hidden" name="lang" value="fr">
+                    <input type="hidden" name="page_source" value="spa.html">
+                    <!-- anti-spam : champ invisible -->
+                    <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
 
-        <input type="email" name="email" placeholder="Votre adresse email" required>
-        <button type="submit" class="btn-gold">S'inscrire</button>
+                    <input type="email" name="email" placeholder="Votre adresse email" required>
+                    <button type="submit" class="btn-gold">S'inscrire</button>
 
-        <label class="newsletter-consent">
-            <input type="checkbox" required>
-            J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
-        </label>
-        <p id="newsletter-msg" class="newsletter-msg"></p>
-    </form>
-</div>
+                    <label class="newsletter-consent">
+                        <input type="checkbox" required>
+                        J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.
+                    </label>
+                    <p id="newsletter-msg" class="newsletter-msg"></p>
+                </form>
+            </div>
         </div>
         <div class="footer-bottom-legal">
             <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a>
@@ -293,48 +307,269 @@
             <p>&copy; 2026 Hostellerie Saint-Louis. Tous droits réservés.</p>
         </div>
     </footer>
+
     <script src="script.js"></script>
-<script>
-  async function loadSpaCMSContent() {
-    try {
-      const lang = localStorage.getItem('site_lang') || 'fr';
+    <script>
+      const SPA_BUTTON_TRANSLATIONS = {
+        'Réserver le Spa': 'Book the Spa',
+        'Envoyer ma demande de RDV': 'Send Appointment Request',
+        "S'inscrire": 'Subscribe'
+      };
 
-      let pageName = window.location.pathname.split('/').pop().replace('.html', '');
-      if (!pageName || pageName === '') {
-        pageName = 'spa';
+      const SPA_FORM_TRANSLATIONS = {
+        'Nom & Prénom': 'Full Name',
+        'Adresse E-mail': 'Email Address',
+        'Numéro de Téléphone': 'Phone Number',
+        'Type de Prestation': 'Service Type',
+        'Accès Spa (2h - 34€ Extérieurs)': 'Spa Access (2h - €34 External Guests)',
+        'Soin Visage ou Corps / Rituel Nohèm': 'Facial or Body Treatment / Nohèm Ritual',
+        'Rituel Spa Signature Complet': 'Full Signature Spa Ritual',
+        'Onglerie / Épilation': 'Nail Care / Waxing',
+        'Date & Heure Souhaitées': 'Preferred Date & Time',
+        'Votre nom': 'Your name',
+        'email@exemple.com': 'email@example.com',
+        '06 00 00 00 00': '+33 6 00 00 00 00',
+        'Ex: Samedi 14h30': 'Ex: Saturday at 2:30 PM'
+      };
+
+      function cleanMediaPath(p) {
+        return typeof p === 'string' ? p.replace(/^\/+/, '') : '';
       }
 
-      const response = await fetch(`/content/${lang}/${pageName}.json`);
-      if (!response.ok) {
-        console.warn(`CMS : /content/${lang}/${pageName}.json introuvable (${response.status})`);
-        return;
+      function updateLangButtonsState(lang) {
+        document.querySelectorAll('.lang-option').forEach(link => {
+          const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+          link.classList.toggle('active', linkLang === lang);
+        });
       }
 
-      const data = await response.json();
-
-      for (const [key, value] of Object.entries(data)) {
-        if (Array.isArray(value)) continue;
-        const elements = document.querySelectorAll(`[data-cms="${key}"]`);
-        elements.forEach(element => {
-          if (element.tagName === 'IMG') {
-            if (value) element.src = value;
-          } else if (value !== null && value !== undefined) {
-            element.innerHTML = value;
+      function translateSpaButtons(lang) {
+        document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+          if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+            return;
+          }
+          // Ne pas remplacer le numéro de téléphone affiché sur le bouton appel
+          if (btn.getAttribute('href') && btn.getAttribute('href').startsWith('tel:')) {
+            return;
+          }
+          if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+          }
+          if (lang === 'en') {
+            if (SPA_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+              btn.textContent = SPA_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+          } else {
+            btn.textContent = btn.dataset.frText;
           }
         });
       }
 
-      // Génération dynamique de la carte des soins (Spa)
-      if (data.spa_categories && typeof renderSpaMenu === 'function') {
-        renderSpaMenu(data.spa_categories);
+      function translateSpaForm(lang) {
+        const form = document.querySelector('.luxury-contact-form');
+        if (form) {
+          form.querySelectorAll('label, option').forEach(el => {
+            if (!el.dataset.frText) {
+              el.dataset.frText = el.textContent.trim();
+            }
+            if (lang === 'en') {
+              if (SPA_FORM_TRANSLATIONS[el.dataset.frText]) {
+                el.textContent = SPA_FORM_TRANSLATIONS[el.dataset.frText];
+              }
+            } else {
+              el.textContent = el.dataset.frText;
+            }
+          });
+
+          form.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(field => {
+            if (!field.dataset.frPlaceholder) {
+              field.dataset.frPlaceholder = field.getAttribute('placeholder').trim();
+            }
+            if (lang === 'en') {
+              if (SPA_FORM_TRANSLATIONS[field.dataset.frPlaceholder]) {
+                field.setAttribute('placeholder', SPA_FORM_TRANSLATIONS[field.dataset.frPlaceholder]);
+              }
+            } else {
+              field.setAttribute('placeholder', field.dataset.frPlaceholder);
+            }
+          });
+        }
+
+        const nlEmail = document.querySelector('#newsletter-form input[type="email"]');
+        if (nlEmail) {
+          nlEmail.placeholder = lang === 'en' ? 'Your email address' : 'Votre adresse email';
+        }
+
+        const consentText = document.querySelector('#newsletter-form .newsletter-consent');
+        if (consentText) {
+          const checkbox = consentText.querySelector('input[type="checkbox"]');
+          const labelMsg = lang === 'en'
+            ? ' I agree to receive the newsletter from Hostellerie Saint-Louis.'
+            : " J'accepte de recevoir la newsletter de l'Hostellerie Saint-Louis.";
+          if (checkbox) {
+            consentText.innerHTML = '';
+            consentText.appendChild(checkbox);
+            consentText.appendChild(document.createTextNode(labelMsg));
+          }
+        }
       }
 
-    } catch (error) {
-      console.log("CMS Error (spa)", error);
-    }
-  }
+      function syncFormLangInputs(lang) {
+        document.querySelectorAll('form input[name="lang"]').forEach(input => {
+          input.value = lang;
+        });
+      }
 
-  document.addEventListener('DOMContentLoaded', loadSpaCMSContent);
-</script>
+      function fallbackRenderSpaMenu(categories) {
+        const container = document.getElementById('spa-categories-container');
+        if (!container || !Array.isArray(categories)) return;
+        container.innerHTML = '';
+        categories.forEach((cat, index) => {
+          let itemsHTML = '';
+          if (Array.isArray(cat.items)) {
+            cat.items.forEach(item => {
+              const desc = item.sub ? `<small style="display:block; color:#666;">${item.sub}</small>` : '';
+              itemsHTML += `
+                <div class="menu-item">
+                  <div class="menu-item-info">
+                    <span class="dish-name">${item.name || ''}</span>
+                    ${desc}
+                  </div>
+                  <span class="dish-price">${item.price || ''}</span>
+                </div>
+              `;
+            });
+          }
+          const divider = index > 0 ? '<div class="menu-divider"><span>✦ ✦ ✦</span></div>' : '';
+          container.insertAdjacentHTML('beforeend', `
+            ${divider}
+            <div class="menu-category">
+              <h3>${cat.category_title || ''}</h3>
+              ${itemsHTML}
+            </div>
+          `);
+        });
+      }
+
+      async function loadSpaCMSContent() {
+        try {
+          const lang = localStorage.getItem('site_lang') || 'fr';
+          syncFormLangInputs(lang);
+
+          let pageName = window.location.pathname.split('/').pop().replace('.html', '');
+          if (!pageName || pageName === '') {
+            pageName = 'spa';
+          }
+
+          const response = await fetch(`content/${lang}/${pageName}.json`);
+          if (!response.ok) {
+            return;
+          }
+
+          const data = await response.json();
+
+          for (const [key, value] of Object.entries(data)) {
+            if (Array.isArray(value)) continue;
+            if (value === null || value === undefined || String(value).trim() === '') continue;
+
+            const elements = document.querySelectorAll(`[data-cms="${key}"]`);
+            elements.forEach(element => {
+              if (element.tagName === 'IMG') {
+                element.src = cleanMediaPath(value);
+              } else {
+                element.innerHTML = value;
+              }
+            });
+          }
+
+          if (data.spa_categories) {
+            if (typeof renderSpaMenu === 'function') {
+              renderSpaMenu(data.spa_categories);
+            } else {
+              fallbackRenderSpaMenu(data.spa_categories);
+            }
+          }
+
+          if (typeof initCarousels === 'function') {
+            initCarousels();
+          }
+
+        } catch (error) {
+          console.log("CMS Error (spa)", error);
+        }
+      }
+
+      function applySpaLanguage(lang) {
+        const safeLang = lang === 'en' ? 'en' : 'fr';
+        localStorage.setItem('site_lang', safeLang);
+        updateLangButtonsState(safeLang);
+        translateSpaButtons(safeLang);
+        translateSpaForm(safeLang);
+        syncFormLangInputs(safeLang);
+        loadSpaCMSContent();
+      }
+
+      document.addEventListener('click', function (e) {
+        const langBtn = e.target.closest('.lang-option');
+        if (!langBtn) return;
+        e.preventDefault();
+
+        const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase();
+        applySpaLanguage(chosenLang);
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const currentLang = localStorage.getItem('site_lang') || 'fr';
+        applySpaLanguage(currentLang);
+      });
+
+      // Envoi AJAX des formulaires et de la newsletter vers form-handler.php
+      document.addEventListener('submit', async function (e) {
+        const form = e.target.closest('#newsletter-form, .cms-ajax-form');
+        if (!form) return;
+
+        e.preventDefault();
+        const lang = localStorage.getItem('site_lang') || 'fr';
+        syncFormLangInputs(lang);
+
+        const feedbackEl = form.id === 'newsletter-form'
+          ? document.getElementById('newsletter-msg')
+          : form.querySelector('.form-feedback');
+
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = lang === 'en' ? 'Sending...' : 'Envoi...';
+        }
+
+        try {
+          const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
+            method: 'POST',
+            body: new FormData(form)
+          });
+          const data = await res.json();
+
+          if (feedbackEl) {
+            feedbackEl.textContent = data.message || '';
+            feedbackEl.style.color = data.ok ? '#2e7d32' : '#c62828';
+          }
+          if (data.ok) {
+            form.reset();
+            syncFormLangInputs(lang);
+          }
+        } catch (err) {
+          if (feedbackEl) {
+            feedbackEl.textContent = lang === 'en' ? 'Network error.' : 'Erreur réseau.';
+            feedbackEl.style.color = '#c62828';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = oldText;
+          }
+        }
+      });
+    </script>
 </body>
 </html>
