@@ -55,6 +55,7 @@ if ($formType === 'newsletter') {
 }
 
 // 2. AUTRES FORMULAIRES (Mariages, Séminaires, Spa, Contact...)
+$company = $clean('company');
 $name = $clean('name');
 $phone = $clean('phone');
 $eventType = $clean('event_type');
@@ -75,6 +76,7 @@ $subject = "[Hostellerie Saint-Louis] Demande ({$formType}) - {$name}";
 $body = "Nouvelle demande depuis le site ({$pageSource})\n\n"
       . "Type : {$formType}\n"
       . "Langue : {$lang}\n"
+      . ($company !== '' ? "Entreprise : {$company}\n" : '')
       . "Nom : {$name}\n"
       . "Email : {$email}\n"
       . "Téléphone : {$phone}\n"
