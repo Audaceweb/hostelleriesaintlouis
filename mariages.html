@@ -389,76 +389,8 @@
         </div>
     </footer>
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
-<script>
-  async function loadMariageCMSContent() {
-    try {
-      const lang = localStorage.getItem('site_lang') || 'fr';
-
-      // 1. Détection automatique de la page actuelle (ex: "mariage.html" -> "mariage")
-      let pageName = window.location.pathname.split('/').pop().replace('.html', '');
-      if (!pageName || pageName === '') {
-        pageName = 'mariage';
-      }
-
-      // 2. Chargement du fichier JSON correspondant selon la langue (avec slash absolu /)
-      const response = await fetch(`/content/${lang}/${pageName}.json`);
-      if (!response.ok) {
-        console.warn(`CMS : /content/${lang}/${pageName}.json introuvable (${response.status})`);
-        return; // Si le fichier JSON n'existe pas encore, on garde le HTML de base
-      }
-
-      const data = await response.json();
-
-      // 3. Injection des données simples (Textes & Images avec data-cms)
-      for (const [key, value] of Object.entries(data)) {
-        // Si c'est une liste (comme les actualités), on la traite séparément ci-dessous
-        if (Array.isArray(value)) continue;
-
-        const elements = document.querySelectorAll(`[data-cms="${key}"]`);
-        elements.forEach(element => {
-          if (element.tagName === 'IMG') {
-            if (value) element.src = value;
-          } else if (value !== null && value !== undefined) {
-            element.innerHTML = value;
-          }
-        });
-      }
-
-      // 4. Gestion éventuelle d'une LISTE D'ACTUALITÉS dynamique
-      if (data.home_news && Array.isArray(data.home_news)) {
-        const newsContainer = document.querySelector('.news-grid');
-        if (newsContainer) {
-          newsContainer.innerHTML = '';
-          const linkLabel = lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus';
-
-          data.home_news.forEach(item => {
-            const cardHTML = `
-              <article class="news-card">
-                <div class="news-img"><img src="${item.image || 'img/jazzindex.jfif'}" alt="${item.title || ''}"></div>
-                <div class="news-content">
-                  <span class="news-date">${item.date || ''}</span>
-                  <h3>${item.title || ''}</h3>
-                  <p>${item.desc || ''}</p>
-                  <a href="#reservation" class="news-link">${linkLabel} &rarr;</a>
-                </div>
-              </article>
-            `;
-            newsContainer.insertAdjacentHTML('beforeend', cardHTML);
-          });
-        }
-      }
-
-    } catch (error) {
-      console.log("Lecture du contenu CMS (mariage)...", error);
-    }
-  }
-
-  // Lancement automatique au chargement de la page
-  document.addEventListener('DOMContentLoaded', loadMariageCMSContent);
-</script>
-
+    
 <div id="gallery-lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:999999; justify-content:center; align-items:center; flex-direction:column; padding:20px; box-sizing:border-box;">
     <span id="lightbox-close" style="position:fixed; top:20px; right:35px; color:#fff; font-size:45px; font-weight:300; cursor:pointer; line-height:1; z-index:1000000;">&times;</span>
     <img id="lightbox-img" src="" alt="" style="max-width:90%; max-height:80vh; border-radius:4px; box-shadow:0 10px 40px rgba(0,0,0,0.6); object-fit:contain;">
@@ -466,68 +398,78 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const lightbox = document.getElementById('gallery-lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const closeBtn = document.getElementById('lightbox-close');
-
-    // Détection dynamique sur toute la grille (même les photos ajoutées par le CMS)
-    document.addEventListener('click', function(e) {
-        const galleryItem = e.target.closest('.gallery-grid .gallery-item');
-        if (galleryItem) {
-            const img = galleryItem.querySelector('img');
-            const caption = galleryItem.querySelector('.gallery-overlay span');
-            if (img) {
-                lightboxImg.src = img.src;
-                lightboxCaption.textContent = caption ? caption.textContent : '';
-                lightbox.style.display = 'flex';
-                document.body.style.overflow = 'hidden'; // Bloque le défilement derrière
-            }
-        }
-    });
-
-    // Fermeture via la croix
-    function closeLightbox() {
-        lightbox.style.display = 'none';
-        document.body.style.overflow = '';
-    }
-
-    closeBtn.addEventListener('click', closeLightbox);
-
-    // Fermeture en cliquant sur le fond noir autour de l'image
-    lightbox.addEventListener('click', function(e) {
-        if (e.target === lightbox) {
-            closeLightbox();
-        }
-    });
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox.style.display === 'flex') {
-            closeLightbox();
-        }
-    });
-});
-    
 const BUTTON_TRANSLATIONS = {
     'Réserver': 'Book Now',
     'Demander un Devis': 'Request a Quote',
     'Organiser votre mariage': 'Plan Your Wedding',
     'Demander mon devis personnalisé': 'Request My Custom Quote',
-    "S'inscrire": 'Subscribe'
+    "S'inscrire": 'Subscribe',
+    'Section Mariages': 'Weddings Section',
+    'Section Réceptions & Groupes': 'Receptions & Groups',
+    'Ils nous ont fait confiance': 'They Trusted Us'
 };
 
-function translateButtons(lang) {
-    document.querySelectorAll('button, .btn-reserver, .btn-gold').forEach(btn => {
-        if (!btn.dataset.frText) {
-            btn.dataset.frText = btn.textContent.trim();
+const FORM_TEXT_TRANSLATIONS = {
+    'Nom & Prénom': 'Full Name',
+    'Adresse E-mail': 'Email Address',
+    'Téléphone': 'Phone Number',
+    "Type d'Événement": 'Event Type',
+    'Mariage': 'Wedding',
+    'Réception Familiale / Anniversaire (12 à 60 pers.)': 'Family Reception / Birthday (12 to 60 guests)',
+    "Groupe d'amis / Cyclistes": 'Group of Friends / Cyclists',
+    'Autre événement': 'Other Event',
+    "Nombre d'invités estimé": 'Estimated Number of Guests',
+    'Vos Souhaits (Hébergement, Menu, Dates...)': 'Your Wishes (Accommodation, Menu, Dates...)',
+    'Votre nom': 'Your name',
+    'email@exemple.com': 'email@example.com',
+    '06 00 00 00 00': '+33 6 00 00 00 00',
+    'Ex: 40': 'Ex: 40',
+    'Racontez-nous votre projet...': 'Tell us about your project...'
+};
+
+function translateButtonsAndAnchors(lang) {
+    document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-anchor').forEach(el => {
+        const target = el.querySelector('span') || el;
+        if (!target.dataset.frText) {
+            target.dataset.frText = target.textContent.trim();
         }
         if (lang === 'en') {
-            if (BUTTON_TRANSLATIONS[btn.dataset.frText]) {
-                btn.textContent = BUTTON_TRANSLATIONS[btn.dataset.frText];
+            if (BUTTON_TRANSLATIONS[target.dataset.frText]) {
+                target.textContent = BUTTON_TRANSLATIONS[target.dataset.frText];
             }
         } else {
-            btn.textContent = btn.dataset.frText;
+            target.textContent = target.dataset.frText;
+        }
+    });
+}
+
+function translateForm(lang) {
+    const form = document.querySelector('.luxury-contact-form');
+    if (!form) return;
+
+    form.querySelectorAll('label, option').forEach(el => {
+        if (!el.dataset.frText) {
+            el.dataset.frText = el.textContent.trim();
+        }
+        if (lang === 'en') {
+            if (FORM_TEXT_TRANSLATIONS[el.dataset.frText]) {
+                el.textContent = FORM_TEXT_TRANSLATIONS[el.dataset.frText];
+            }
+        } else {
+            el.textContent = el.dataset.frText;
+        }
+    });
+
+    form.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(field => {
+        if (!field.dataset.frPlaceholder) {
+            field.dataset.frPlaceholder = field.getAttribute('placeholder').trim();
+        }
+        if (lang === 'en') {
+            if (FORM_TEXT_TRANSLATIONS[field.dataset.frPlaceholder]) {
+                field.setAttribute('placeholder', FORM_TEXT_TRANSLATIONS[field.dataset.frPlaceholder]);
+            }
+        } else {
+            field.setAttribute('placeholder', field.dataset.frPlaceholder);
         }
     });
 }
@@ -544,7 +486,7 @@ async function loadPageCMSContent() {
         const lang = localStorage.getItem('site_lang') || 'fr';
         let pageName = window.location.pathname.split('/').pop().replace('.html', '');
         if (!pageName || pageName === '') {
-            pageName = 'index';
+            pageName = 'mariages';
         }
 
         const response = await fetch(`content/${lang}/${pageName}.json`);
@@ -555,6 +497,7 @@ async function loadPageCMSContent() {
 
         const data = await response.json();
 
+        // Injection des données simples (textes et images avec data-cms="...")
         for (const [key, value] of Object.entries(data)) {
             if (Array.isArray(value)) continue;
 
@@ -569,6 +512,7 @@ async function loadPageCMSContent() {
             });
         }
 
+        // Injection de la grille de confiance (trust_grid_liste)
         if (Array.isArray(data.trust_grid_liste)) {
             const trustGrid = document.querySelector('[data-cms-list="trust_grid_liste"]');
             if (trustGrid && trustGrid.firstElementChild) {
@@ -587,12 +531,42 @@ async function loadPageCMSContent() {
             }
         }
 
+        // Injection éventuelle d'une liste d'actualités (home_news)
+        if (Array.isArray(data.home_news)) {
+            const newsContainer = document.querySelector('.news-grid');
+            if (newsContainer) {
+                newsContainer.innerHTML = '';
+                const linkLabel = lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus';
+                data.home_news.forEach(item => {
+                    const cardHTML = `
+                        <article class="news-card">
+                            <div class="news-img"><img src="${item.image || 'img/jazzindex.jfif'}" alt="${item.title || ''}"></div>
+                            <div class="news-content">
+                                <span class="news-date">${item.date || ''}</span>
+                                <h3>${item.title || ''}</h3>
+                                <p>${item.desc || ''}</p>
+                                <a href="#reservation" class="news-link">${linkLabel} &rarr;</a>
+                            </div>
+                        </article>
+                    `;
+                    newsContainer.insertAdjacentHTML('beforeend', cardHTML);
+                });
+            }
+        }
+
         if (typeof initCarousels === 'function') {
             initCarousels();
         }
     } catch (error) {
         console.error("Erreur lors du chargement du contenu CMS :", error);
     }
+}
+
+function applyAllTranslations(lang) {
+    updateLangButtonsState(lang);
+    translateButtonsAndAnchors(lang);
+    translateForm(lang);
+    loadPageCMSContent();
 }
 
 document.addEventListener('click', function (e) {
@@ -602,16 +576,47 @@ document.addEventListener('click', function (e) {
 
     const chosenLang = (langBtn.getAttribute('data-lang') || langBtn.textContent.trim()).toLowerCase() === 'en' ? 'en' : 'fr';
     localStorage.setItem('site_lang', chosenLang);
-    updateLangButtonsState(chosenLang);
-    translateButtons(chosenLang);
-    loadPageCMSContent();
+    applyAllTranslations(chosenLang);
 });
 
 document.addEventListener('DOMContentLoaded', function () {
     const currentLang = localStorage.getItem('site_lang') || 'fr';
-    updateLangButtonsState(currentLang);
-    translateButtons(currentLang);
-    loadPageCMSContent();
+    applyAllTranslations(currentLang);
+
+    // Lightbox galerie
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    if (lightbox && lightboxImg && closeBtn) {
+        document.addEventListener('click', function (e) {
+            const galleryItem = e.target.closest('.gallery-grid .gallery-item');
+            if (galleryItem) {
+                const img = galleryItem.querySelector('img');
+                const caption = galleryItem.querySelector('.gallery-overlay span');
+                if (img) {
+                    lightboxImg.src = img.src;
+                    lightboxCaption.textContent = caption ? caption.textContent : '';
+                    lightbox.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        });
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox();
+        });
+    }
 });
 </script>
 </body>
