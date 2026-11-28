@@ -15,7 +15,6 @@ jobs:
       - name: Upload files via SCP
         env:
           GANDI_KEY: ${{ secrets.GANDI_SSH_KEY }}
-          DEST: vhosts/NOM-DE-TON-DOMAINE/htdocs/
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$GANDI_KEY" > ~/.ssh/id_ed25519
@@ -24,4 +23,4 @@ jobs:
 
           shopt -s nullglob
           targets=(*.html *.php *.css *.js *.ico content img)
-          [ "${#targets[@]}" -gt 0 ] && scp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -r "${targets[@]}" "14169680@sftp.sd5.gpaas.net:$DEST"
+          [ "${#targets[@]}" -gt 0 ] && scp -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -r "${targets[@]}" 14169680@sftp.sd5.gpaas.net:./
