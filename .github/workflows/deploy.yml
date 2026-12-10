@@ -11,18 +11,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Deploy via SFTP
+      - name: Push and deploy to Gandi
         env:
           GANDI_KEY: ${{ secrets.GANDI_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$GANDI_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p 22 sftp.sd5.gpaas.net >> ~/.ssh/known_hosts
+          ssh-keyscan -p 22 git.sd5.gpaas.net >> ~/.ssh/known_hosts
 
-          sftp -i ~/.ssh/id_ed25519 -b - 14169680@sftp.sd5.gpaas.net << 'EOF'
-          pwd
-          ls -la
-          bye
-          EOF
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no"
+          git push git+ssh://3554469a-dea0-11f1-8320-00163e816020@git.sd5.gpaas.net/www.hostelleriesaintlouis.com.git main:master --force
+          ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no 3554469a-dea0-11f1-8320-00163e816020@git.sd5.gpaas.net deploy www.hostelleriesaintlouis.com.git
