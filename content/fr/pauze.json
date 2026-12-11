@@ -117,6 +117,15 @@
       ]
     },
     {
+      "category_title": "Plateau de fromages",
+      "items": [
+        {
+          "name": "Plateau de fromages régionaux",
+          "price": "8,50"
+        }
+      ]
+    },
+    {
       "category_title": "Les Douceurs",
       "items": [
         {
@@ -132,18 +141,9 @@
           "price": "8,50"
         }
       ]
-    },
-    {
-      "category_title": "Plateau de fromages",
-      "items": [
-        {
-          "name": "Plateau de fromages régionaux",
-          "price": "8,50"
-        }
-      ]
     }
   ],
-  "autumn-footer": "Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong> +20 €</strong>",
+  "autumn-footer": "Nous proposons une sélection de vins des différentes régions françaises.",
   "homemade_quote": "« Plats « Fait maison » : tous nos plats sont préparés sur place à partir de produits bruts »",
   "homemade_img": "img/artisanenor.jpeg"
 }
