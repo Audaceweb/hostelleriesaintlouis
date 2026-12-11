@@ -72,14 +72,22 @@
       "category_title": "Les Entrées de Saison",
       "items": [
         {
-          "name": "Velouté de potimarron rôti aux éclats de châtaignes",
-          "sub": "Émulsion légère au lard fumé paysan",
-          "price": "22 €"
+          "name": "Pâté en croute maison",
+          "sub": "Entre tradition et terroir",
+          "price": "13.50 €"
         },
         {
-          "name": "Œuf parfait bio, fricassée de cèpes et trompettes",
-          "sub": "Jus de viande corsé et tuile de pain au sarrasin",
-          "price": "24 €"
+          "name": "Gravlax d'Eglefin",
+          "sub": "Salade de lentilles noires, pommes, céleri",
+          "price": "14 €"
+        },
+        {
+          "name": "Foie gras de canard pôelé & fondant de patates de douces",
+          "price": "16,00"
+        },
+        {
+          "name": "Déclinaison végétale de l'échalote",
+          "price": "13,00"
         }
       ]
     },
