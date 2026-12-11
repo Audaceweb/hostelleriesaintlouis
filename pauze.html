@@ -8,9 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
-    <!-- Feuille de style principale -->
     <link rel="stylesheet" href="style.css">
-    <!-- Style du bouton flottant de réservation -->
     <style>
         .floating-reserve-btn {
             position: fixed;
@@ -47,13 +45,11 @@
 </head>
 <body class="restaurant-theme">
 
-    <!-- BOUTON FLOTTANT DE RÉSERVATION (Fixe en bas à droite) -->
     <a href="#zc-action-open" class="floating-reserve-btn">
         <span>📅</span>
         <span class="btn-label">Réserver une table</span>
     </a>
 
-    <!-- ENTÊTE / HEADER (Non modifiable par le CMS) -->
     <header id="main-header">
         <button class="hamburger-menu" id="hamburger-btn" aria-label="Ouvrir le menu">
             <span class="bar"></span>
@@ -83,7 +79,6 @@
             </div>
         </nav>
 
-        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
                 <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
@@ -148,12 +143,10 @@
             </div>
         </section>
 
-        <!-- BLOC PARCOURS DU CHEF & CAVE À VINS -->
         <section class="section-block block-blanc reveal">
             <div class="container" style="max-width: 1100px; margin: 0 auto;">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; text-align: left;">
                     
-                    <!-- PARCOURS DU CHEF -->
                     <div style="background: #fcfcfc; border: 1px solid rgba(76, 92, 75, 0.2); border-radius: 6px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                         <span class="subtitle" style="font-size: 1.4rem;" data-cms="chef_subtitle">Savoir-Faire & Rigueur</span>
                         <h3 style="font-family: var(--font-body); font-size: 1.6rem; color: var(--color-restaurant-green); margin: 5px 0 15px 0;" data-cms="chef_title">Le Chef Cédric Barquant</h3>
@@ -165,7 +158,6 @@
                         </p>
                     </div>
 
-                    <!-- CARTE DES VINS -->
                     <div style="background: #fcfcfc; border: 1px solid rgba(220, 178, 84, 0.3); border-radius: 6px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
                         <span class="subtitle" style="font-size: 1.4rem; color: var(--color-gold);" data-cms="wine_subtitle">Harmonie Mets & Vins</span>
                         <h3 style="font-family: var(--font-body); font-size: 1.6rem; color: var(--color-blue); margin: 5px 0 15px 0;" data-cms="wine_title">La Sélection du Sommelier</h3>
@@ -181,7 +173,7 @@
             </div>
         </section>
 
-        <!-- BLOC MENU DE LA SEMAINE (Dynamique CMS) -->
+        <!-- BLOC MENU DE LA SEMAINE  -->
         <section class="section-block block-creme reveal" id="menu-semaine">
             <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
                 <span class="subtitle" data-cms="menu_subtitle">Carte & Suggestions</span>
@@ -189,10 +181,8 @@
                 <p class="menu-dates" data-cms="menu_dates">Du lundi 2 novembre au dimanche 8 novembre 2026</p>
                 
                 <div class="menu-card-luxury" id="weekly-categories-container">
-                    <!-- Généré dynamiquement par le script -->
                 </div>
 
-                <!-- Note et bouton conservés statiques / pilotables en bas -->
                 <div class="menu-footer-note" style="margin-top: 30px;">
                     <p data-cms="m_formula">Formule Entrée + Plat ou Plat + Dessert : <strong>38 €</strong> (Hors boissons)</p>
                     <a href="#zc-action-open" class="btn-restaurant-green" style="margin-top: 25px; display: inline-block;">Réserver votre table</a>
@@ -200,7 +190,7 @@
             </div>
         </section>
 
-        <!-- MENU DE SAISON AUTOMNAL (Dynamique CMS) -->
+        <!-- MENU DE SAISON AUTOMNAL  -->
         <section class="section-block block-blanc reveal" id="menu-automne">
             <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
                 <span class="subtitle" data-cms="autumn-subtitle">L'Esprit des Flandres en Automne</span>
@@ -208,7 +198,6 @@
                 <p class="menu-dates" data-cms="autumn-dates">De fin septembre à décembre — Au rythme des récoltes du terroir</p>
 
                 <div class="menu-card-luxury autumn-menu-card" id="autumn-categories-container">
-                    <!-- Généré dynamiquement par le script -->
                 </div>
 
                 <div class="menu-footer-note" style="margin-top: 30px;">
