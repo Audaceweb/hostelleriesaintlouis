@@ -95,14 +95,24 @@
       "category_title": "Les Plats Signatures",
       "items": [
         {
-          "name": "Filet de biche des forêts flamandes poêlé",
-          "sub": "Purée de panais vanillée, poêlée de coings et sauce grand veneur",
-          "price": "38 €"
+          "name": "Jambonneau braisé houblonné",
+          "sub": "Légumes oubliés",
+          "price": "24 €"
         },
         {
-          "name": "Pavé de cabillaud rôti sur peau, mousseline de céleri-rave",
-          "sub": "Chicon braisé au jus de bière ambrée artisanale",
-          "price": "34 €"
+          "name": "Pavé de veau aux saveurs des sous-bois",
+          "sub": "Pommes de terre dorés façon macaire",
+          "price": "27 €"
+        },
+        {
+          "name": "Filet de bar farci à l'oseille",
+          "sub": "Saveurs automnales",
+          "price": "27"
+        },
+        {
+          "name": "Courge Patidou & oeuf mollet",
+          "sub": "Gratiné de sablé de wissant et biscuit croquant aux noix",
+          "price": "24"
         }
       ]
     },
