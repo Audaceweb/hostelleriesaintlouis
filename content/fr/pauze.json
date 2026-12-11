@@ -120,9 +120,16 @@
       "category_title": "Les Douceurs",
       "items": [
         {
-          "name": "Tartelette fine aux pommes reinettes et poires locales",
-          "sub": "Glace vanille bourbon et caramel au beurre salé",
+          "name": "Eclair praliné et amandes",
           "price": "8.5€"
+        },
+        {
+          "name": "Poire pochée aux baies de genièvre, biscuit cuillère, namelaka infusé",
+          "price": "8.50"
+        },
+        {
+          "name": "Mont-blanc aux marrons",
+          "price": "8,50"
         }
       ]
     }
