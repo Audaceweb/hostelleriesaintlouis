@@ -1,7 +1,7 @@
 {
   "hero_subtitle": "Votre Voyage Commence Ici",
   "hero_title": "Infos Pratiques & Accès",
-  "hero_desc": "Au cœur du charmant village de Bollezeele en Flandre intérieure.",
+  "hero_desc": "Au cœur du charmant village de Bollezeele en Flandre intérieure Française, à proximité de nombreux lieux d'exception : Bergues, Cassel, Dunkerque, Saint-Omer, les 2 caps",
   "access_subtitle": "Comment nous rejoindre",
   "access_title": "Accès & Transports",
   "car_title": "En Voiture",
@@ -9,7 +9,7 @@
   "shuttle_title": "Le Shuttle (Calais / Eurotunnel)",
   "shuttle_desc": "À seulement 35 minutes du terminal Eurotunnel de Calais et des Ferries via l'A26/A25. Une halte idéale pour nos visiteurs venus du Royaume-Uni.",
   "train_title": "En Train",
-  "train_desc": "Gares TGV / TER les plus proches : Hazebrouck (20 min) et Dunkerque (25 min).",
+  "train_desc": "Gares TGV  les plus proches : Hazebrouck (20 min), Saint-Omer (20mn) et Dunkerque (25 min), Sain\nGares TER les plus proches : Esquelbecq (8mn) et Arneke (8mn)",
   "surroundings_subtitle": "Escapades & Patrimoine",
   "surroundings_title": "À faire dans les environs",
   "surroundings_desc": "Entre Monts de Flandre, cités fortifiées et côtes sauvages, explorez les richesses culturelles et naturelles entourant Bollezeele.",
@@ -17,16 +17,16 @@
   "news_title": "Actualités & Événements",
   "news": [
     {
-      "image": "img/photo-restaurant.jpg",
-      "date": "Prochainement",
-      "title": "Menu Dégustation Terroir & Saison",
-      "desc": "Le Chef du restaurant PAUZE honore les producteurs flamands à travers une carte éphémère d'exception."
+      "image": "img/menu_de_saison_automne2026.jpg",
+      "date": "Carte de saison",
+      "title": "Carte de saison",
+      "desc": "Le Chef du restaurant PAUZE, Cédric Barquant et son équipe honorent les producteurs flamands à travers une carte de saison d'exception"
     },
     {
-      "image": "img/chambreindex.jpg",
-      "date": "Offre Éphémère",
-      "title": "Week-end Évasion en Flandre",
-      "desc": "Bénéficiez d'une nuitée avec petit-déjeuner artisanal buffet et accès illimité à nos espaces détente."
+      "image": "img/1.png",
+      "date": "Menu de Noël ",
+      "title": "Menu de Noel",
+      "desc": "Pour le 25 décembre, nous mettons les petits plats dans les grands et proposons un menu d'exception pour le repas du midi uniquement."
     }
   ],
   "contact_subtitle": "À Votre Écoute",
