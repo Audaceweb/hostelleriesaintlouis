@@ -2744,3 +2744,162 @@ body.spa-theme .main-footer-new {
         color: rgba(255, 255, 255, 0.4) !important;
     }
 }
+/* =========================================================
+   CORRECTIF HEADER MOBILE, CROIX BURGER & BOUTON RÉSERVER
+   ========================================================= */
+
+#main-header .btn-reserver,
+#main-header .ReservitBookingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e3c474 0%, #c69f42 100%) !important;
+  color: #15193d !important;
+  border: 1px solid rgba(255, 248, 220, 0.45) !important;
+  border-radius: 6px !important;
+  padding: 10px 20px !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  white-space: nowrap;
+}
+
+#main-header .btn-reserver:hover,
+#main-header .ReservitBookingButton:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(198, 159, 66, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+#main-header .btn-reserver:active,
+#main-header .ReservitBookingButton:active {
+  transform: translateY(0);
+}
+
+/* Affichage mobile (toutes les pages) */
+@media (max-width: 960px) {
+  #main-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
+    padding: 10px 12px !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+
+  /* Bouton hamburger + croix visibles */
+  #main-header #hamburger-btn,
+  #main-header .hamburger-menu {
+    display: inline-flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    position: relative;
+    z-index: 1200;
+    flex-shrink: 0;
+  }
+
+  #main-header .hamburger-menu .bar {
+    display: block !important;
+    width: 24px !important;
+    height: 2px !important;
+    background-color: #ffffff !important;
+    border-radius: 2px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: transform 0.28s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+
+  /* Transformation en croix (X) quand le menu est ouvert */
+  #main-header .hamburger-menu.active .bar:nth-child(1),
+  #main-header .hamburger-menu.is-active .bar:nth-child(1),
+  #main-header .hamburger-menu[aria-expanded="true"] .bar:nth-child(1),
+  body.menu-open #main-header .hamburger-menu .bar:nth-child(1),
+  #main-header.menu-open .hamburger-menu .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  #main-header .hamburger-menu.active .bar:nth-child(2),
+  #main-header .hamburger-menu.is-active .bar:nth-child(2),
+  #main-header .hamburger-menu[aria-expanded="true"] .bar:nth-child(2),
+  body.menu-open #main-header .hamburger-menu .bar:nth-child(2),
+  #main-header.menu-open .hamburger-menu .bar:nth-child(2) {
+    opacity: 0 !important;
+  }
+
+  #main-header .hamburger-menu.active .bar:nth-child(3),
+  #main-header .hamburger-menu.is-active .bar:nth-child(3),
+  #main-header .hamburger-menu[aria-expanded="true"] .bar:nth-child(3),
+  body.menu-open #main-header .hamburger-menu .bar:nth-child(3),
+  #main-header.menu-open .hamburger-menu .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  #main-header #logo-container,
+  #main-header .logo-container {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden;
+  }
+
+  #main-header .logo-container a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  #main-header .logo-img {
+    max-height: 34px !important;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  #main-header .header-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: 0 !important;
+  }
+
+  #main-header .desktop-lang-switcher {
+    display: none !important;
+  }
+
+  #main-header .btn-reserver,
+  #main-header .ReservitBookingButton {
+    padding: 8px 11px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.08em !important;
+    border-radius: 5px !important;
+  }
+}
