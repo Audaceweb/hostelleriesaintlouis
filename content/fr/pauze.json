@@ -132,6 +132,15 @@
           "price": "8,50"
         }
       ]
+    },
+    {
+      "category_title": "Plateau de fromages",
+      "items": [
+        {
+          "name": "Plateau de fromages régionaux",
+          "price": "8,50"
+        }
+      ]
     }
   ],
   "autumn-footer": "Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong> +20 €</strong>",
