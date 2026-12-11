@@ -250,7 +250,7 @@
 
     <!-- SCRIPT DE CHARGEMENT DYNAMIQUE, TRADUCTION, FILTRAGE & NEWSLETTER -->
     <script src="script.js"></script>
-    <script>
+   <script>
         const GALLERY_BUTTON_TRANSLATIONS = {
             'Réserver': 'Book Now',
             "S'inscrire": 'Subscribe',
@@ -287,6 +287,17 @@
             });
         });
 
+        function ensureHamburgerBars() {
+            const burger = document.getElementById('hamburger-btn') || document.querySelector('.hamburger-menu');
+            if (burger && burger.querySelectorAll('.bar').length === 0) {
+                for (let i = 0; i < 3; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'bar';
+                    burger.appendChild(span);
+                }
+            }
+        }
+
         function updateLangButtonsState(lang) {
             document.querySelectorAll('.lang-option').forEach(link => {
                 const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
@@ -295,7 +306,18 @@
         }
 
         function translateGalleryButtons(lang) {
+            ensureHamburgerBars();
+
             document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline, .filter-btn').forEach(btn => {
+                if (
+                    btn.id === 'hamburger-btn' ||
+                    btn.classList.contains('hamburger-menu') ||
+                    btn.closest('#hamburger-btn') ||
+                    btn.closest('.hamburger-menu')
+                ) {
+                    return;
+                }
+
                 if (!btn.dataset.frText) {
                     btn.dataset.frText = btn.textContent.trim();
                 }
@@ -455,6 +477,7 @@
         function applyGalleryLanguage(lang) {
             const safeLang = lang === 'en' ? 'en' : 'fr';
             localStorage.setItem('site_lang', safeLang);
+            ensureHamburgerBars();
             updateLangButtonsState(safeLang);
             applyStaticGalleryTranslations(safeLang);
             translateGalleryButtons(safeLang);
