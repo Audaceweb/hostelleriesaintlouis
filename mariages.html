@@ -434,8 +434,30 @@ const FORM_TEXT_TRANSLATIONS = {
     'Racontez-nous votre projet...': 'Tell us about your project...'
 };
 
+function ensureHamburgerBars() {
+    const burger = document.getElementById('hamburger-btn') || document.querySelector('.hamburger-menu');
+    if (burger && burger.querySelectorAll('.bar').length === 0) {
+        for (let i = 0; i < 3; i++) {
+            const span = document.createElement('span');
+            span.className = 'bar';
+            burger.appendChild(span);
+        }
+    }
+}
+
 function translateButtonsAndAnchors(lang) {
+    ensureHamburgerBars();
+
     document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-anchor').forEach(el => {
+        if (
+            el.id === 'hamburger-btn' ||
+            el.classList.contains('hamburger-menu') ||
+            el.closest('#hamburger-btn') ||
+            el.closest('.hamburger-menu')
+        ) {
+            return;
+        }
+
         const target = el.querySelector('span') || el;
         if (!target.dataset.frText) {
             target.dataset.frText = target.textContent.trim();
@@ -570,6 +592,7 @@ async function loadPageCMSContent() {
 }
 
 function applyAllTranslations(lang) {
+    ensureHamburgerBars();
     updateLangButtonsState(lang);
     translateButtonsAndAnchors(lang);
     translateForm(lang);
@@ -588,6 +611,7 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
     const currentLang = localStorage.getItem('site_lang') || 'fr';
+    ensureHamburgerBars();
     applyAllTranslations(currentLang);
 
     // Lightbox galerie
