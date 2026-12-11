@@ -16,7 +16,6 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
-        /* Styles spécifiques pour la galerie d'excellence */
         .gallery-filter-buttons {
             display: flex;
             justify-content: center;
@@ -95,7 +94,6 @@
             margin-bottom: 4px;
         }
 
-        /* Lightbox plein écran au clic */
         .lightbox-modal {
             display: none;
             position: fixed;
@@ -151,7 +149,6 @@
                 <li><a href="infos.html">Infos Pratiques</a></li>
             </ul>
 
-            <!-- Sélecteur de langue intégré spécifiquement pour la vue mobile (dans le menu burger) -->
             <div class="mobile-lang-switcher">
                 <a href="#" class="lang-option active" data-lang="fr">FR</a>
                 <span class="lang-separator">/</span>
@@ -159,7 +156,6 @@
             </div>
         </nav>
 
-        <!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
         <div class="header-actions">
             <div class="desktop-lang-switcher">
                 <a href="#" class="lang-option active" data-lang="fr" title="Français">FR</a>
@@ -193,14 +189,11 @@
                     <button class="filter-btn" data-filter="seminaires">Séminaires</button>
                 </div>
 
-                <!-- Grille injectée par le CMS -->
                 <div class="gallery-grid" id="gallery-container">
-                    <!-- Les photos seront injectées ici par le script -->
                 </div>
             </div>
         </section>
 
-        <!-- Lightbox pour zoomer sur les photos -->
         <div class="lightbox-modal" id="lightbox">
             <button class="lightbox-close" id="lightbox-close">&times;</button>
             <img id="lightbox-img" src="" alt="Agrandissement">
