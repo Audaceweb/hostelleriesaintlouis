@@ -1,28 +1,66 @@
-name: Deploy to Gandi PaaS
+name: Deploy to Gandi Simple Hosting
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch: # permet aussi de relancer un déploiement à la main depuis l'onglet Actions
+
+# Évite que deux déploiements (ex. deux sauvegardes rapides dans Pages CMS) se chevauchent
+concurrency:
+  group: gandi-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      GANDI_USER: 3554469a-dea0-11f1-8320-00163e816020
+      GANDI_HOST: git.sd5.gpaas.net
+      GANDI_REPO: www.hostelleriesaintlouis.com.git
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Push and deploy to Gandi
+      # Gandi copie le dépôt dans vhosts/<vhost>/ ; seul vhosts/<vhost>/htdocs/ est servi par Apache.
+      # On reconstruit donc une arborescence avec tout le site dans htdocs/,
+      # sans toucher à la structure du dépôt GitHub (Pages CMS continue de fonctionner tel quel).
+      - name: Préparer l'arborescence attendue par Gandi (htdocs/)
+        run: |
+          DEST="$RUNNER_TEMP/gandi"
+          mkdir -p "$DEST/htdocs"
+          rsync -a ./ "$DEST/htdocs/" \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.pages.yml' \
+            --exclude '.gitignore' \
+            --exclude 'README.md'
+          echo "Contenu de htdocs/ :"
+          ls -la "$DEST/htdocs"
+          test -f "$DEST/htdocs/index.html" || { echo "index.html introuvable dans htdocs/"; exit 1; }
+
+      - name: Configurer la clé SSH
         env:
           GANDI_KEY: ${{ secrets.GANDI_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           printf '%s\n' "$GANDI_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p 22 git.sd5.gpaas.net >> ~/.ssh/known_hosts
+          ssh-keyscan -p 22 "$GANDI_HOST" >> ~/.ssh/known_hosts
 
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no"
-          git push git+ssh://3554469a-dea0-11f1-8320-00163e816020@git.sd5.gpaas.net/www.hostelleriesaintlouis.com.git main:master --force
-          ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no 3554469a-dea0-11f1-8320-00163e816020@git.sd5.gpaas.net deploy www.hostelleriesaintlouis.com.git
+      - name: Pousser vers le dépôt Git Gandi
+        working-directory: ${{ runner.temp }}/gandi
+        run: |
+          git init -q -b master
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7} depuis GitHub"
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519"
+          git push --force "git+ssh://${GANDI_USER}@${GANDI_HOST}/${GANDI_REPO}" master:master
+
+      - name: Lancer le déploiement Gandi
+        run: |
+          ssh -i ~/.ssh/id_ed25519 "${GANDI_USER}@${GANDI_HOST}" deploy "${GANDI_REPO}"
