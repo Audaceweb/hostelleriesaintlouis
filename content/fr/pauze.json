@@ -3,7 +3,7 @@
   "hero_title": "Restaurant PAUZE",
   "hero_desc": "Cuisine authentique & généreuse orchestrée par le Chef Cédric Barquant, cuisine de saison, produits soigneusement sélectionnés auprès de partenaires locaux et partenaires de confiance",
   "carrousel_img1": "img/pauze1.jpg",
-  "carrousel_img2": "img/pauze6.jpg",
+  "carrousel_img2": "img/20260530_193252.jpg",
   "carrousel_img3": "img/pauze2.jpg",
   "carrousel_img4": "img/pauze4.jpg",
   "intro_subtitle": "Authenticité, Terroir & Passion",
@@ -21,7 +21,7 @@
   "wine_desc2": "🍷 Profitez également d'une belle sélection de <strong>crus servis au verre</strong> réinventée au fil des saisons pour accompagner parfaitement votre repas.",
   "menu_subtitle": "Carte & Suggestions",
   "menu_title": "Le Menu de la Semaine",
-  "menu_dates": "Du lundi 2 novembre au dimanche 8 novembre 2026",
+  "menu_dates": "Du lundi 14 décembre au vendredi 18 décembre",
   "weekly_categories": [
     {
       "category_title": "Entrées",
@@ -63,7 +63,7 @@
       ]
     }
   ],
-  "m_formula": "Formule Entrée + Plat ou Plat + Dessert : <strong>38 €</strong> (Hors boissons)",
+  "m_formula": "Formule Entrée + Plat ou Plat + Dessert : <strong> 28 €</strong> (Hors boissons)\nFormule Entrée + Plat + Dessert : <strong> 36 €</strong> (Hors boissons)",
   "autumn-subtitle": "L'Esprit des Flandres en Automne",
   "autumn-title": "Le Menu de Saison Automnal",
   "autumn-dates": "De fin septembre à décembre — Au rythme des récoltes du terroir",
@@ -104,12 +104,12 @@
         {
           "name": "Tartelette fine aux pommes reinettes et poires locales",
           "sub": "Glace vanille bourbon et caramel au beurre salé",
-          "price": "15 €"
+          "price": "8.5€"
         }
       ]
     }
   ],
-  "autumn-footer": "Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong>+32 €</strong>",
+  "autumn-footer": "Accord Mets & Vins proposé par notre Sommelier avec l'Homme du Vin (3 verres) : <strong> +20 €</strong>",
   "homemade_quote": "« Plats « Fait maison » : tous nos plats sont préparés sur place à partir de produits bruts »",
   "homemade_img": "img/artisanenor.jpeg"
 }
