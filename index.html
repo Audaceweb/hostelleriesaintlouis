@@ -413,6 +413,17 @@ const ALL_BUTTON_TRANSLATIONS = {
     "S'inscrire": 'Subscribe'
 };
 
+function ensureHamburgerBars() {
+    const burger = document.getElementById('hamburger-btn') || document.querySelector('.hamburger-menu');
+    if (burger && burger.querySelectorAll('.bar').length === 0) {
+        for (let i = 0; i < 3; i++) {
+            const span = document.createElement('span');
+            span.className = 'bar';
+            burger.appendChild(span);
+        }
+    }
+}
+
 function updateLangButtonsState(lang) {
     document.querySelectorAll('.lang-option').forEach(link => {
         const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
@@ -421,8 +432,17 @@ function updateLangButtonsState(lang) {
 }
 
 function translateAllPageButtons(lang) {
+    ensureHamburgerBars();
+
     document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
-        if (btn.closest('.hotel-carousel-container') || btn.classList.contains('carousel-arrow')) {
+        if (
+            btn.id === 'hamburger-btn' ||
+            btn.classList.contains('hamburger-menu') ||
+            btn.closest('#hamburger-btn') ||
+            btn.closest('.hamburger-menu') ||
+            btn.closest('.hotel-carousel-container') ||
+            btn.classList.contains('carousel-arrow')
+        ) {
             return;
         }
 
@@ -556,6 +576,7 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('DOMContentLoaded', function () {
     const currentLang = localStorage.getItem('site_lang') || 'fr';
+    ensureHamburgerBars();
     updateLangButtonsState(currentLang);
     translateAllPageButtons(currentLang);
     loadPageCMSContent();
