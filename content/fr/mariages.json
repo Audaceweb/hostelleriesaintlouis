@@ -60,16 +60,29 @@
   "capacity_section_desc": "Des espaces modulables et élégants pour recevoir vos convives dans les meilleures conditions.",
   "cap1_title": "L'Écrin",
   "cap1_desc": "Jusqu'à 60 personnes en repas assis. Idéal pour les banquets de mariage et grandes réceptions familiales.",
+  "cap1_size": "75 m²",
+  "cap1_seats": "45 personnes assises",
+  "cap1_standing": "60 personnes debout",
   "cap2_title": "Salle des miroirs",
   "cap2_desc": "De 12 à 30 personnes. Parfait pour les anniversaires, baptêmes ou comités restreints.",
+  "cap2_size": "78 m²",
+  "cap2_seats": "65 personnes assises",
+  "cap2_standing": "80 personnes debout",
   "cap3_title": "Parenthèse",
   "cap3_desc": "Espace extérieur et terrasses attenantes pour vos vin d'honneur et cocktails de saison.",
+  "cap3_size": "78 m²",
+  "cap3_seats": "40 personnes assises",
+  "cap3_standing": "60 personnes debout",
+  "cap4_title": "Jardin d'hiver",
+  "cap4_size": "102 m²",
+  "cap4_seats": "150 personnes assises",
+  "cap4_standing": "250 personnes debout",
   "trust_photos_liste": [
     {
       "image": "img/hostelerieindex.jpg"
     },
     {
-      "image": "img/photo-restaurant.jpg"
+      "image": "img/220-Photo-1.jpg"
     },
     {
       "image": "img/chambreindex.jpg"
@@ -81,7 +94,7 @@
       "title": "Mariage d'Éléonore & Thomas"
     },
     {
-      "image": "img/photo-restaurant.jpg",
+      "image": "img/20260627_203601-1.jpg",
       "title": "Anniversaire 50 ans"
     },
     {
@@ -92,18 +105,5 @@
       "image": "img/sdb.jpg",
       "title": "Préparatifs en Suite"
     }
-  ],
-  "cap1_size": "75 m²",
-  "cap1_seats": "45 personnes assises",
-  "cap1_standing": "60 personnes debout",
-  "cap2_size": "78 m²",
-  "cap2_seats": "65 personnes assises",
-  "cap2_standing": "80 personnes debout",
-  "cap3_size": "78 m²",
-  "cap3_seats": "40 personnes assises",
-  "cap3_standing": "60 personnes debout",
-  "cap4_title": "Jardin d'hiver",
-  "cap4_size": "102 m²",
-  "cap4_seats": "70 personnes assises",
-  "cap4_standing": "120 personnes debout"
+  ]
 }
