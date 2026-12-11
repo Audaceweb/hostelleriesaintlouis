@@ -13,11 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Wire+One&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
-    <!-- Inclusion de jQuery indispensable pour le script du module de réservation -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <style>
-        /* Effet au survol des photos de chambres */
         .room-gallery-trigger {
             cursor: pointer;
             position: relative;
@@ -61,7 +59,6 @@
             color: #000;
         }
 
-        /* Style spécifique pour le carrousel du petit-déjeuner */
         .breakfast-carousel {
             position: relative;
             height: 420px;
@@ -102,7 +99,6 @@
 </head>
 <body>
 
-    <!-- ÉLÉMENTS DE LA FENÊTRE MODALE DE RÉSERVATION (Réservit / Logis) -->
     <div class="iframeClose" style="display:none; position:fixed; top:20px; right:40px; color:#000; font-size:35px; cursor:pointer; font-family:Arial; background: #fff; width: 45px; height: 45px; text-align: center; border-radius: 50%; line-height: 42px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 9999999;">&times;</div>
     <iframe id="ReservitBookingIframe" src="https://premium.logishotels.com/engine/booking/233/1237" style="z-index:1; opacity:1; border:none; width:100%; height:100%; position:fixed; transform:translateY(0px); background:#fff; top:0; bottom:0; left:0; right:0; z-index:100000; transition:transform 450ms cubic-bezier(0.23, 1, 0.32, 1), opacity 450ms cubic-bezier(0.23, 1, 0.32, 1); display:none;"></iframe>
 
@@ -140,7 +136,6 @@
 </div>
 </nav>
 
-<!-- Actions de droite : Sélecteur de langue Desktop + Bouton Réserver -->
 <div class="header-actions">
     <div class="desktop-lang-switcher">
         <a href="#" class="lang-option" data-lang="fr" title="Français">FR</a>
@@ -359,7 +354,6 @@
         <section class="section-block block-blanc reveal">
             <div class="container-split">
                 <div class="block-media">
-                    <!-- Carrousel interactif petit-déjeuner -->
                     <div class="breakfast-carousel" id="breakfastCarousel">
                         <img src="img/petitdej1.jpg" class="active-slide" alt="Petit-déjeuner Hostellerie Saint-Louis">
                         <img src="img/petitdej2.jpg" alt="Buffet petit-déjeuner">
@@ -764,7 +758,6 @@
         });
     }
 
-    // --- 5. CHARGEMENT CMS MULTILINGUE ---
     async function loadRoomsCMSContent() {
         try {
             const lang = localStorage.getItem('site_lang') || 'fr';
