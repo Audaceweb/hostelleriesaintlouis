@@ -26,10 +26,13 @@
       "image": "img/chambreindex.jpg",
       "date": "Limited-Time Offer",
       "title": "Flanders Escape Weekend",
-      "desc": "Enjoy one night with an artisan breakfast buffet and unlimited access to our relaxation areas."
+      "desc": "Enjoy one night with an artisan breakfast buffet and unlimited access to our relaxation areas.\nwww.sorank.com"
     }
   ],
   "contact_subtitle": "At Your Service",
   "contact_title": "Contact Us",
-  "contact_desc": "Our team is at your complete disposal to answer all your questions and prepare your visit to Bollezeele.\nwww.sorank.com"
+  "contact_desc": "Our team is at your complete disposal to answer all your questions and prepare your visit to Bollezeele.\n",
+  "contact_address": "47 rue de l'Eglise, 59470 BOLLEZEELE, FRANCE",
+  "contact_phone": "0033(0)321688183",
+  "contact_email": "contact@hostelleriesaintlouis.com"
 }
