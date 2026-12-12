@@ -72,21 +72,27 @@
   "reviews_liste": [
     {
       "source": "Google Avis",
-      "stars": "★★★★★",
-      "text": "\"Un cadre magnifique, un service irréprochable et des chambres d'une propreté et d'un raffinement absolu. Une parenthèse magique dans le Nord !\"",
-      "author": "— Thomas V."
+      "stars": "4.7/5",
+      "text": "Très beau séjour dans ce bel établissement. Tout était parfait. Chambre confortable, gentillesse et disponibilité du personnel, petit déjeuner royal, excellente table.",
+      "author": "Benoît H."
     },
     {
-      "source": "Booking.com (9.6/10)",
+      "source": "Expedia (9,4/10)",
       "stars": "★★★★★",
-      "text": "\"Le charme de l'ancien allié au confort moderne. Le restaurant est une pure merveille pour les papilles. Personnel aux petits soins.\"",
-      "author": "— Éléonore M."
+      "text": "Thoroughly enjoyed the experience and as a retired person having stayed in many hotels in my career I would recommend the hotel.",
+      "author": "Stephen"
     },
     {
-      "source": "Label Teritoria",
-      "stars": "★★★★★",
-      "text": "\"Une authenticité rare et un engagement sincère pour le terroir. L'esprit de l'hostellerie à son paroxysme.\"",
-      "author": "— Marc & Sophie L."
+      "source": "TripAdvisor",
+      "stars": "4,7/5",
+      "text": "Une expérience inoubliable dans un endroit magnifique, très confortable, bien au calme et avec un personnel extrêmement accueillant et attentionné. Nous sommes tombés sous le charme de cet établissement refait à neuf avec un patron est très agréable. Nous reviendrons et peut-être même pour faire des séminaires. Venez profitez du confort et du bien-être de cet hôtel 4 étoiles avec spa.",
+      "author": "Guillaume O."
+    },
+    {
+      "source": "Teritoria",
+      "stars": "8.8/10",
+      "text": "Tres beau cadre.\nAcceuil chaleureux et souriant. Merveilleux petit déjeuner sous forme de buffet, avec des produits ( ex: fromages, charcuterie, compote, ), des bonnes crêpes et le pain est délicieux.\nEt le sourire de la demoiselle qui nous accueille.\nDe quoi démarrer une bonne journée.",
+      "author": "Annie D."
     }
   ]
 }
