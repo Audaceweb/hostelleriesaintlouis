@@ -26,26 +26,22 @@
   "seminar_capacities_liste": [
     {
       "room_name": "L’Écrin",
-      "room_size": "75 m²",
       "room_capacity": "45 seated • 60 standing",
       "room_desc": "A room bathed in natural light, ideal for plenary sessions, working seminars and project presentations."
     },
     {
       "room_name": "Salle des Miroirs (Mirror Room)",
-      "room_size": "78 m²",
       "room_capacity": "65 seated • 80 standing",
       "room_desc": "The prestigious choice for large corporate banquets, cocktail receptions and major professional conventions."
     },
     {
       "room_name": "Parenthèse",
-      "room_size": "78 m²",
       "room_capacity": "40 seated • 60 standing",
       "room_desc": "An intimate and welcoming setting, perfectly laid out for management committees, workshops and targeted training."
     },
     {
       "room_name": "Jardin d’Hiver (Winter Garden)",
-      "room_size": "102 m²",
-      "room_capacity": "70 seated • 120 standing",
+      "room_capacity": "150 seated • 300 standing",
       "room_desc": "Our largest space. An open, bright room, exceptional for hosting partners at large-scale events."
     }
   ]
