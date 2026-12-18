@@ -1,6 +1,9 @@
 {
   "hero_logo": "img/grandlogob.png",
   "hero_desc": "Un écrin d'élégance et d'histoire au cœur des Flandres dans le  Nord de la France.",
+  "hero_media_type": "image",
+  "hero_video_url": "",
+  "hero_video_poster": "img/carrousel1.jpg",
   "hero_carrousel_liste": [
     {
       "image": "img/carrousel1.jpg"
