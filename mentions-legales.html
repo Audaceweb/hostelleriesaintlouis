@@ -54,6 +54,67 @@
   </footer>
 
   <script>
+    function injectTrackingConfig(tracking = {}) {
+      if (!tracking || typeof tracking !== 'object') return;
+
+      // 1. Google Search Console (meta tag)
+      if (tracking.google_site_verification) {
+        let meta = document.querySelector('meta[name="google-site-verification"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.name = 'google-site-verification';
+          document.head.appendChild(meta);
+        }
+        meta.content = tracking.google_site_verification.trim();
+      }
+
+      // 2. Zenchef (widget / ID exposé globalement pour ton intégration)
+      if (tracking.zenchef_restaurant_id) {
+        window.ZENCHEF_RESTAURANT_ID = tracking.zenchef_restaurant_id.trim();
+        if (!document.getElementById('zenchef-sdk')) {
+          const s = document.createElement('script');
+          s.id = 'zenchef-sdk';
+          s.src = 'https://sdk.zenchef.com/v1/sdk.min.js';
+          s.async = true;
+          s.dataset.zenchefRestaurantId = window.ZENCHEF_RESTAURANT_ID;
+          document.head.appendChild(s);
+        }
+      }
+
+      // 3. Tracker SEA IA (ID exposé proprement)
+      if (tracking.sea_ai_pixel_id) {
+        window.SEA_AI_PIXEL_ID = tracking.sea_ai_pixel_id.trim();
+      }
+
+      // 4. Snippets custom (ré-instanciés via DOM pour exécution réelle)
+      const mountSnippet = (raw, target, markerAttr) => {
+        if (!raw || !raw.trim() || target.querySelector(`[${markerAttr}]`)) return;
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = raw.trim();
+
+        wrapper.querySelectorAll('script').forEach(oldScript => {
+          const script = document.createElement('script');
+          script.setAttribute(markerAttr, '1');
+          for (const attr of oldScript.attributes) {
+            script.setAttribute(attr.name, attr.value);
+          }
+          if (oldScript.textContent) script.textContent = oldScript.textContent;
+          target.appendChild(script);
+          oldScript.remove();
+        });
+
+        Array.from(wrapper.childNodes).forEach(node => {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            node.setAttribute(markerAttr, '1');
+            target.appendChild(node);
+          }
+        });
+      };
+
+      mountSnippet(tracking.custom_head_scripts, document.head, 'data-cms-head-tracker');
+      mountSnippet(tracking.custom_body_scripts, document.body, 'data-cms-body-tracker');
+    }
+
     function updateLangButtonsState(lang) {
       document.querySelectorAll('.lang-option').forEach(link => {
         const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
@@ -68,16 +129,26 @@
         const data = await res.json();
 
         for (const [key, value] of Object.entries(data)) {
+          if (key === 'tracking') continue;
           document.querySelectorAll(`[data-cms="${key}"]`).forEach(el => {
             if (value !== null && value !== undefined) {
               el.innerHTML = value;
             }
           });
         }
-        if (data.page_title) {
-          document.title = data.page_title;
-        }
+        if (data.page_title) document.title = data.page_title;
         document.documentElement.lang = lang;
+
+        // Charge les trackers une seule fois (priorité au FR si EN est vide)
+        if (!window.__CMS_TRACKING_LOADED__) {
+          let tracking = data.tracking;
+          if (!tracking && lang !== 'fr') {
+            const frRes = await fetch('content/fr/mentions-legales.json', { cache: 'no-store' });
+            if (frRes.ok) tracking = (await frRes.json()).tracking;
+          }
+          injectTrackingConfig(tracking);
+          window.__CMS_TRACKING_LOADED__ = true;
+        }
       } catch (err) {
         console.error('Erreur chargement mentions légales :', err);
       }
