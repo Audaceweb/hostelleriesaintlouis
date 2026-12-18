@@ -2,10 +2,10 @@ media:
   - name: images
     input: img
     output: img
-    extensions: [png, jpg, jpeg, webp, svg, jfif]
+    extensions: [png, jpg, jpeg, webp, svg, jfif, mp4, webm]
 
 content:
-  # ==========================================
+# ==========================================
   # 1. PAGE D'ACCUEIL (FR & EN)
   # ==========================================
   - name: "index_fr"
@@ -20,6 +20,15 @@ content:
       - label: "Description Hero"
         name: "hero_desc"
         type: string
+      - label: "Hero - Type de média (image ou video)"
+        name: "hero_media_type"
+        type: string
+      - label: "Hero - Vidéo (MP4)"
+        name: "hero_video_url"
+        type: string
+      - label: "Hero - Image d'aperçu vidéo (poster)"
+        name: "hero_video_poster"
+        type: image
       - label: "Carrousel Accueil (Photos illimitées)"
         name: "hero_carrousel_liste"
         type: object
@@ -198,6 +207,15 @@ content:
       - label: "Hero Description"
         name: "hero_desc"
         type: string
+      - label: "Hero - Media Type (image or video)"
+        name: "hero_media_type"
+        type: string
+      - label: "Hero - Video (MP4)"
+        name: "hero_video_url"
+        type: string
+      - label: "Hero - Video Poster"
+        name: "hero_video_poster"
+        type: image
       - label: "Home Carousel (Unlimited Photos)"
         name: "hero_carrousel_liste"
         type: object
@@ -363,7 +381,7 @@ content:
           - label: "Author (e.g. — Thomas V.)"
             name: "author"
             type: string
-
+            
   # ==========================================
   # 2. PAGE RESTAURANT PAUZE (FR & EN)
   # ==========================================
