@@ -2796,7 +2796,7 @@ content:
             type: string
 
 # ==========================================
-  # MENTIONS LÉGALES (FR & EN)
+  # MENTIONS LÉGALES & SUIVI (FR & EN)
   # ==========================================
   - name: "mentions_legales_fr"
     label: "Mentions Légales (FR)"
@@ -2831,6 +2831,25 @@ content:
       - label: "Dernière mise à jour"
         name: "last_updated"
         type: string
+      - label: "Suivi & SEO"
+        name: "tracking"
+        type: object
+        fields:
+          - label: "Google Search Console (valeur content=... uniquement)"
+            name: "google_site_verification"
+            type: string
+          - label: "Zenchef Restaurant ID"
+            name: "zenchef_restaurant_id"
+            type: string
+          - label: "ID Pixel / Tracker SEA IA"
+            name: "sea_ai_pixel_id"
+            type: string
+          - label: "Scripts HEAD (balises <script> ou HTML)"
+            name: "custom_head_scripts"
+            type: text
+          - label: "Scripts BODY (balises <script> ou HTML)"
+            name: "custom_body_scripts"
+            type: text
 
   - name: "mentions_legales_en"
     label: "Legal Notice (EN)"
@@ -2865,3 +2884,22 @@ content:
       - label: "Last Updated"
         name: "last_updated"
         type: string
+      - label: "Tracking & SEO"
+        name: "tracking"
+        type: object
+        fields:
+          - label: "Google Search Console (content=... value only)"
+            name: "google_site_verification"
+            type: string
+          - label: "Zenchef Restaurant ID"
+            name: "zenchef_restaurant_id"
+            type: string
+          - label: "AI SEA Pixel / Tracker ID"
+            name: "sea_ai_pixel_id"
+            type: string
+          - label: "HEAD Scripts (<script> or HTML tags)"
+            name: "custom_head_scripts"
+            type: text
+          - label: "BODY Scripts (<script> or HTML tags)"
+            name: "custom_body_scripts"
+            type: text
