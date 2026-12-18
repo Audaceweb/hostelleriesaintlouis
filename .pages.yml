@@ -649,7 +649,8 @@ content:
         name: "homemade_img"
         type: image
 
-  # ==========================================
+
+# ==========================================
   # 3. PAGE SPA & BIEN-ÊTRE (FR & EN)
   # ==========================================
   - name: "spa_fr"
@@ -760,6 +761,27 @@ content:
       - label: "Soins - Description"
         name: "soins_desc"
         type: text
+      - label: "Formulaire Spa - Configuration"
+        name: "spa_form"
+        type: object
+        fields:
+          - label: "Email destinataire des demandes"
+            name: "recipient_email"
+            type: string
+          - label: "Options de prestation"
+            name: "options"
+            type: object
+            list: true
+            fields:
+              - label: "Valeur envoyée (mail / POST)"
+                name: "value"
+                type: string
+              - label: "Libellé FR"
+                name: "label_fr"
+                type: string
+              - label: "Libellé EN"
+                name: "label_en"
+                type: string
       - label: "Catégories de Soins (illimité)"
         name: "spa_categories"
         type: object
@@ -891,6 +913,27 @@ content:
       - label: "Treatments - Description"
         name: "soins_desc"
         type: text
+      - label: "Spa Form - Configuration"
+        name: "spa_form"
+        type: object
+        fields:
+          - label: "Recipient Email"
+            name: "recipient_email"
+            type: string
+          - label: "Service Options"
+            name: "options"
+            type: object
+            list: true
+            fields:
+              - label: "Submitted Value"
+                name: "value"
+                type: string
+              - label: "Label FR"
+                name: "label_fr"
+                type: string
+              - label: "Label EN"
+                name: "label_en"
+                type: string
       - label: "Treatment Categories (unlimited)"
         name: "spa_categories"
         type: object
@@ -913,7 +956,7 @@ content:
               - label: "Duration & Price"
                 name: "price"
                 type: string
-
+                
   # ==========================================
   # 4. PAGE CHAMBRES (FR & EN)
   # ==========================================
