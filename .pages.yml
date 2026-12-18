@@ -2794,3 +2794,74 @@ content:
           - label: "Photo Title / Caption"
             name: "title"
             type: string
+
+# ==========================================
+  # MENTIONS LÉGALES (FR & EN)
+  # ==========================================
+  - name: "mentions_legales_fr"
+    label: "Mentions Légales (FR)"
+    type: file
+    path: "content/fr/mentions-legales.json"
+    format: json
+    fields:
+      - label: "Titre de la page"
+        name: "page_title"
+        type: string
+      - label: "Sous-titre"
+        name: "page_subtitle"
+        type: string
+      - label: "Éditeur du site"
+        name: "editor_info"
+        type: text
+      - label: "Directeur de publication"
+        name: "publication_director"
+        type: string
+      - label: "Hébergeur"
+        name: "hosting_info"
+        type: text
+      - label: "Propriété intellectuelle"
+        name: "intellectual_property"
+        type: text
+      - label: "Données personnelles / RGPD"
+        name: "privacy_policy"
+        type: text
+      - label: "Cookies"
+        name: "cookies_info"
+        type: text
+      - label: "Dernière mise à jour"
+        name: "last_updated"
+        type: string
+
+  - name: "mentions_legales_en"
+    label: "Legal Notice (EN)"
+    type: file
+    path: "content/en/mentions-legales.json"
+    format: json
+    fields:
+      - label: "Page Title"
+        name: "page_title"
+        type: string
+      - label: "Subtitle"
+        name: "page_subtitle"
+        type: string
+      - label: "Website Publisher"
+        name: "editor_info"
+        type: text
+      - label: "Publication Director"
+        name: "publication_director"
+        type: string
+      - label: "Hosting Provider"
+        name: "hosting_info"
+        type: text
+      - label: "Intellectual Property"
+        name: "intellectual_property"
+        type: text
+      - label: "Personal Data / GDPR"
+        name: "privacy_policy"
+        type: text
+      - label: "Cookies"
+        name: "cookies_info"
+        type: text
+      - label: "Last Updated"
+        name: "last_updated"
+        type: string
