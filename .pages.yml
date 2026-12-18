@@ -1798,7 +1798,7 @@ content:
         name: "pets_details"
         type: text
 
-  # ==========================================
+ # ==========================================
   # 5. PAGE MARIAGES & RÉCEPTIONS (FR & EN)
   # ==========================================
   - name: "mariages_fr"
@@ -1942,13 +1942,22 @@ content:
       - label: "Téléphone"
         name: "quote_phone"
         type: string
-      - label: "Mariage - Galerie Carrousel"
+      - label: "Mariage - Galerie Carrousel (Photos & Vidéos)"
         name: "wedding_photos_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image ou video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
+            type: image
+          - label: "Fichier / Vidéo (MP4 ou URL)"
+            name: "src"
+            type: string
+          - label: "Aperçu vidéo (poster)"
+            name: "poster"
             type: image
       - label: "Capacités - Sous-titre"
         name: "capacity_section_subtitle"
@@ -2016,21 +2025,39 @@ content:
       - label: "Salon 4 - Places debout"
         name: "cap4_standing"
         type: string
-      - label: "Confiance - Galerie Carrousel"
+      - label: "Confiance - Galerie Carrousel (Photos & Vidéos)"
         name: "trust_photos_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image ou video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
             type: image
-      - label: "Confiance - Grille Photos Illimitée"
+          - label: "Fichier / Vidéo (MP4 ou URL)"
+            name: "src"
+            type: string
+          - label: "Aperçu vidéo (poster)"
+            name: "poster"
+            type: image
+      - label: "Confiance - Grille Photos & Vidéos Illimitée"
         name: "trust_grid_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image ou video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
+            type: image
+          - label: "Fichier / Vidéo (MP4 ou URL)"
+            name: "src"
+            type: string
+          - label: "Aperçu vidéo (poster)"
+            name: "poster"
             type: image
           - label: "Légende / Titre"
             name: "title"
@@ -2177,13 +2204,22 @@ content:
       - label: "Phone"
         name: "quote_phone"
         type: string
-      - label: "Wedding - Carousel Gallery"
+      - label: "Wedding - Carousel Gallery (Photos & Videos)"
         name: "wedding_photos_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image or video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
+            type: image
+          - label: "File / Video (MP4 or URL)"
+            name: "src"
+            type: string
+          - label: "Video Poster"
+            name: "poster"
             type: image
       - label: "Capacities - Subtitle"
         name: "capacity_section_subtitle"
@@ -2251,26 +2287,43 @@ content:
       - label: "Room 4 - Standing Capacity"
         name: "cap4_standing"
         type: string
-      - label: "Trust - Carousel Gallery"
+      - label: "Trust - Carousel Gallery (Photos & Videos)"
         name: "trust_photos_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image or video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
             type: image
-      - label: "Trust - Unlimited Photo Grid"
+          - label: "File / Video (MP4 or URL)"
+            name: "src"
+            type: string
+          - label: "Video Poster"
+            name: "poster"
+            type: image
+      - label: "Trust - Unlimited Photo & Video Grid"
         name: "trust_grid_liste"
         type: object
         list: true
         fields:
+          - label: "Type (image or video)"
+            name: "type"
+            type: string
           - label: "Image"
             name: "image"
+            type: image
+          - label: "File / Video (MP4 or URL)"
+            name: "src"
+            type: string
+          - label: "Video Poster"
+            name: "poster"
             type: image
           - label: "Caption / Title"
             name: "title"
             type: string
-
   # ==========================================
   # 6. PAGE SÉMINAIRES (FR & EN)
   # ==========================================
