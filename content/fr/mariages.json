@@ -46,13 +46,22 @@
   "quote_phone": "+33 (0)3 28 68 00 00",
   "wedding_photos_liste": [
     {
-      "image": "img/220-Photo-1.jpg"
+      "type": "image",
+      "image": "img/220-Photo-1.jpg",
+      "src": "img/220-Photo-1.jpg",
+      "poster": ""
     },
     {
-      "image": "img/20260627_203601-1.jpg"
+      "type": "image",
+      "image": "img/20260627_203601-1.jpg",
+      "src": "img/20260627_203601-1.jpg",
+      "poster": ""
     },
     {
-      "image": "img/20260627_234117-1.jpg"
+      "type": "image",
+      "image": "img/20260627_234117-1.jpg",
+      "src": "img/20260627_234117-1.jpg",
+      "poster": ""
     }
   ],
   "capacity_section_subtitle": "Espaces & Configurations",
@@ -79,30 +88,51 @@
   "cap4_standing": "250 personnes debout",
   "trust_photos_liste": [
     {
-      "image": "img/20260207_132345.jpg"
+      "type": "image",
+      "image": "img/20260207_132345.jpg",
+      "src": "img/20260207_132345.jpg",
+      "poster": ""
     },
     {
-      "image": "img/220-Photo-1.jpg"
+      "type": "image",
+      "image": "img/220-Photo-1.jpg",
+      "src": "img/220-Photo-1.jpg",
+      "poster": ""
     },
     {
-      "image": "img/chambreindex.jpg"
+      "type": "image",
+      "image": "img/chambreindex.jpg",
+      "src": "img/chambreindex.jpg",
+      "poster": ""
     }
   ],
   "trust_grid_liste": [
     {
+      "type": "image",
       "image": "img/hostelerieindex.jpg",
+      "src": "img/hostelerieindex.jpg",
+      "poster": "",
       "title": "Mariage d'Éléonore & Thomas"
     },
     {
+      "type": "image",
       "image": "img/20260627_203601-1.jpg",
+      "src": "img/20260627_203601-1.jpg",
+      "poster": "",
       "title": "Anniversaire 50 ans"
     },
     {
+      "type": "image",
       "image": "img/chambreindex.jpg",
+      "src": "img/chambreindex.jpg",
+      "poster": "",
       "title": "Réception de Famille"
     },
     {
+      "type": "image",
       "image": "img/sdb.jpg",
+      "src": "img/sdb.jpg",
+      "poster": "",
       "title": "Préparatifs en Suite"
     }
   ]
