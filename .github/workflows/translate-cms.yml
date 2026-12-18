@@ -1,0 +1,36 @@
+name: Auto-translate CMS FR -> EN
+
+on:
+  push:
+    paths:
+      - 'content/fr/**/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip-i18n]')"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Translate FR JSON to EN JSON
+        run: node scripts/translate-fr-to-en.mjs
+
+      - name: Commit EN updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/en/
+          if git diff --staged --quiet; then
+            echo "No EN changes"
+            exit 0
+          fi
+          git commit -m "chore(i18n): sync EN CMS content [skip-i18n]"
+          git push
