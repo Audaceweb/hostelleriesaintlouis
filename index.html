@@ -468,6 +468,33 @@ function translateAllPageButtons(lang) {
     });
 }
 
+function applyHeroMedia(data) {
+    const section = document.getElementById('hero-section') || document.querySelector('.hero-block');
+    const video = document.getElementById('hero-bg-video');
+    if (!section || !video) return;
+
+    const mediaType = (data.hero_media_type || 'image').toLowerCase();
+    const videoUrl = (data.hero_video_url || '').trim().replace(/^\/+/, '');
+    const posterUrl = (data.hero_video_poster || data.hero_carrousel_liste?.[0]?.image || 'img/carrousel1.jpg').replace(/^\/+/, '');
+
+    if (mediaType === 'video' && videoUrl) {
+        section.classList.remove('hero-bg-image');
+        video.poster = posterUrl;
+        if (video.getAttribute('src') !== videoUrl) {
+            video.src = videoUrl;
+            video.load();
+        }
+        video.style.display = 'block';
+        video.play().catch(() => {});
+    } else {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.style.display = 'none';
+        section.classList.add('hero-bg-image');
+    }
+}
+
 async function loadPageCMSContent() {
     try {
         const lang = localStorage.getItem('site_lang') || 'fr';
@@ -476,7 +503,7 @@ async function loadPageCMSContent() {
             pageName = 'index';
         }
 
-        const response = await fetch(`content/${lang}/${pageName}.json`);
+        const response = await fetch(`content/${lang}/${pageName}.json`, { cache: 'no-store' });
         if (!response.ok) {
             console.warn(`Fichier introuvable : content/${lang}/${pageName}.json`);
             return;
@@ -484,9 +511,13 @@ async function loadPageCMSContent() {
 
         const data = await response.json();
 
+        applyHeroMedia(data);
+
+        const heroMediaKeys = new Set(['hero_media_type', 'hero_video_url', 'hero_video_poster']);
+
         // 0. Injection des données simples (textes et images avec data-cms="...")
         for (const [key, value] of Object.entries(data)) {
-            if (Array.isArray(value)) continue;
+            if (Array.isArray(value) || heroMediaKeys.has(key)) continue;
 
             const elements = document.querySelectorAll(`[data-cms="${key}"]`);
             elements.forEach(element => {
@@ -638,3 +669,4 @@ document.addEventListener('submit', async function (e) {
 </script>
 </body>
 </html>
+
