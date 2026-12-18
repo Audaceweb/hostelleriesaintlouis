@@ -501,6 +501,51 @@ function updateLangButtonsState(lang) {
     });
 }
 
+function cleanMediaUrl(url) {
+    return typeof url === 'string' ? url.trim().replace(/^\/+/, '') : '';
+}
+
+function isVideoMedia(item) {
+    const type = String(item?.type || '').toLowerCase();
+    const src = cleanMediaUrl(item?.src || item?.image || '');
+    return type === 'video' || /\.(mp4|webm|ogg)(\?.*)?$/i.test(src);
+}
+
+function applyMediaToElement(mediaEl, item) {
+    if (!mediaEl || !item) return;
+
+    const src = cleanMediaUrl(item.src || item.image || '');
+    const poster = cleanMediaUrl(item.poster || '');
+    const caption = item.title || item.caption || '';
+
+    if (!src) return;
+
+    if (isVideoMedia(item)) {
+        const video = document.createElement('video');
+        video.src = src;
+        if (poster) video.poster = poster;
+        video.controls = true;
+        video.muted = true;
+        video.playsinline = true;
+        video.preload = 'metadata';
+        video.className = mediaEl.className || '';
+        video.setAttribute('data-cms', 'image');
+        video.style.cssText = 'width: 100%; height: 100%; object-fit: cover; display: block;';
+        mediaEl.replaceWith(video);
+    } else if (mediaEl.tagName === 'VIDEO') {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption;
+        img.loading = 'lazy';
+        img.className = mediaEl.className || '';
+        img.setAttribute('data-cms', 'image');
+        mediaEl.replaceWith(img);
+    } else {
+        mediaEl.src = src;
+        if (caption) mediaEl.alt = caption;
+    }
+}
+
 async function loadPageCMSContent() {
     try {
         const lang = localStorage.getItem('site_lang') || 'fr';
@@ -509,7 +554,7 @@ async function loadPageCMSContent() {
             pageName = 'mariages';
         }
 
-        const response = await fetch(`content/${lang}/${pageName}.json`);
+        const response = await fetch(`content/${lang}/${pageName}.json`, { cache: 'no-store' });
         if (!response.ok) {
             console.warn(`Fichier introuvable : content/${lang}/${pageName}.json`);
             return;
@@ -525,14 +570,15 @@ async function loadPageCMSContent() {
             elements.forEach(element => {
                 if (element.closest('[data-cms-list]')) return;
                 if (element.tagName === 'IMG') {
-                    if (value) element.src = value;
+                    const cleaned = cleanMediaUrl(value);
+                    if (cleaned) element.src = cleaned;
                 } else if (value !== null && value !== undefined) {
                     element.innerHTML = value;
                 }
             });
         }
 
-        // Injection de la grille de confiance (trust_grid_liste)
+        // Injection de la grille de confiance (trust_grid_liste) avec support photos & vidéos
         if (Array.isArray(data.trust_grid_liste)) {
             const trustGrid = document.querySelector('[data-cms-list="trust_grid_liste"]');
             if (trustGrid && trustGrid.firstElementChild) {
@@ -542,9 +588,9 @@ async function loadPageCMSContent() {
                     const wrap = document.createElement('div');
                     wrap.innerHTML = templateHtml.trim();
                     const clone = wrap.firstElementChild;
-                    const img = clone.querySelector('img[data-cms="image"]') || clone.querySelector('img');
+                    const mediaEl = clone.querySelector('[data-cms="image"]') || clone.querySelector('img, video');
                     const titleEl = clone.querySelector('[data-cms="title"]');
-                    if (img && item.image) img.src = item.image;
+                    if (mediaEl) applyMediaToElement(mediaEl, item);
                     if (titleEl && item.title) titleEl.innerHTML = item.title;
                     trustGrid.appendChild(clone);
                 });
@@ -558,9 +604,10 @@ async function loadPageCMSContent() {
                 newsContainer.innerHTML = '';
                 const linkLabel = lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus';
                 data.home_news.forEach(item => {
+                    const imgSrc = cleanMediaUrl(item.image) || 'img/jazzindex.jfif';
                     const cardHTML = `
                         <article class="news-card">
-                            <div class="news-img"><img src="${item.image || 'img/jazzindex.jfif'}" alt="${item.title || ''}"></div>
+                            <div class="news-img"><img src="${imgSrc}" alt="${item.title || ''}"></div>
                             <div class="news-content">
                                 <span class="news-date">${item.date || ''}</span>
                                 <h3>${item.title || ''}</h3>
@@ -605,30 +652,65 @@ document.addEventListener('DOMContentLoaded', function () {
     ensureHamburgerBars();
     applyAllTranslations(currentLang);
 
-    // Lightbox galerie
+    // Lightbox galerie (photos + vidéos)
     const lightbox = document.getElementById('gallery-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const closeBtn = document.getElementById('lightbox-close');
 
+    let lightboxVideo = document.getElementById('lightbox-video');
+    if (lightbox && lightboxImg && !lightboxVideo) {
+        lightboxVideo = document.createElement('video');
+        lightboxVideo.id = 'lightbox-video';
+        lightboxVideo.controls = true;
+        lightboxVideo.playsinline = true;
+        lightboxVideo.style.cssText = 'display: none; max-width: 90vw; max-height: 80vh;';
+        lightboxImg.insertAdjacentElement('afterend', lightboxVideo);
+    }
+
     if (lightbox && lightboxImg && closeBtn) {
         document.addEventListener('click', function (e) {
             const galleryItem = e.target.closest('.gallery-grid .gallery-item');
-            if (galleryItem) {
-                const img = galleryItem.querySelector('img');
-                const caption = galleryItem.querySelector('.gallery-overlay span');
-                if (img) {
-                    lightboxImg.src = img.src;
-                    lightboxCaption.textContent = caption ? caption.textContent : '';
-                    lightbox.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
+            if (!galleryItem) return;
+
+            const videoEl = galleryItem.querySelector('video');
+            const imgEl = galleryItem.querySelector('img');
+            const caption = galleryItem.querySelector('.gallery-overlay span, figcaption');
+
+            if (videoEl && lightboxVideo) {
+                lightboxImg.style.display = 'none';
+                lightboxVideo.src = videoEl.currentSrc || videoEl.src;
+                if (videoEl.poster) lightboxVideo.poster = videoEl.poster;
+                lightboxVideo.style.display = 'block';
+                lightboxVideo.play().catch(() => {});
+            } else if (imgEl) {
+                if (lightboxVideo) {
+                    lightboxVideo.pause();
+                    lightboxVideo.removeAttribute('src');
+                    lightboxVideo.style.display = 'none';
                 }
+                lightboxImg.src = imgEl.src;
+                lightboxImg.style.display = 'block';
+            } else {
+                return;
             }
+
+            if (lightboxCaption) {
+                lightboxCaption.textContent = caption ? caption.textContent.trim() : '';
+            }
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         });
 
         function closeLightbox() {
             lightbox.style.display = 'none';
             document.body.style.overflow = '';
+            if (lightboxVideo) {
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute('src');
+                lightboxVideo.load();
+                lightboxVideo.style.display = 'none';
+            }
         }
 
         closeBtn.addEventListener('click', closeLightbox);
