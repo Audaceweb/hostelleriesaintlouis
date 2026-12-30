@@ -65,16 +65,16 @@
   ],
   "m_formula": "Formule Entrée + Plat ou Plat + Dessert : <strong> 28 €</strong> (Hors boissons)\nFormule Entrée + Plat + Dessert : <strong> 36 €</strong> (Hors boissons)",
   "autumn-subtitle": "L'Esprit des Flandres en Automne",
-  "autumn-title": "Le Menu de Saison Automnal",
-  "autumn-dates": "De fin septembre à décembre — Au rythme des récoltes du terroir",
+  "autumn-title": "Le Menu de Saison hivernale",
+  "autumn-dates": "De décembre à mars — Au rythme des récoltes du terroir",
   "autumn_categories": [
     {
       "category_title": "Les Entrées de Saison",
       "items": [
         {
-          "name": "Pâté en croute maison",
+          "name": "Soupe aux oignons d'ici revisitée",
           "sub": "Entre tradition et terroir",
-          "price": "13.50 €"
+          "price": "10.50 €"
         },
         {
           "name": "Gravlax d'Eglefin",
@@ -82,11 +82,11 @@
           "price": "14 €"
         },
         {
-          "name": "Foie gras de canard pôelé & fondant de patates de douces",
+          "name": "Terrine de Foie gras de canard maison",
           "price": "16,00"
         },
         {
-          "name": "Déclinaison végétale de l'échalote",
+          "name": "Tartelette d'endives au Mont des Cats",
           "price": "13,00"
         }
       ]
@@ -95,24 +95,22 @@
       "category_title": "Les Plats Signatures",
       "items": [
         {
-          "name": "Jambonneau braisé houblonné",
+          "name": "Caille farcie rôtie",
           "sub": "Légumes oubliés",
+          "price": "25 €"
+        },
+        {
+          "name": "Boeuf mijoté aux saveurs d'hiver",
+          "sub": "Pommes de terre dorés façon macaire",
+          "price": "23 €"
+        },
+        {
+          "name": "Cabillaud en croûte",
           "price": "24 €"
         },
         {
-          "name": "Pavé de veau aux saveurs des sous-bois",
-          "sub": "Pommes de terre dorés façon macaire",
-          "price": "27 €"
-        },
-        {
-          "name": "Filet de bar farci à l'oseille",
-          "sub": "Saveurs automnales",
-          "price": "27"
-        },
-        {
-          "name": "Courge Patidou & oeuf mollet",
-          "sub": "Gratiné de sablé de wissant et biscuit croquant aux noix",
-          "price": "24"
+          "name": "Betterave en texture",
+          "price": "22 €"
         }
       ]
     },
@@ -129,15 +127,15 @@
       "category_title": "Les Douceurs",
       "items": [
         {
-          "name": "Eclair praliné et amandes",
-          "price": "8.5€"
+          "name": "Soufflé au chocolat noir",
+          "price": "8.50 €"
         },
         {
-          "name": "Poire pochée aux baies de genièvre, biscuit cuillère, namelaka infusé",
-          "price": "8.50"
+          "name": "Pavolova aux clémentines confites",
+          "price": "8.50 €"
         },
         {
-          "name": "Mont-blanc aux marrons",
+          "name": "Pain d'épices et carottes glacées",
           "price": "8,50"
         }
       ]
