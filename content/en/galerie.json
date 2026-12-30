@@ -1,31 +1,31 @@
 {
-  "hero_subtitle": "Immersions & Experienced Moments",
-  "hero_title": "The Photo Gallery",
-  "hero_desc": "Explore the exceptional spaces of Hostellerie Saint-Louis through our photo gallery!",
+  "hero_subtitle": "Immersions & Instants Vécus",
+  "hero_title": "La Galerie Photo",
+  "hero_desc": "Explorez les espaces d'exception de l'Hostellerie Saint-Louis à travers notre galerie photos !",
   "photos": [
     {
       "image": "img/spa1.jpg",
       "category": "spa",
-      "category_label": "Spa & Well-being",
-      "title": "Relaxation Area & Jacuzzi"
+      "category_label": "Spa & Bien-être",
+      "title": "Espace Détente & Jacuzzi"
     },
     {
       "image": "img/pauze1.jpg",
       "category": "restaurant",
       "category_label": "Restaurant",
-      "title": "Main room of the PAUZE Restaurant"
+      "title": "Salle principale du Restaurant PAUZE"
     },
     {
       "image": "img/pauze2.jpg",
       "category": "restaurant",
       "category_label": "Restaurant",
-      "title": "Details of a creation by the Chef"
+      "title": "Détails d'une création du Chef"
     },
     {
       "image": "img/20260318_114053_compresse.jpg",
       "category": "spa",
-      "category_label": "Spa & Well-being",
-      "title": "Pool and swimming lane"
+      "category_label": "Spa & Bien-être",
+      "title": "Bassin et couloir de nage"
     }
   ]
 }

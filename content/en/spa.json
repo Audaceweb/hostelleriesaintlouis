@@ -1,141 +1,141 @@
 {
-  "hero_subtitle": "Serenity & Voluptuousness",
-  "hero_title": "The Saint-Louis Spa",
-  "hero_desc": "A 130 m² wellness space entirely dedicated to relaxation and rejuvenation.",
-  "spa_intro_subtitle": "Journey of the Senses & Nohèm Partnership",
-  "spa_intro_title": "An Exceptional Space of 130 m²",
-  "spa_intro_desc": "130 m² dedicated to relaxation, before joining the treatment area. Our rituals are inspired by world traditions in partnership with the organic cosmetics brand Nohèm (made in France in Guérande).",
-  "scard1_title": "Swimming Spa",
-  "scard1_capacity": "Against the tide",
-  "scard1_desc": "The ideal combination of gentle exercise and soothing hydromassage.",
-  "scard2_title": "Jacuzzi / Hot Tub",
-  "scard2_capacity": "Absolute relaxation",
-  "scard2_desc": "Massaging bubbles to release tension in depth.",
-  "scard3_title": "Finnish Sauna",
-  "scard3_capacity": "Dry heat",
-  "scard3_desc": "Beneficial heat to purify the body and mind.",
-  "scard4_title": "Oriental Hammam",
-  "scard4_capacity": "Wet steam",
-  "scard4_desc": "An enveloping steam to liberate the senses and purify the skin.",
-  "tarifs_subtitle": "Access Information",
-  "tarifs_title": "Hours & Pricing",
-  "t1_title": "External Customers (Spa Access 2 hours)",
-  "t1_price": "30 € / person (Jacuzzi, swimming pool, hammam, sauna)",
-  "t2_title": "Hotel Residents",
-  "t2_price": "Free access with a treatment + 10% reduction on all treatments",
-  "hours_title": "Opening Hours (By Reservation)",
-  "h1_day": "Monday :",
-  "h1_time": "10:00 a.m. – 8:00 p.m.",
-  "h2_day": "Tuesday to Saturday:",
-  "h2_time": "10:00 a.m. – 8:00 p.m.",
-  "h3_day": "Sunday :",
-  "h3_time": "10:00 a.m. – 6:00 p.m.",
-  "soins_subtitle": "Journey of the Senses & Rituals of the World",
-  "soins_title": "The Treatment Menu",
-  "soins_desc": "Services provided by a professional wellness practitioner and beautician. Reservation required.",
+  "hero_subtitle": "Sérénité & Volupté",
+  "hero_title": "Le Spa Saint-Louis",
+  "hero_desc": "Un espace de bien-être de 130 m² entièrement dédié à la relaxation et au ressourcement.",
+  "spa_intro_subtitle": "Voyage des Sens & Partenariat Nohèm",
+  "spa_intro_title": "Un Espace d'Exception de 130 m²",
+  "spa_intro_desc": "130 m² dédiés à la détente, avant de rejoindre l'espace de soins. Nos rituels s'inspirent des traditions du monde en partenariat avec la marque de cosmétique bio Nohèm (fabriquée en France à Guérande).",
+  "scard1_title": "Spa de Nage",
+  "scard1_capacity": "À contre-courant",
+  "scard1_desc": "L'alliance idéale entre exercice doux et hydromassage apaisant.",
+  "scard2_title": "Jacuzzi / Bain à Remous",
+  "scard2_capacity": "Détente absolue",
+  "scard2_desc": "Des bulles massantes pour délier les tensions en profondeur.",
+  "scard3_title": "Sauna Finlandais",
+  "scard3_capacity": "Chaleur sèche",
+  "scard3_desc": "Une chaleur bienfaisante pour purifier le corps et l'esprit.",
+  "scard4_title": "Hammam Oriental",
+  "scard4_capacity": "Vapeur humide",
+  "scard4_desc": "Une vapeur enveloppante pour libérer les sens et purifier la peau.",
+  "tarifs_subtitle": "Informations Accès",
+  "tarifs_title": "Horaires & Tarification",
+  "t1_title": "Clients Extérieurs (Accès Spa 2h)",
+  "t1_price": "30 € / personne (Jacuzzi, bassin de nage, hammam, sauna)",
+  "t2_title": "Résidents de l'Hôtel",
+  "t2_price": "Accès offert avec un soin + 10% de réduction sur l'ensemble des soins",
+  "hours_title": "Horaires d'Ouverture (Sur Réservation)",
+  "h1_day": "Lundi :",
+  "h1_time": "10h00 – 20h00",
+  "h2_day": "Mardi au Samedi :",
+  "h2_time": "10h00 – 20h00",
+  "h3_day": "Dimanche :",
+  "h3_time": "10h00 – 18h00",
+  "soins_subtitle": "Voyage des Sens & Rituels du Monde",
+  "soins_title": "La Carte des Soins",
+  "soins_desc": "Prestations réalisées par une praticienne professionnelle bien-être et esthéticienne. Réservation obligatoire.",
   "spa_form": {
     "recipient_email": "spa@hostelleriesaintlouis.com",
     "options": [
       {
-        "value": "Spa access (2h - €30 Exterior)",
-        "label_fr": "Spa access (2h - €30 Exterior)",
+        "value": "Accès Spa (2h - 30€ Extérieurs)",
+        "label_fr": "Accès Spa (2h - 30€ Extérieurs)",
         "label_en": "Spa Access (2h - €30 External Guests)"
       },
       {
-        "value": "Face or Body Treatment / Nohèm Ritual",
-        "label_fr": "Face or Body Treatment / Nohèm Ritual",
+        "value": "Soin Visage ou Corps / Rituel Nohèm",
+        "label_fr": "Soin Visage ou Corps / Rituel Nohèm",
         "label_en": "Facial or Body Treatment / Nohèm Ritual"
       },
       {
-        "value": "Complete Signature Spa Ritual",
-        "label_fr": "Complete Signature Spa Ritual",
+        "value": "Rituel Spa Signature Complet",
+        "label_fr": "Rituel Spa Signature Complet",
         "label_en": "Full Signature Spa Ritual"
       },
       {
-        "value": "Nail salon / Hair removal",
-        "label_fr": "Nail salon / Hair removal",
+        "value": "Onglerie / Épilation",
+        "label_fr": "Onglerie / Épilation",
         "label_en": "Nail Care / Waxing"
       }
     ]
   },
   "spa_categories": [
     {
-      "category_title": "Facial Treatments — Nohèm Rituals",
+      "category_title": "Soins Visage — Rituels Nohèm",
       "items": [
         {
-          "name": "Discovery Ritual (Express treatment adapted to your skin type)",
-          "sub": "Asia (sensitive & dehydrated skin) or India (combination to oily skin). Make-up removal, cleansing, mask, end-of-care products.",
-          "price": "30 mins (allow 45 mins) | €45"
+          "name": "Rituel Découverte (Soin express adapté à votre type de peau)",
+          "sub": "Asie (peaux sensibles & déshydratées) ou Inde (peaux mixtes à grasses). Démaquillage, nettoyage, masque, produits de fin de soin.",
+          "price": "30 min (prévoir 45 min) | 45 €"
         },
         {
-          "name": "Escape Ritual (Asia or India)",
-          "sub": "Complete facial treatment combining effectiveness and deep relaxation. Enveloping gestures and prolonged massage.",
-          "price": "1 hour (allow 1h15) | €75"
+          "name": "Rituel Évasion (Asie ou Inde)",
+          "sub": "Soin visage complet alliant efficacité et relaxation profonde. Gestuelles enveloppantes et massage prolongé.",
+          "price": "1h (prévoir 1h15) | 75 €"
         },
         {
-          "name": "Far North Ritual (Global Anti-Aging)",
-          "sub": "Stimulates skin regeneration, smoothes features, lithotherapy techniques. Ideal for mature, tired skin.",
-          "price": "1h15 (allow 1h30) | €90"
+          "name": "Rituel Grand Nord (Anti-Âge Global)",
+          "sub": "Stimule la régénération cutanée, lisse les traits, techniques de lithothérapie. Idéal peaux matures, fatiguées.",
+          "price": "1h15 (prévoir 1h30) | 90 €"
         }
       ]
     },
     {
-      "category_title": "Body Care — World & Tailor-Made Massages",
+      "category_title": "Soins Corps — Massages du Monde & Sur-Mesure",
       "items": [
         {
-          "name": "Africa — Deep Tissue",
-          "sub": "Deep massage, intense and continuous pressure to permanently relax the muscles.",
-          "price": "1h | €80"
+          "name": "Afrique — Deep Tissue",
+          "sub": "Massage profond, pression intense et continue pour décontracter durablement les muscles.",
+          "price": "1h | 80 €"
         },
         {
-          "name": "Polynesia — Lomi-Lomi",
-          "sub": "Traditional fluid and enveloping massage on the forearms, rocking rhythm for total letting go.",
-          "price": "1h | €80"
+          "name": "Polynésie — Lomi-Lomi",
+          "sub": "Massage traditionnel fluide et enveloppant aux avant-bras, rythme berçant pour un lâcher-prise total.",
+          "price": "1h | 80 €"
         },
         {
-          "name": "Future Mom Massage",
-          "sub": "Gentle massage combined with breathing techniques inspired by sophrology.",
-          "price": "1h | €80"
+          "name": "Massage Future Maman",
+          "sub": "Massage doux associé à des techniques de respiration inspirées de la sophrologie.",
+          "price": "1h | 80 €"
         },
         {
-          "name": "Tailor-made break (Personalized Massage)",
-          "sub": "Zones to choose from, adapted pressure, choice of sensory oil.",
-          "price": "30 mins (45€) | 45 mins (60€) | 1 hour (75€) | 1h30 (€105)"
+          "name": "Parenthèse Sur-Mesure (Massage Personnalisé)",
+          "sub": "Zones au choix, pression adaptée, choix de l'huile sensorielle.",
+          "price": "30 min (45€) | 45 min (60€) | 1h (75€) | 1h30 (105€)"
         }
       ]
     },
     {
-      "category_title": "Signature Spa Rituals (Complete Experiences)",
+      "category_title": "Rituels Spa Signatures (Expériences Complètes)",
       "items": [
         {
-          "name": "Escape Bubble",
-          "sub": "Hammam (20 min) + Scrub + Massage + Wrap.",
-          "price": "2h30 | €150"
+          "name": "Bulle d'Évasion",
+          "sub": "Hammam (20 min) + Gommage + Massage + Enveloppement.",
+          "price": "2h30 | 150 €"
         },
         {
-          "name": "Instant Quietude",
-          "sub": "Hammam (20 min) + Exfoliation + Massage.",
-          "price": "2h | €120"
+          "name": "Instant Quiétude",
+          "sub": "Hammam (20 min) + Gommage + Massage.",
+          "price": "2h | 120 €"
         },
         {
-          "name": "Sweetness parenthesis",
-          "sub": "Hammam (20 min) + Exfoliation + Hydration.",
-          "price": "1h | €70"
+          "name": "Parenthèse Douceur",
+          "sub": "Hammam (20 min) + Gommage + Hydratation.",
+          "price": "1h | 70 €"
         }
       ]
     },
     {
-      "category_title": "Nail & Hair Removal",
+      "category_title": "Onglerie & Épilation",
       "items": [
         {
-          "name": "Beauty of hands or feet / Semi-permanent varnish",
-          "sub": "Hands or feet",
-          "price": "30 mins | €25"
+          "name": "Beauté des mains ou des pieds / Vernis semi-permanent",
+          "sub": "Mains ou pieds",
+          "price": "30 min | 25 €"
         },
         {
-          "name": "Women & Men Hair Removal",
-          "sub": "Eyebrows, lips, armpits, bikini line, legs, back, torso.",
-          "price": "On request"
+          "name": "Épilations Femme & Homme",
+          "sub": "Sourcils, lèvres, aisselles, maillot, jambes, dos, torse.",
+          "price": "Sur demande"
         }
       ]
     }
