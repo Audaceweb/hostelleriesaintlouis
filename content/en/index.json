@@ -1,9 +1,7 @@
 {
   "hero_logo": "img/grandlogob.png",
-  "hero_bg_img": "img/carrousel1.jpg",
   "hero_desc": "A setting of elegance and history in the heart of Flanders in the North of France.",
   "hero_media_type": "image",
-  "hero_video_url": "",
   "hero_video_poster": "img/carrousel1.jpg",
   "hero_carrousel_liste": [
     {
@@ -35,11 +33,6 @@
   "news_section_desc": "Discover our upcoming events, theme evenings and seasonal menus concocted by our team.",
   "actualites_liste": [
     {
-      "image": "img/1.png",
-      "date": "December 25, 2026",
-      "title": "Christmas meal",
-      "desc": "Come spend Christmas with family and friends and discover our festive menu concocted for the occasion!",
-      "btn_text": "RESERVE YOUR TABLE",
       "btn_link": "#"
     },
     {
