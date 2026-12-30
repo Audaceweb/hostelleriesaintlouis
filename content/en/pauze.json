@@ -65,16 +65,16 @@
   ],
   "m_formula": "Starter + Main course or Main course + Dessert formula: <strong> €28</strong> (Excluding drinks)\nStarter + Main course + Dessert formula: <strong> €36</strong> (Excluding drinks)",
   "autumn-subtitle": "The Spirit of Flanders in Autumn",
-  "autumn-title": "The Autumn Seasonal Menu",
-  "autumn-dates": "From the end of September to December — To the rhythm of the local harvests",
+  "autumn-title": "The Winter Season Menu",
+  "autumn-dates": "From December to March — To the rhythm of local harvests",
   "autumn_categories": [
     {
       "category_title": "Season starters",
       "items": [
         {
-          "name": "Homemade pâté en croute",
+          "name": "Revisited local onion soup",
           "sub": "Between tradition and terroir",
-          "price": "€13.50"
+          "price": "€10.50"
         },
         {
           "name": "Haddock Gravlax",
@@ -82,11 +82,11 @@
           "price": "€14"
         },
         {
-          "name": "Pan-fried duck foie gras & sweet potato fondant",
+          "name": "Homemade Duck Foie Gras Terrine",
           "price": "16,00"
         },
         {
-          "name": "Vegetable variation of the shallot",
+          "name": "Endive tartlet with Mont des Cats",
           "price": "13,00"
         }
       ]
@@ -95,24 +95,22 @@
       "category_title": "Signature Dishes",
       "items": [
         {
-          "name": "Braised hopped ham",
+          "name": "Roasted stuffed quail",
           "sub": "Forgotten vegetables",
+          "price": "€25"
+        },
+        {
+          "name": "Slow-cooked beef with winter flavors",
+          "sub": "Macaire-style golden potatoes",
+          "price": "€23"
+        },
+        {
+          "name": "Cod in a crust",
           "price": "€24"
         },
         {
-          "name": "Veal steak with flavors of the undergrowth",
-          "sub": "Macaire-style golden potatoes",
-          "price": "€27"
-        },
-        {
-          "name": "Sea bass fillet stuffed with sorrel",
-          "sub": "Fall flavors",
-          "price": "27"
-        },
-        {
-          "name": "Patidou squash & soft-boiled egg",
-          "sub": "Wissant shortbread gratin and crunchy walnut biscuit",
-          "price": "24"
+          "name": "Beetroot in texture",
+          "price": "€22"
         }
       ]
     },
@@ -129,15 +127,15 @@
       "category_title": "The Sweets",
       "items": [
         {
-          "name": "Praline and almond eclair",
-          "price": "8.5€"
+          "name": "Dark chocolate soufflé",
+          "price": "€8.50"
         },
         {
-          "name": "Poached pear with juniper berries, spoon biscuit, infused namelaka",
-          "price": "8.50"
+          "name": "Pavolova with candied clementines",
+          "price": "€8.50"
         },
         {
-          "name": "Mont Blanc with chestnuts",
+          "name": "Gingerbread and glazed carrots",
           "price": "8,50"
         }
       ]
