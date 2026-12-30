@@ -1,9 +1,7 @@
 {
   "hero_logo": "img/grandlogob.png",
-  "hero_bg_img": "img/carrousel1.jpg",
   "hero_desc": "Un écrin d'élégance et d'histoire au cœur des Flandres dans le  Nord de la France.",
   "hero_media_type": "image",
-  "hero_video_url": "",
   "hero_video_poster": "img/carrousel1.jpg",
   "hero_carrousel_liste": [
     {
@@ -35,11 +33,6 @@
   "news_section_desc": "Découvrez nos prochains événements, soirées à thèmes et menus de saison concoctés par notre équipe.",
   "actualites_liste": [
     {
-      "image": "img/1.png",
-      "date": "25 décembre 2026",
-      "title": "Repas de Noël",
-      "desc": "Venez passer Noël en famille, entre amis et découvrez notre menu de fête concocté pour l'occasion !",
-      "btn_text": "RÉSERVER SA TABLE",
       "btn_link": "#"
     },
     {
