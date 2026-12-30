@@ -33,6 +33,10 @@
   "news_section_desc": "Découvrez nos prochains événements, soirées à thèmes et menus de saison concoctés par notre équipe.",
   "actualites_liste": [
     {
+      "image": "img/visuel_epiphanie_pauze.png",
+      "date": "04/01/2027",
+      "title": "Epiphanie 2027",
+      "desc": "Venez fêter la galette des rois.\nFève gagnante : un accès au spa à gagner !",
       "btn_link": "#"
     },
     {
