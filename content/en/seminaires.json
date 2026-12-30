@@ -1,48 +1,53 @@
 {
-  "hero_subtitle": "Business & Resident Spaces",
-  "hero_title": "Seminars & Corporate Events",
-  "hero_desc": "Combine professional efficiency with the art of living in an inspiring historic setting.",
+  "hero_subtitle": "Professional & Resident Spaces",
+  "hero_title": "Seminars & Businesses",
+  "hero_desc": "Combine professional efficiency and the art of living in an inspiring historical setting.",
+  "carrousel_img1": "img/seminaire1.jpg",
+  "carrousel_img2": "img/seminaire2.jpg",
+  "carrousel_img3": "img/seminaire3.jpg",
   "intro_subtitle": "Excellence at Work",
-  "intro_title": "A Setting Conducive to Reflection",
-  "intro_text1": "L’Hostellerie Saint-Louis offers flexible work spaces bathed in natural light. Give your staff, management committees or partners a calm, privileged environment that stimulates creativity and strengthens team cohesion.",
-  "intro_text2": "State-of-the-art technology, a dedicated concierge service and tailor-made catering from our gastronomic restaurant PAUZE.",
-  "atouts_subtitle": "Tailor-Made Services",
-  "atouts_title": "Our Business Solutions",
-  "atouts_desc": "From small committee meetings to full residential seminars, we adapt our spaces and services to your requirements.",
-  "scard1_title": "Fully Equipped Meeting Rooms",
-  "scard1_desc": "Bright rooms with high-definition projection screens, video-conferencing equipment and high-speed fibre Wi-Fi.",
+  "intro_title": "A Framework Conducive to Reflection",
+  "intro_text1": "Hostellerie Saint-Louis provides you with flexible workspaces bathed in natural light. Offer your employees, management committees or partners a calm and privileged environment to stimulate creativity and strengthen team cohesion.",
+  "intro_text2": "Cutting-edge technological equipment, dedicated concierge service and tailor-made catering orchestrated by our PAUZE gourmet restaurant.",
+  "atouts_subtitle": "Tailor-made Services",
+  "atouts_title": "Our Professional Solutions",
+  "atouts_desc": "From a small committee to a full residential seminar, we adapt our spaces and services to your requirements.",
+  "scard1_title": "Equipped Work Rooms",
+  "scard1_desc": "Bright spaces equipped with high-definition projection screens, videoconferencing equipment and high-speed fiber Wi-Fi connection.",
   "scard2_title": "Residential Seminars",
-  "scard2_desc": "Make the most of our 27 high-end rooms and suites (twin rooms available) to accommodate your teams during multi-day stays.",
+  "scard2_desc": "Take advantage of our 27 high-end rooms and suites (possibility of TWIN rooms) to accommodate your teams for stays of several days.",
   "scard3_title": "Gourmet Breaks & Dinners",
   "scard3_desc": "Welcome coffee, artisan pastries, fruit breaks, business lunches and private dinners at the PAUZE restaurant.",
-  "scard4_title": "Team Building & Wellness",
-  "scard4_desc": "Private hire of the Saint-Louis Spa (120 m²) and activities to discover Flanders to strengthen team cohesion.",
-  "quote_subtitle": "Business Enquiries",
-  "quote_title": "Quotes & Bookings",
-  "quote_desc": "Our corporate team is at your disposal to design a bespoke event suited to your budget and objectives.",
-  "capacities_section_subtitle": "Tailor-Made & Modular",
-  "capacities_section_title": "Capacities & Layouts of Our Meeting Rooms",
-  "capacities_section_desc": "Offer your staff and partners an exceptional setting. Our modular rooms adapt elegantly to every professional format, from the executive meeting to the corporate cocktail.",
+  "scard4_title": "Team Building & Well-being",
+  "scard4_desc": "Privatizable access to the Saint-Louis Spa (120 m²) and discovery activities in Flanders to strengthen the cohesion of your teams.",
+  "quote_subtitle": "Professional Contact",
+  "quote_title": "Quote & Reservation",
+  "quote_desc": "Our team dedicated to businesses is at your disposal to design a tailor-made event adapted to your budget and your objectives.",
+  "quote_address": "47 Rue de l'Église, 59470 Bollezeele",
+  "quote_phone": "+33 (0)3 28 68 00 00",
+  "capacities_section_subtitle": "Tailor-made & Modularity",
+  "capacities_section_title": "Capacities & Configurations of our Salons",
+  "capacities_section_desc": "Offer your employees and partners an exceptional setting. Our modular lounges adapt elegantly to all your professional formats, from executive meetings to corporate cocktails.",
   "seminar_capacities_liste": [
     {
       "room_name": "L’Écrin",
-      "room_capacity": "45 seated • 60 standing",
-      "room_desc": "A room bathed in natural light, ideal for plenary sessions, working seminars and project presentations."
+      "room_capacity": "45 people. seated • 60 people. standing",
+      "room_desc": "A space bathed in natural light, ideal for your plenary meetings, studious seminars and project presentations."
     },
     {
-      "room_name": "Salle des Miroirs (Mirror Room)",
-      "room_capacity": "65 seated • 80 standing",
-      "room_desc": "The prestigious choice for large corporate banquets, cocktail receptions and major professional conventions."
+      "room_name": "Hall of Mirrors",
+      "room_capacity": "65 people. seated • 80 people. standing",
+      "room_desc": "The prestigious choice for your large corporate banquets, cocktail dinners and large-scale professional conventions."
     },
     {
-      "room_name": "Parenthèse",
-      "room_capacity": "40 seated • 60 standing",
-      "room_desc": "An intimate and welcoming setting, perfectly laid out for management committees, workshops and targeted training."
+      "room_name": "Parenthesis",
+      "room_capacity": "40 people. seated • 60 people. standing",
+      "room_desc": "An intimate and warm setting, perfectly arranged for your management committees, workshops and targeted training."
     },
     {
-      "room_name": "Jardin d’Hiver (Winter Garden)",
-      "room_capacity": "150 seated • 300 standing",
-      "room_desc": "Our largest space. An open, bright room, exceptional for hosting partners at large-scale events."
+      "room_name": "Winter Garden",
+      "room_capacity": "150 people. seated • 250 people. standing",
+      "room_desc": "Our largest volume. An open and bright space, exceptional for receiving your partners during large-scale events with the possibility of opening onto our outdoor terrace."
     }
   ]
 }

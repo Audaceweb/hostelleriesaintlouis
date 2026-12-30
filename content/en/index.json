@@ -1,73 +1,100 @@
 {
   "hero_logo": "img/grandlogob.png",
-  "hero_desc": "An elegant, historic jewel in the heart of Flanders, in the north of France.",
-  "badge_year": "Roots & History",
-  "badge_text": "In the Heart of French Flander",
-  "intro_subtitle": "A timeless interlude at the rhythm of inland Flanders.",
-  "intro_title": "A Story, a Setting",
-  "intro_text1": "L’Hostellerie Saint-Louis, an 18th-century manor house, is set in a quiet spot in the village of Bollezeele, in the middle of a pretty, tree-lined and flower-filled garden. It lies between tourist towns such as Saint-Omer, Cassel, Bergues and Gravelines. The hotel has 27 rooms, each decorated in a different style, is a member of the Teritoria network, and has a cosy and welcoming atmosphere.",
-  "intro_text2": "Make the most of your stay to explore the region’s cultural and culinary riches, discover the Flemish landscapes and let yourself be soothed by authentic, warm hospitality.",
+  "hero_desc": "A setting of elegance and history in the heart of Flanders in the North of France.",
+  "hero_media_type": "image",
+  "hero_video_url": "",
+  "hero_video_poster": "img/carrousel1.jpg",
+  "hero_carrousel_liste": [
+    {
+      "image": "img/carrousel1.jpg"
+    },
+    {
+      "image": "img/carroussel2.jpg"
+    },
+    {
+      "image": "img/chambreindex-2.jpg"
+    }
+  ],
+  "badge_year": "Anchoring & History",
+  "badge_text": "In the heart of French Flanders",
+  "intro_subtitle": "A timeless interlude to the rhythm of inland Flanders.",
+  "intro_title": "A Story, a Case",
+  "intro_text1": "The Hostellerie Saint-Louis, an 18th century manor house, is quietly located in the village of Bollezeele, in the middle of a pretty garden with trees and flowers. It is located between tourist towns like Saint-Omer, Cassel, Bergues and Gravelines. The Hotel has 27 rooms, decorated in different styles, member of the Teritoria network, with a cocooning and warm atmosphere.",
+  "intro_text2": "Take advantage of your stay to explore the cultural and gastronomic riches of the region, discover the Flandrian landscapes and let yourself be lulled by authentic and warm hospitality.",
+  "rooms_img": "img/chambreindex.jpg",
   "rooms_subtitle": "Serenity & Comfort",
   "rooms_title": "Our Rooms",
   "rooms_desc": "Discover refined spaces where modernity and tradition come together to offer you an exceptional break.",
+  "resto_img": "img/restaurantindex.jpg",
   "resto_subtitle": "Gastronomy & Terroir",
   "resto_title": "The Restaurant",
-  "resto_desc": "Flavourful, delicate cuisine, led by our chef, Cédric Barquant, showcasing the treasures of our region in a warm atmosphere.",
-  "news_section_subtitle": "Life at the Hostellerie",
+  "resto_desc": "Tasty and delicate cuisine; led by our chef, Cédric Barquant, highlighting the treasures of our region in a warm atmosphere.",
+  "news_section_subtitle": "Hostel life",
   "news_section_title": "News & Events",
-  "news_section_desc": "Discover our upcoming events, themed evenings and seasonal menus created by our team.",
+  "news_section_desc": "Discover our upcoming events, theme evenings and seasonal menus concocted by our team.",
   "actualites_liste": [
     {
       "image": "img/1.png",
-      "date": "25 December 2026",
-      "title": "Christmas Meal",
-      "desc": "Come and spend Christmas with family and friends, and discover the festive menu we have created for the occasion!",
-      "btn_text": "BOOK YOUR TABLE",
+      "date": "December 25, 2026",
+      "title": "Christmas meal",
+      "desc": "Come spend Christmas with family and friends and discover our festive menu concocted for the occasion!",
+      "btn_text": "RESERVE YOUR TABLE",
       "btn_link": "#"
     },
     {
-      "image": "img/chambreconfort.jpg",
-      "date": "New Year’s Eve – FULLY BOOKED!",
-      "title": "Our 31 December evening is fully booked – join the waiting list",
-      "desc": "An exceptional evening to welcome in the new year",
-      "btn_text": "Join the waiting list",
+      "image": "img/886225159_1870518011667087_914308396314221780_n.jpg",
+      "date": "New Year's Eve - SOLD OUT!",
+      "title": "Our evening of December 31 is full - registration on waiting list",
+      "desc": "An exceptional evening to spend the New Year",
+      "btn_text": "Register on the waiting list",
       "btn_link": "#"
     }
   ],
+  "wedding_img": "img/mariageindex.jpg",
   "wedding_subtitle": "Unforgettable Moments",
   "wedding_title": "Weddings & Receptions",
-  "wedding_desc": "Celebrate your wedding in a prestigious setting dedicated to enchantment and sharing.",
+  "wedding_desc": "Celebrate your wedding in a prestigious setting dedicated to magic and sharing.",
+  "seminar_img": "img/seminaireindex.jpg",
   "seminar_subtitle": "Work & Serenity",
-  "seminar_title": "Seminars & Business",
-  "seminar_desc": "Fully equipped rooms and bespoke organisation to make your business meetings a success.",
+  "seminar_title": "Seminars & Professional",
+  "seminar_desc": "Fully equipped lounges and tailor-made organization for the success of your business meetings.",
+  "spa_img": "img/spaindex.jpg",
   "spa_subtitle": "Absolute Relaxation",
-  "spa_title": "Spa & Wellness",
+  "spa_title": "Spa & Well-being",
   "spa_desc": "Let yourself be transported by soothing treatments and enjoy a true haven of peace.",
-  "gift_subtitle": "Give the Exceptional",
+  "gift_img": "img/FB_IMG_1769542421139.jpg",
+  "gift_subtitle": "Offer the Exception",
   "gift_title": "Gift Boxes",
-  "gift_desc": "Delight your loved ones with our tailor-made gift vouchers and stays.",
+  "gift_desc": "Treat your loved ones with our tailor-made gift vouchers and stays.",
+  "infos_img": "img/christelle-ferreira-chalon-sur-saone-bollezele-hostellerie-saint-louis-1140346.jpg",
   "infos_subtitle": "Your Stay in Flanders",
-  "infos_title": "Practical Information & Region",
-  "infos_desc": "Prepare your arrival and explore the emblematic tourist sites around our hotel.",
+  "infos_title": "Practical Info & Region",
+  "infos_desc": "Prepare your arrival as best as possible and explore the emblematic tourist places around our hotel.",
   "reviews_subtitle": "Testimonials",
-  "reviews_title": "What Our Guests Say About Us",
+  "reviews_title": "What our hosts say about us",
   "reviews_liste": [
     {
       "source": "Google Reviews",
-      "stars": "4,7/5",
-      "text": "Very nice stay in this beautiful establishment. Everything was perfect. Comfortable room, friendliness and staff availability, royal breakfast, excellent table.",
+      "stars": "4.7/5",
+      "text": "Very nice stay in this beautiful establishment. Everything was perfect. Comfortable room, kindness and availability of staff, royal breakfast, excellent food.",
+      "author": "Benoît H."
+    },
+    {
+      "source": "Expedia (9.4/10)",
+      "stars": "★★★★★",
+      "text": "Thoroughly enjoyed the experience and as a retired person having stayed in many hotels in my career I would recommend the hotel.",
       "author": "Stephen"
     },
     {
-      "source": "Booking.com (9.6/10)",
-      "stars": "★★★★★",
-      "text": "“The charm of the old combined with modern comfort. The restaurant is a true delight for the taste buds. Attentive staff.”",
-      "author": "— Éléonore M."
+      "source": "TripAdvisor",
+      "stars": "4,7/5",
+      "text": "An unforgettable experience in a magnificent location, very comfortable, quiet and with extremely welcoming and attentive staff. We fell under the spell of this renovated establishment with a very pleasant owner. We will come back and maybe even to do seminars. Come and enjoy the comfort and well-being of this 4-star hotel with spa.",
+      "author": "William O."
     },
     {
-      "source": "Teritoria Label",
-      "stars": "10/10",
-      "text": "Une expérience inoubliable dans un endroit magnifique, très confortable, bien au calme et avec un personnel extrêmement accueillant et attentionné. Nous sommes tombés sous le charme de cet établissement refait à neuf avec un patron est très agréable. Nous reviendrons et peut-être même pour faire des séminaires. Venez profitez du confort et du bien-être de cet hôtel 4 étoiles avec spa.",
+      "source": "Teritoria",
+      "stars": "8.8/10",
+      "text": "Very beautiful setting.\nWarm and smiling welcome. Wonderful buffet breakfast, with products (eg: cheeses, cold meats, compote, etc.), good pancakes and the bread is delicious.\nAnd the smile of the young lady who welcomes us.\nSomething to start a good day.",
       "author": "Annie D."
     }
   ]

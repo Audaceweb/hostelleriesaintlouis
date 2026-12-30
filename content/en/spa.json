@@ -1,81 +1,106 @@
 {
-  "hero_subtitle": "Serenity & Sensuality",
+  "hero_subtitle": "Serenity & Voluptuousness",
   "hero_title": "The Saint-Louis Spa",
-  "hero_desc": "A 130 m² sanctuary entirely devoted to relaxation and renewal.",
-  "spa_intro_subtitle": "A Journey for the Senses & Nohèm Partnership",
-  "spa_intro_title": "An Exceptional 130 m² Space",
-  "spa_intro_desc": "130 m² dedicated to relaxation, before you move on to the treatment area. Our rituals draw on traditions from around the world, in partnership with the organic cosmetics brand Nohèm (made in France, in Guérande).",
-  "scard1_title": "Swim Spa",
-  "scard1_capacity": "Counter-current swimming",
-  "scard1_desc": "The ideal blend of gentle exercise and soothing hydromassage.",
-  "scard2_title": "Jacuzzi / Whirlpool Bath",
+  "hero_desc": "A 130 m² wellness space entirely dedicated to relaxation and rejuvenation.",
+  "spa_intro_subtitle": "Journey of the Senses & Nohèm Partnership",
+  "spa_intro_title": "An Exceptional Space of 130 m²",
+  "spa_intro_desc": "130 m² dedicated to relaxation, before joining the treatment area. Our rituals are inspired by world traditions in partnership with the organic cosmetics brand Nohèm (made in France in Guérande).",
+  "scard1_title": "Swimming Spa",
+  "scard1_capacity": "Against the tide",
+  "scard1_desc": "The ideal combination of gentle exercise and soothing hydromassage.",
+  "scard2_title": "Jacuzzi / Hot Tub",
   "scard2_capacity": "Absolute relaxation",
-  "scard2_desc": "Massaging bubbles to release deep-seated tension.",
+  "scard2_desc": "Massaging bubbles to release tension in depth.",
   "scard3_title": "Finnish Sauna",
   "scard3_capacity": "Dry heat",
-  "scard3_desc": "A soothing heat to purify body and mind.",
+  "scard3_desc": "Beneficial heat to purify the body and mind.",
   "scard4_title": "Oriental Hammam",
-  "scard4_capacity": "Humid steam",
-  "scard4_desc": "An enveloping steam to free the senses and purify the skin.",
+  "scard4_capacity": "Wet steam",
+  "scard4_desc": "An enveloping steam to liberate the senses and purify the skin.",
   "tarifs_subtitle": "Access Information",
-  "tarifs_title": "Opening Hours & Rates",
-  "t1_title": "External Guests (2-Hour Spa Access)",
-  "t1_price": "€30 / person (Jacuzzi, swimming pool, hammam, sauna)",
+  "tarifs_title": "Hours & Pricing",
+  "t1_title": "External Customers (Spa Access 2 hours)",
+  "t1_price": "30 € / person (Jacuzzi, swimming pool, hammam, sauna)",
   "t2_title": "Hotel Residents",
-  "t2_price": "Free access with a treatment + 10% off all treatments",
+  "t2_price": "Free access with a treatment + 10% reduction on all treatments",
   "hours_title": "Opening Hours (By Reservation)",
-  "h1_day": "Monday:",
-  "h1_time": "10:00 am – 8:00 pm",
+  "h1_day": "Monday :",
+  "h1_time": "10:00 a.m. – 8:00 p.m.",
   "h2_day": "Tuesday to Saturday:",
-  "h2_time": "10:00 am – 8:00 pm",
-  "h3_day": "Sunday:",
-  "h3_time": "10:00 am – 8:00 pm",
-  "soins_subtitle": "A Journey for the Senses & Rituals from Around the World",
+  "h2_time": "10:00 a.m. – 8:00 p.m.",
+  "h3_day": "Sunday :",
+  "h3_time": "10:00 a.m. – 6:00 p.m.",
+  "soins_subtitle": "Journey of the Senses & Rituals of the World",
   "soins_title": "The Treatment Menu",
-  "soins_desc": "Treatments are performed by a professional wellness practitioner and beautician. Reservation required.",
+  "soins_desc": "Services provided by a professional wellness practitioner and beautician. Reservation required.",
+  "spa_form": {
+    "recipient_email": "spa@hostelleriesaintlouis.com",
+    "options": [
+      {
+        "value": "Spa access (2h - €30 Exterior)",
+        "label_fr": "Spa access (2h - €30 Exterior)",
+        "label_en": "Spa Access (2h - €30 External Guests)"
+      },
+      {
+        "value": "Face or Body Treatment / Nohèm Ritual",
+        "label_fr": "Face or Body Treatment / Nohèm Ritual",
+        "label_en": "Facial or Body Treatment / Nohèm Ritual"
+      },
+      {
+        "value": "Complete Signature Spa Ritual",
+        "label_fr": "Complete Signature Spa Ritual",
+        "label_en": "Full Signature Spa Ritual"
+      },
+      {
+        "value": "Nail salon / Hair removal",
+        "label_fr": "Nail salon / Hair removal",
+        "label_en": "Nail Care / Waxing"
+      }
+    ]
+  },
   "spa_categories": [
     {
       "category_title": "Facial Treatments — Nohèm Rituals",
       "items": [
         {
-          "name": "Discovery Ritual (express treatment adapted to your skin type)",
-          "sub": "Asia (sensitive & dehydrated skin) or India (combination to oily skin). Make-up removal, cleansing, mask, finishing products.",
-          "price": "30 min (allow 45 min) | €45"
+          "name": "Discovery Ritual (Express treatment adapted to your skin type)",
+          "sub": "Asia (sensitive & dehydrated skin) or India (combination to oily skin). Make-up removal, cleansing, mask, end-of-care products.",
+          "price": "30 mins (allow 45 mins) | €45"
         },
         {
           "name": "Escape Ritual (Asia or India)",
-          "sub": "Complete facial treatment combining effectiveness and deep relaxation. Enveloping movements and extended massage.",
-          "price": "1 h (allow 1 h 15) | €75"
+          "sub": "Complete facial treatment combining effectiveness and deep relaxation. Enveloping gestures and prolonged massage.",
+          "price": "1 hour (allow 1h15) | €75"
         },
         {
-          "name": "Grand Nord Ritual (Global Anti-Ageing)",
-          "sub": "Stimulates skin regeneration and smooths features, using lithotherapy techniques. Ideal for mature or tired skin.",
-          "price": "1 h 15 (allow 1 h 30) | €90"
+          "name": "Far North Ritual (Global Anti-Aging)",
+          "sub": "Stimulates skin regeneration, smoothes features, lithotherapy techniques. Ideal for mature, tired skin.",
+          "price": "1h15 (allow 1h30) | €90"
         }
       ]
     },
     {
-      "category_title": "Body Treatments — World Massages & Tailor-Made",
+      "category_title": "Body Care — World & Tailor-Made Massages",
       "items": [
         {
           "name": "Africa — Deep Tissue",
-          "sub": "Deep massage with intense, continuous pressure to relax muscles lastingly.",
-          "price": "1 h | €80"
+          "sub": "Deep massage, intense and continuous pressure to permanently relax the muscles.",
+          "price": "1h | €80"
         },
         {
           "name": "Polynesia — Lomi-Lomi",
-          "sub": "Traditional flowing, enveloping massage using the forearms, with a soothing rhythm for total release.",
-          "price": "1 h | €80"
+          "sub": "Traditional fluid and enveloping massage on the forearms, rocking rhythm for total letting go.",
+          "price": "1h | €80"
         },
         {
-          "name": "Mum-to-Be Massage",
+          "name": "Future Mom Massage",
           "sub": "Gentle massage combined with breathing techniques inspired by sophrology.",
-          "price": "1 h | €80"
+          "price": "1h | €80"
         },
         {
-          "name": "Tailor-Made Interlude (Personalised Massage)",
-          "sub": "Areas of your choice, adapted pressure, choice of sensory oil.",
-          "price": "30 min (€45) | 45 min (€60) | 1 h (€75) | 1 h 30 (€105)"
+          "name": "Tailor-made break (Personalized Massage)",
+          "sub": "Zones to choose from, adapted pressure, choice of sensory oil.",
+          "price": "30 mins (45€) | 45 mins (60€) | 1 hour (75€) | 1h30 (€105)"
         }
       ]
     },
@@ -84,32 +109,32 @@
       "items": [
         {
           "name": "Escape Bubble",
-          "sub": "Hammam (20 min) + Scrub + Massage + Body wrap.",
-          "price": "2 h 30 | €150"
+          "sub": "Hammam (20 min) + Scrub + Massage + Wrap.",
+          "price": "2h30 | €150"
         },
         {
-          "name": "Moment of Tranquillity",
-          "sub": "Hammam (20 min) + Scrub + Massage.",
-          "price": "2 h | €120"
+          "name": "Instant Quietude",
+          "sub": "Hammam (20 min) + Exfoliation + Massage.",
+          "price": "2h | €120"
         },
         {
-          "name": "Gentle Interlude",
-          "sub": "Hammam (20 min) + Scrub + Moisturising treatment.",
-          "price": "1 h | €70"
+          "name": "Sweetness parenthesis",
+          "sub": "Hammam (20 min) + Exfoliation + Hydration.",
+          "price": "1h | €70"
         }
       ]
     },
     {
-      "category_title": "Nails & Waxing",
+      "category_title": "Nail & Hair Removal",
       "items": [
         {
-          "name": "Hand or foot care / Gel polish",
+          "name": "Beauty of hands or feet / Semi-permanent varnish",
           "sub": "Hands or feet",
-          "price": "30 min | €25"
+          "price": "30 mins | €25"
         },
         {
-          "name": "Waxing for Women & Men",
-          "sub": "Eyebrows, lip, underarms, bikini line, legs, back, chest.",
+          "name": "Women & Men Hair Removal",
+          "sub": "Eyebrows, lips, armpits, bikini line, legs, back, torso.",
           "price": "On request"
         }
       ]
