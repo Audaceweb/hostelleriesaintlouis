@@ -503,6 +503,130 @@ function applyHeroMedia(data) {
     }
 }
 
+<script>
+$(document).ready(function() {
+    $('.ReservitBookingButton').on('click', function(e) {
+        e.preventDefault();
+        $('#ReservitBookingIframe').css('display', 'block');
+        $('.iframeClose').css('display', 'block');
+        document.body.style.overflow = 'hidden';
+    });
+
+    $('.iframeClose').on('click', function() {
+        $('#ReservitBookingIframe').css('display', 'none');
+        $('.iframeClose').css('display', 'none');
+        document.body.style.overflow = '';
+    });
+});
+
+const ALL_BUTTON_TRANSLATIONS = {
+    // Header & Chambres
+    'Réserver': 'Book Now',
+    'Découvrir la région': 'Discover the Region',
+    'Découvrir': 'Discover',
+
+    // Restaurant
+    'Voir la carte': 'View Menu',
+    'Réserver une table': 'Book a Table',
+
+    // Mariages & Réceptions
+    'En savoir plus': 'Learn More',
+    'Réserver un événement': 'Book an Event',
+
+    // Séminaires
+    'Espaces & Équipements': 'Spaces & Equipment',
+    'Réserver une salle': 'Book a Room',
+
+    // Spa & Bien-être
+    'Découvrir le Spa': 'Discover the Spa',
+    'Réserver un soin': 'Book a Treatment',
+
+    // Coffrets Cadeaux
+    'Nos offres cadeaux': 'Gift Offers',
+    'Offrir maintenant': 'Gift Now',
+
+    // Infos Pratiques
+    'Guide & Accès': 'Guide & Access',
+    'Nous contacter': 'Contact Us',
+
+    // Footer / Newsletter
+    "S'inscrire": 'Subscribe'
+};
+
+function ensureHamburgerBars() {
+    const burger = document.getElementById('hamburger-btn') || document.querySelector('.hamburger-menu');
+    if (burger && burger.querySelectorAll('.bar').length === 0) {
+        for (let i = 0; i < 3; i++) {
+            const span = document.createElement('span');
+            span.className = 'bar';
+            burger.appendChild(span);
+        }
+    }
+}
+
+function updateLangButtonsState(lang) {
+    document.querySelectorAll('.lang-option').forEach(link => {
+        const linkLang = (link.getAttribute('data-lang') || link.textContent.trim()).toLowerCase();
+        link.classList.toggle('active', linkLang === lang);
+    });
+}
+
+function translateAllPageButtons(lang) {
+    ensureHamburgerBars();
+
+    document.querySelectorAll('button, .btn-reserver, .btn-gold, .btn-outline').forEach(btn => {
+        if (
+            btn.id === 'hamburger-btn' ||
+            btn.classList.contains('hamburger-menu') ||
+            btn.closest('#hamburger-btn') ||
+            btn.closest('.hamburger-menu') ||
+            btn.closest('.hotel-carousel-container') ||
+            btn.classList.contains('carousel-arrow')
+        ) {
+            return;
+        }
+
+        if (!btn.dataset.frText) {
+            btn.dataset.frText = btn.textContent.trim();
+        }
+
+        if (lang === 'en') {
+            if (ALL_BUTTON_TRANSLATIONS[btn.dataset.frText]) {
+                btn.textContent = ALL_BUTTON_TRANSLATIONS[btn.dataset.frText];
+            }
+        } else {
+            btn.textContent = btn.dataset.frText;
+        }
+    });
+}
+
+function applyHeroMedia(data) {
+    const section = document.getElementById('hero-section') || document.querySelector('.hero-block');
+    const video = document.getElementById('hero-bg-video');
+    if (!section || !video) return;
+
+    const mediaType = (data.hero_media_type || 'image').toLowerCase();
+    const videoUrl = (data.hero_video_url || '').trim().replace(/^\/+/, '');
+    const posterUrl = (data.hero_video_poster || data.hero_carrousel_liste?.[0]?.image || 'img/carrousel1.jpg').replace(/^\/+/, '');
+
+    if (mediaType === 'video' && videoUrl) {
+        section.classList.remove('hero-bg-image');
+        video.poster = posterUrl;
+        if (video.getAttribute('src') !== videoUrl) {
+            video.src = videoUrl;
+            video.load();
+        }
+        video.style.display = 'block';
+        video.play().catch(() => {});
+    } else {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        video.style.display = 'none';
+        section.classList.add('hero-bg-image');
+    }
+}
+
 async function loadPageCMSContent() {
     try {
         const lang = localStorage.getItem('site_lang') || 'fr';
@@ -521,7 +645,18 @@ async function loadPageCMSContent() {
 
         applyHeroMedia(data);
 
-        const heroMediaKeys = new Set(['hero_media_type', 'hero_video_url', 'hero_video_poster']);
+        const heroMediaKeys = new Set(['hero_media_type', 'hero_video_url', 'hero_video_poster', 'hero_bg_img']);
+
+        // Gestion de la photo de fond du bloc d'accueil (mode image vs vidéo)
+        const heroBgImg = document.getElementById('hero-bg-img');
+        if (heroBgImg) {
+            const bgSrc = (data.hero_bg_img || data.hero_video_poster || data.hero_carrousel_liste?.[0]?.image || 'img/carrousel1.jpg')
+                .trim()
+                .replace(/^\/+/, '');
+            const isVideoActive = (data.hero_media_type || 'image').toLowerCase() === 'video' && (data.hero_video_url || '').trim();
+            heroBgImg.src = bgSrc;
+            heroBgImg.style.display = isVideoActive ? 'none' : 'block';
+        }
 
         // 0. Injection des données simples (textes et images avec data-cms="...")
         for (const [key, value] of Object.entries(data)) {
@@ -530,9 +665,9 @@ async function loadPageCMSContent() {
             const elements = document.querySelectorAll(`[data-cms="${key}"]`);
             elements.forEach(element => {
                 if (element.tagName === 'IMG') {
-                    element.src = value;
+                    element.src = String(value).replace(/^\/+/, '');
                 } else {
-                    element.textContent = value;
+                    element.innerHTML = value;
                 }
             });
         }
@@ -546,7 +681,8 @@ async function loadPageCMSContent() {
                 dotsContainer.innerHTML = '';
                 data.hero_carrousel_liste.forEach((item, index) => {
                     const activeClass = index === 0 ? 'active' : '';
-                    track.insertAdjacentHTML('beforeend', `<div class="carousel-slide ${activeClass}"><img src="${item.image || ''}" alt="Carrousel"></div>`);
+                    const imgSrc = String(item.image || '').replace(/^\/+/, '');
+                    track.insertAdjacentHTML('beforeend', `<div class="carousel-slide ${activeClass}"><img src="${imgSrc}" alt="Carrousel"></div>`);
                     dotsContainer.insertAdjacentHTML('beforeend', `<span class="dot ${activeClass}" data-index="${index}"></span>`);
                 });
             }
@@ -578,14 +714,15 @@ async function loadPageCMSContent() {
             if (newsContainer) {
                 newsContainer.innerHTML = '';
                 newsList.forEach(item => {
+                    const imgSrc = String(item.image || 'img/jazzindex.jfif').replace(/^\/+/, '');
                     const cardHTML = `
                         <article class="news-card">
-                            <div class="news-img"><img src="${item.image || 'img/jazzindex.jfif'}" alt="${item.title || ''}"></div>
+                            <div class="news-img"><img src="${imgSrc}" alt="${item.title || ''}"></div>
                             <div class="news-content">
                                 <span class="news-date">${item.date || ''}</span>
                                 <h3>${item.title || ''}</h3>
                                 <p>${item.desc || ''}</p>
-                                <a href="#reservation" class="news-link">${lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus'} &rarr;</a>
+                                <a href="${item.btn_link || '#reservation'}" class="news-link">${item.btn_text || (lang === 'en' ? 'Book / Learn more' : 'Réserver / En savoir plus')} &rarr;</a>
                             </div>
                         </article>
                     `;
@@ -651,7 +788,7 @@ document.addEventListener('submit', async function (e) {
     }
 
     try {
-        const res = await fetch('form-handler.php', {
+        const res = await fetch(form.getAttribute('action') || 'form-handler.php', {
             method: 'POST',
             body: new FormData(form)
         });
@@ -677,4 +814,3 @@ document.addEventListener('submit', async function (e) {
 </script>
 </body>
 </html>
-
