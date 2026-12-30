@@ -2903,3 +2903,130 @@ content:
           - label: "BODY Scripts (<script> or HTML tags)"
             name: "custom_body_scripts"
             type: text
+
+# ==========================================
+  # COFFRETS CADEAUX (FR & EN)
+  # ==========================================
+  - name: "coffrets_fr"
+    label: "Coffrets Cadeaux (FR)"
+    type: file
+    path: "content/fr/coffrets.json"
+    format: json
+    fields:
+      - label: "Hero Sous-titre"
+        name: "hero_subtitle"
+        type: string
+      - label: "Hero Titre"
+        name: "hero_title"
+        type: string
+      - label: "Hero Description"
+        name: "hero_desc"
+        type: text
+      - label: "Intro Sous-titre"
+        name: "intro_subtitle"
+        type: string
+      - label: "Intro Titre"
+        name: "intro_title"
+        type: string
+      - label: "Intro Description"
+        name: "intro_desc"
+        type: text
+      - label: "Avantage 1 - Titre"
+        name: "benefit1_title"
+        type: string
+      - label: "Avantage 1 - Description"
+        name: "benefit1_desc"
+        type: text
+      - label: "Avantage 2 - Titre"
+        name: "benefit2_title"
+        type: string
+      - label: "Avantage 2 - Description"
+        name: "benefit2_desc"
+        type: text
+      - label: "Avantage 3 - Titre"
+        name: "benefit3_title"
+        type: string
+      - label: "Avantage 3 - Description"
+        name: "benefit3_desc"
+        type: text
+      - label: "Avantage 4 - Titre"
+        name: "benefit4_title"
+        type: string
+      - label: "Avantage 4 - Description"
+        name: "benefit4_desc"
+        type: text
+      - label: "Boutique - Sous-titre"
+        name: "shop_subtitle"
+        type: string
+      - label: "Boutique - Titre"
+        name: "shop_title"
+        type: string
+      - label: "Boutique - Description"
+        name: "shop_desc"
+        type: text
+      - label: "URL Boutique Zenchef"
+        name: "zenchef_shop_url"
+        type: string
+
+  - name: "coffrets_en"
+    label: "Gift Vouchers (EN)"
+    type: file
+    path: "content/en/coffrets.json"
+    format: json
+    fields:
+      - label: "Hero Subtitle"
+        name: "hero_subtitle"
+        type: string
+      - label: "Hero Title"
+        name: "hero_title"
+        type: string
+      - label: "Hero Description"
+        name: "hero_desc"
+        type: text
+      - label: "Intro Subtitle"
+        name: "intro_subtitle"
+        type: string
+      - label: "Intro Title"
+        name: "intro_title"
+        type: string
+      - label: "Intro Description"
+        name: "intro_desc"
+        type: text
+      - label: "Benefit 1 - Title"
+        name: "benefit1_title"
+        type: string
+      - label: "Benefit 1 - Description"
+        name: "benefit1_desc"
+        type: text
+      - label: "Benefit 2 - Title"
+        name: "benefit2_title"
+        type: string
+      - label: "Benefit 2 - Description"
+        name: "benefit2_desc"
+        type: text
+      - label: "Benefit 3 - Title"
+        name: "benefit3_title"
+        type: string
+      - label: "Benefit 3 - Description"
+        name: "benefit3_desc"
+        type: text
+      - label: "Benefit 4 - Title"
+        name: "benefit4_title"
+        type: string
+      - label: "Benefit 4 - Description"
+        name: "benefit4_desc"
+        type: text
+      - label: "Shop - Subtitle"
+        name: "shop_subtitle"
+        type: string
+      - label: "Shop - Title"
+        name: "shop_title"
+        type: string
+      - label: "Shop - Description"
+        name: "shop_desc"
+        type: text
+      - label: "Zenchef Shop URL"
+        name: "zenchef_shop_url"
+        type: string
+
+  
