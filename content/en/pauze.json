@@ -72,14 +72,14 @@
       "category_title": "Les Entrées de Saison",
       "items": [
         {
-          "name": "Soupe aux oignons d'ici revisitée",
+          "name": "Revisited local onion soup",
           "sub": "Between tradition and terroir",
           "price": "€10.50"
         },
         {
-          "name": "Haddock Gravlax",
-          "sub": "Salade de lentilles noires, pommes, céleri",
-          "price": "14 €"
+          "name": "Gravlax d'Eglefin",
+          "sub": "Black lentil, apple, celery salad",
+          "price": "€14"
         },
         {
           "name": "Homemade Duck Foie Gras Terrine",
@@ -127,8 +127,8 @@
       "category_title": "Les Douceurs",
       "items": [
         {
-          "name": "Dark chocolate soufflé",
-          "price": "€8.50"
+          "name": "Soufflé au chocolat noir",
+          "price": "8.50 €"
         },
         {
           "name": "Pavolova with candied clementines",

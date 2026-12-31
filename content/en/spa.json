@@ -63,9 +63,9 @@
       "category_title": "Facial Treatments — Nohèm Rituals",
       "items": [
         {
-          "name": "Discovery Ritual (Express treatment adapted to your skin type)",
+          "name": "Rituel Découverte (Soin express adapté à votre type de peau)",
           "sub": "Asia (sensitive & dehydrated skin) or India (combination to oily skin). Make-up removal, cleansing, mask, end-of-care products.",
-          "price": "30 mins (allow 45 mins) | €45"
+          "price": "30 min (prévoir 45 min) | 45 €"
         },
         {
           "name": "Escape Ritual (Asia or India)",
@@ -108,9 +108,9 @@
       "category_title": "Signature Spa Rituals (Complete Experiences)",
       "items": [
         {
-          "name": "Bulle d'Évasion",
+          "name": "Escape Bubble",
           "sub": "Hammam (20 min) + Scrub + Massage + Wrap.",
-          "price": "2h30 | 150 €"
+          "price": "2h30 | €150"
         },
         {
           "name": "Instant Quietude",

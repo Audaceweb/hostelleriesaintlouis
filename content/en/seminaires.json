@@ -30,14 +30,14 @@
   "capacities_section_desc": "Offer your employees and partners an exceptional setting. Our modular lounges adapt elegantly to all your professional formats, from executive meetings to corporate cocktails.",
   "seminar_capacities_liste": [
     {
-      "room_name": "The Box",
+      "room_name": "L'Écrin",
       "room_capacity": "45 people. seated • 60 people. standing",
-      "room_desc": "A space bathed in natural light, ideal for your plenary meetings, studious seminars and project presentations."
+      "room_desc": "Un espace baigné de lumière naturelle, idéal pour vos assemblées plénières, séminaires studieux et présentations de projets."
     },
     {
-      "room_name": "Salle des Miroirs",
+      "room_name": "Hall of Mirrors",
       "room_capacity": "65 people. seated • 80 people. standing",
-      "room_desc": "Le choix prestigieux pour vos grands banquets d'entreprise, cocktails dînatoires et conventions professionnelles d'envergure."
+      "room_desc": "The prestigious choice for your large corporate banquets, cocktail dinners and large-scale professional conventions."
     },
     {
       "room_name": "Parenthesis",
