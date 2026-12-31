@@ -1,6 +1,6 @@
 {
   "hero_subtitle": "Immersions & Instants Vécus",
-  "hero_title": "La Galerie Photo",
+  "hero_title": "The Photo Gallery",
   "hero_desc": "Explorez les espaces d'exception de l'Hostellerie Saint-Louis à travers notre galerie photos !",
   "photos": [
     {
@@ -13,7 +13,7 @@
       "image": "img/pauze1.jpg",
       "category": "restaurant",
       "category_label": "Restaurant",
-      "title": "Salle principale du Restaurant PAUZE"
+      "title": "Main room of the PAUZE Restaurant"
     },
     {
       "image": "img/pauze2.jpg",
@@ -24,8 +24,8 @@
     {
       "image": "img/20260318_114053_compresse.jpg",
       "category": "spa",
-      "category_label": "Spa & Bien-être",
-      "title": "Bassin et couloir de nage"
+      "category_label": "Spa & Wellness",
+      "title": "Pool and swimming lane"
     }
   ]
 }
